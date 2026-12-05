@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About — JSU | The Jagtap Group</title>
+  <meta name="description" content="A Maharashtra-based infrastructure and construction organisation — water supply, roads and highways, civil works, construction materials and plant &amp; machinery.">
+  <meta name="theme-color" content="#F2EEE6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- The web manifest is fetched with CORS, which fails on file://: add it on http(s) only -->
+  <script>if (/^https?:$/.test(location.protocol)) { var jsuMf = document.createElement('link'); jsuMf.rel = 'manifest'; jsuMf.href = 'site.webmanifest'; document.head.appendChild(jsuMf); }</script>
+  <link rel="canonical" href="https://jsugroup.in/about">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JSU | The Jagtap Group">
+  <meta property="og:title" content="About — JSU | The Jagtap Group">
+  <meta property="og:description" content="A Maharashtra-based infrastructure and construction organisation — water supply, roads and highways, civil works, construction materials and plant &amp; machinery.">
+  <meta property="og:url" content="https://jsugroup.in/about">
+  <meta property="og:image" content="https://jsugroup.in/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JSU, The Jagtap Group: Building infrastructure. Creating opportunities. Transforming tomorrow.">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — JSU | The Jagtap Group">
+  <meta name="twitter:description" content="A Maharashtra-based infrastructure and construction organisation — water supply, roads and highways, civil works, construction materials and plant &amp; machinery.">
+  <meta name="twitter:image" content="https://jsugroup.in/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "JSU | The Jagtap Group",
+    "url": "https://jsugroup.in/",
+    "logo": "https://jsugroup.in/icon-512.png",
+    "telephone": "+91 92737 37373",
+    "email": "info@jsugroup.in",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3rd Floor, Akravi Disha, Near Dhanwantari Hospital, Tilak Wadi, Sharanpur",
+      "addressLocality": "Nashik",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://jsugroup.in/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://jsugroup.in/about"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Before first paint: ?review flags, font preloads on http(s) only, a failsafe. No preloader on this page. -->
+  <script>
+    (function (d, w) {
+      var h = d.documentElement;
+      var gated = false;
+      try { gated = w.sessionStorage.getItem('jsu:gates') === '1'; w.sessionStorage.removeItem('jsu:gates'); } catch (e) {}
+      h.classList.add('js');
+      if (gated) h.classList.add('is-gated');
+      if (/[?&]review\b/.test(w.location.search)) h.classList.add('is-review');
+      if (/^https?:$/.test(w.location.protocol)) {
+        ['assets/fonts/anek-latin-latin.woff2', 'assets/fonts/source-serif-4-latin.woff2'].forEach(function (href) {
+          var l = d.createElement('link');
+          l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.href = href; l.crossOrigin = 'anonymous';
+          d.head.appendChild(l);
+        });
+      }
+      w.setTimeout(function () { if (!w.__jsuReady) { h.classList.add('motion-fallback'); h.classList.remove('is-gated'); } }, 4000);
+    })(document, window);
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/textures.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/sections/about.css">
+  <link rel="stylesheet" href="css/sections/journey.css">
+  <link rel="stylesheet" href="css/sections/glance.css">
+  <link rel="stylesheet" href="css/sections/values.css">
+  <link rel="stylesheet" href="css/sections/where.css">
+
+  <!-- Classic scripts, in dependency order (works from file://) -->
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/vendor/SplitText.min.js"></script>
+  <script defer src="js/vendor/lenis.min.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/transitions.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/reveal.js"></script>
+  <script defer src="js/about.js"></script>
+  <script defer src="js/journey.js"></script>
+  <script defer src="js/glance.js"></script>
+  <script defer src="js/where.js"></script>
+  <script defer src="js/social.js"></script>
+  <script defer src="js/footer.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- partial:nav -->
+<!-- Site header, mobile menu and page-transition gates. Edit here, then run: node tools/stamp-partials.js
+     Written for the homepage: "#top" and "#forts" become index.html / index.html#forts on other pages,
+     the link to the current page gets aria-current="page", and inner pages get a solid header. -->
+  <header class="site-header is-solid" data-nav data-nav-solid>
+    <div class="site-header__bar container">
+      <a class="brand" href="index.html" aria-label="JSU, The Jagtap Group: home page" data-brand>
+        <!-- Clean web exports (Prompt 09, C9). Desktop: the horizontal lockup at 236 × 56;
+             below 1024px: the one-line lockup at 240 × 40. Light over the hero, navy on stone. -->
+        <picture class="brand__img brand__img--light"><source media="(min-width: 1024px)" srcset="assets/brand/web/jsu-lockup-horizontal-light.svg" width="236" height="56"><img src="assets/brand/web/jsu-lockup-oneline-light.svg" width="240" height="40" alt=""></picture>
+        <picture class="brand__img brand__img--dark"><source media="(min-width: 1024px)" srcset="assets/brand/web/jsu-lockup-horizontal.svg" width="236" height="56"><img src="assets/brand/web/jsu-lockup-oneline.svg" width="240" height="40" alt=""></picture>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list" role="list">
+          <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+          <li><a class="nav-link" href="index.html#forts">Six Forts</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="leadership.html">Leadership</a></li>
+          <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--outline btn--sm site-header__cta" href="contact.html"><span class="btn__label">Enquire</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+        <span class="visually-hidden">Open menu</span>
+        <svg viewBox="0 0 26 14" aria-hidden="true" focusable="false"><line x1="0" y1="1" x2="26" y2="1"/><line x1="10" y1="13" x2="26" y2="13"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu (<900px). Each link carries a Marathi word: the forts for the first six, संपर्क for Contact. -->
+  <div class="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-menu>
+    <div class="menu__bar container">
+      <a class="brand" href="index.html" aria-label="JSU, The Jagtap Group: home page" data-menu-link>
+        <img class="brand__img" src="assets/brand/web/jsu-lockup-oneline-light.svg" width="240" height="40" alt="">
+      </a>
+      <button class="menu__close" type="button" data-menu-close>
+        <span class="visually-hidden">Close menu</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><line x1="2" y1="2" x2="20" y2="20"/><line x1="20" y1="2" x2="2" y2="20"/></svg>
+      </button>
+    </div>
+    <nav class="menu__nav container" aria-label="Mobile">
+      <ol class="menu__list" role="list">
+        <li class="menu__item"><a class="menu__link" href="about.html" aria-current="page" data-menu-link><span class="menu__num" aria-hidden="true">01</span><span class="menu__mask"><span class="menu__label">About</span></span><span class="menu__fort" lang="mr" aria-hidden="true">शिवनेरी</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="index.html#forts" data-menu-link><span class="menu__num" aria-hidden="true">02</span><span class="menu__mask"><span class="menu__label">Six Forts</span></span><span class="menu__fort" lang="mr" aria-hidden="true">राजगड</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="services.html" data-menu-link><span class="menu__num" aria-hidden="true">03</span><span class="menu__mask"><span class="menu__label">Services</span></span><span class="menu__fort" lang="mr" aria-hidden="true">प्रतापगड</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="projects.html" data-menu-link><span class="menu__num" aria-hidden="true">04</span><span class="menu__mask"><span class="menu__label">Projects</span></span><span class="menu__fort" lang="mr" aria-hidden="true">पन्हाळा</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="leadership.html" data-menu-link><span class="menu__num" aria-hidden="true">05</span><span class="menu__mask"><span class="menu__label">Leadership</span></span><span class="menu__fort" lang="mr" aria-hidden="true">रायगड</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="gallery.html" data-menu-link><span class="menu__num" aria-hidden="true">06</span><span class="menu__mask"><span class="menu__label">Gallery</span></span><span class="menu__fort" lang="mr" aria-hidden="true">सिंधुदुर्ग</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="contact.html" data-menu-link><span class="menu__num" aria-hidden="true">07</span><span class="menu__mask"><span class="menu__label">Contact</span></span><span class="menu__fort" lang="mr" aria-hidden="true">संपर्क</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu__foot container" data-menu-foot>
+      <a class="btn btn--outline" href="contact.html" data-menu-link><span class="btn__label">Enquire</span></a>
+    </div>
+  </div>
+
+  <!-- Page transition: two stone gates meet in the middle (js/transitions.js) -->
+  <div class="gates" aria-hidden="true" data-gates>
+    <span class="gates__panel gates__panel--l"></span>
+    <span class="gates__panel gates__panel--r"></span>
+    <img class="gates__mark" src="assets/brand/jsu-mark.svg" alt="" width="56" height="56">
+  </div>
+  <!-- /partial:nav -->
+
+  <main id="main">
+    <!-- ======================= PAGE HERO ======================= -->
+    <header class="page-hero page-hero--about" aria-labelledby="page-title">
+      <div class="page-hero__tex" aria-hidden="true"></div>
+      <div class="page-hero__inner container">
+        <div class="fort-sign fort-sign--swing fort-sign--on-light page-hero__sign" aria-hidden="true">
+          <span class="fort-sign__rods"></span>
+          <div class="fort-sign__plaque"><span class="fort-sign__name">Shivneri</span><span class="fort-sign__dept">Government Client Meeting Cabin</span></div>
+        </div>
+        <h1 class="page-hero__title" id="page-title">
+          <span class="page-hero__mr" lang="mr" data-mr-reveal>ओळख</span>
+          <span class="page-hero__en" data-lines-reveal>About JSU</span>
+        </h1>
+        <p class="page-hero__intro">A Maharashtra-based infrastructure and construction organisation — water supply, roads and highways, civil works, construction materials and plant &amp; machinery.</p>
+      </div>
+    </header>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol class="container"><li><a href="index.html">Home</a></li><li aria-current="page">About</li></ol>
+    </nav>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container grid about__grid">
+        <div class="about__head">
+          <h2 class="sub-head" id="about-title">Who we are</h2>
+        </div>
+
+        <div class="about__body">
+          <p class="about__statement" data-statement>JSU | The Jagtap Group is a Maharashtra-based infrastructure and construction organisation operating through <span data-verify="pending" data-verify-note="legal entity, LLP or Pvt. Ltd.">Jay Shivray Udyog Samuh LLP</span>.</p>
+
+          <div class="about__cols">
+            <p>Established in 2021, the organisation has developed its presence across water supply infrastructure, road and highway construction, civil engineering, building construction, construction materials, and plant and machinery operations.</p>
+            <p>With its corporate headquarters in Nashik, JSU undertakes infrastructure assignments through direct contracting, joint venture arrangements, and subcontracting engagements. The organisation focuses on disciplined project execution, quality, safety, professional management systems, and long-term relationships with clients and project stakeholders.</p>
+          </div>
+
+          <figure class="about__figure">
+            <div class="ph-frame" data-parallax>
+              <div class="ph-frame__inner" data-parallax-inner>
+                <img src="assets/img/hero-contours.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <span class="ph-frame__label">Placeholder — site photograph</span>
+            </div>
+            <figcaption class="t-caption">Representative image.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey surface-navy-deep" id="journey" aria-labelledby="journey-title" data-journey>
+
+      <div class="journey__pin" data-journey-pin>
+        <!-- Year badge: the current chapter's year on a mini milestone (screen readers use the stones) -->
+        <div class="ybadge" aria-hidden="true" data-ybadge>
+          <svg class="ybadge__stone" viewBox="0 0 72 96" focusable="false"><path class="ybadge__body" d="M0 36A36 36 0 0 1 72 36V96H0Z"/><path class="ybadge__cap" d="M0 36A36 36 0 0 1 72 36V41H0Z"/><path class="ybadge__edge" d="M.75 36A35.25 35.25 0 0 1 71.25 36V95.25H.75Z"/></svg>
+          <span class="ybadge__val" data-ybadge-val></span>
+          <span class="ybadge__sub" data-ybadge-sub></span>
+        </div>
+
+        <div class="journey__track" data-journey-track>
+          <div class="journey__intro">
+            <h2 class="section-head" id="journey-title">
+              <span class="section-head__mr" lang="mr" data-mr-reveal>प्रवास</span>
+              <span class="section-head__en" data-lines-reveal>Our journey</span>
+            </h2>
+          </div>
+
+          <div class="journey__course">
+            <!-- The road: built asphalt for the past; after "Today" it is still under construction
+                 (base, GSB, earthwork on a string line) and is laid towards the 2040 stone. -->
+            <div class="journey__road" aria-hidden="true" data-road>
+              <div class="journey__asphalt" data-asphalt><div class="journey__centre" data-centre></div><span class="journey__centre-cover" data-centre-cover></span></div>
+              <div class="journey__works" data-works>
+                <span class="journey__layer journey__layer--dlc"><i>Base (DLC)</i></span>
+                <span class="journey__layer journey__layer--gsb"><i>GSB</i></span>
+                <span class="journey__layer journey__layer--earth"><i>Earthwork</i></span>
+                <span class="journey__string"></span>
+                <span class="journey__works-cover" data-works-cover></span>
+              </div>
+            </div>
+
+            <ol class="journey__stops" role="list">
+              <li class="journey__stop" style="--x: 62" data-stop>
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">सुरुवात</span>
+                    <span class="milestone__year">2015</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+                <div class="journey__text">
+                  <h3 class="journey__title t-h3">The journey begins</h3>
+                  <p class="journey__body">Dr. Tushar Jagtap enters the construction industry, executing road works as a subcontractor.</p>
+                </div>
+              </li>
+              <li class="journey__stop" style="--x: 130" data-stop>
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">अनुभव</span>
+                    <span class="milestone__year">2015–21</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+                <div class="journey__text">
+                  <h3 class="journey__title t-h3">Learning on the road</h3>
+                  <p class="journey__body">Six years of practical experience building roads under established main contractors.</p>
+                </div>
+              </li>
+              <li class="journey__stop" style="--x: 198" data-stop>
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">स्थापना</span>
+                    <span class="milestone__year">2021</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+                <div class="journey__text">
+                  <h3 class="journey__title t-h3">JSU is founded</h3>
+                  <p class="journey__body">Starting with Jal Jeevan Mission water supply works, built on entrepreneurial capital and supplementary banking support.</p>
+                </div>
+              </li>
+              <li class="journey__stop" style="--x: 266" data-stop data-stop-today>
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">आज</span>
+                    <span class="milestone__year">Today</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+                <div class="journey__text">
+                  <h3 class="journey__title t-h3">A diversified group</h3>
+                  <p class="journey__body">Ten business activities, from water supply and highways to RMC, aggregates and machinery. <span data-verify="pending" data-verify-note="project counts">Approximately 40–50 projects undertaken, around 30–35 completed.</span></p>
+                </div>
+              </li>
+              <li class="journey__stop journey__stop--future" style="--x: 356" data-stop data-stop-future>
+                <div class="journey__barricades" aria-hidden="true" data-barricades><i class="barricade"></i><i class="barricade"></i><i class="barricade"></i></div>
+                <div class="milestone milestone--future" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-hollow" aria-hidden="true"></span><span class="ms-solid" aria-hidden="true"><span class="ms-solid__in"><span class="ms-body"></span><span class="ms-capwrap"><span class="ms-cap"></span></span></span></span>
+                    <span class="milestone__cap-word" lang="mr">ध्येय</span>
+                    <span class="milestone__year">2040</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+                <div class="journey__text journey__text--end">
+                  <h3 class="journey__title t-h3">Vision 2040</h3>
+                  <p class="journey__body">To be among Maharashtra’s leading infrastructure groups, with a nationwide presence.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glance" id="at-a-glance" aria-labelledby="glance-title">
+      <div class="container grid glance__grid">
+        <div class="glance__head">
+          <h2 class="section-head" id="glance-title">
+            <span class="section-head__mr" lang="mr" data-mr-reveal>माहिती फलक</span>
+            <span class="section-head__en" data-lines-reveal>JSU at a glance</span>
+          </h2>
+        </div>
+
+        <div class="glance__stand board-stand" data-board-stand>
+          <div class="board" data-board>
+            <div class="board__head"><span class="board__head-mr" lang="mr">माहिती फलक</span><span class="board__head-en">Information board</span></div>
+            <dl class="board__list">
+              <div class="board__row" data-verify="pending" data-verify-note="legal entity, LLP or Pvt. Ltd."><dt>Name of organisation</dt><dd><span class="board__val">Jay Shivray Udyog Samuh</span></dd></div>
+              <div class="board__row"><dt>Brand</dt><dd><span class="board__val">JSU — The Jagtap Group</span></dd></div>
+              <div class="board__row"><dt>Established</dt><dd><span class="board__val"><span class="odo" data-odo>2021</span></span></dd></div>
+              <div class="board__row"><dt>Headquarters</dt><dd><span class="board__val">Nashik, Maharashtra</span></dd></div>
+              <div class="board__row"><dt>Business activities</dt><dd><span class="board__val"><span class="odo" data-odo>10</span></span></dd></div>
+              <div class="board__row" data-verify="pending" data-verify-note="districts"><dt>Districts with project experience</dt><dd><span class="board__val"><span class="odo" data-odo>8</span><span class="board__sub">Nashik, Satara, Raigad, Thane, Jalgaon, Dhule, Nandurbar, Ahilyanagar</span></span></dd></div>
+              <div class="board__row" data-verify="pending" data-verify-note="project count"><dt>Major ongoing projects</dt><dd><span class="board__val"><span class="odo" data-odo>5</span></span></dd></div>
+              <div class="board__row" data-verify="pending" data-verify-note="₹508 Cr figure"><dt>Allocated work value of ongoing projects</dt><dd><span class="board__val">₹<span class="odo" data-odo>508</span> Cr*</span></dd></div>
+            </dl>
+            <p class="board__foot t-caption">*Combined reported JSU allocated work value of five ongoing projects. Not annual turnover, billed revenue or certified completed work.</p>
+          </div>
+          <div class="board__posts" aria-hidden="true"><span class="board__post"></span><span class="board__post"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values" id="values" aria-labelledby="values-title">
+      <div class="container">
+        <div class="values__top grid">
+          <div class="values__head">
+            <h2 class="section-head" id="values-title">
+              <span class="section-head__mr" lang="mr" data-mr-reveal>मूल्ये</span>
+              <span class="section-head__en" data-lines-reveal>What we stand for</span>
+            </h2>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="values__vision">
+            <h3 class="values__label">Vision</h3>
+            <p class="values__statement">To become one of Maharashtra’s leading integrated infrastructure groups, establish a nationwide presence, and build an organisation recognised for quality, reliability, and meaningful contributions to society.</p>
+          </div>
+        </div>
+        <h3 class="values__label values__label--ledger">Core values</h3>
+        <ul class="ledger" role="list">
+          <li class="ledger__row"><p class="ledger__name">Integrity <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">प्रामाणिकपणा</span></p><p class="ledger__desc">Conduct business with transparency and accountability.</p></li>
+          <li class="ledger__row"><p class="ledger__name">Quality <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">गुणवत्ता</span></p><p class="ledger__desc">Maintain high standards of workmanship and delivery.</p></li>
+          <li class="ledger__row"><p class="ledger__name">Safety <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">सुरक्षा</span></p><p class="ledger__desc">Prioritise the wellbeing of people and project stakeholders.</p></li>
+          <li class="ledger__row"><p class="ledger__name">Commitment <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">बांधिलकी</span></p><p class="ledger__desc">Honour responsibilities and project obligations.</p></li>
+          <li class="ledger__row"><p class="ledger__name">Innovation <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">नावीन्य</span></p><p class="ledger__desc">Adopt better technology, systems, and working practices.</p></li>
+          <li class="ledger__row"><p class="ledger__name">People First <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">माणूस प्रथम</span></p><p class="ledger__desc">Create opportunities for employees, partners, and communities.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="where" id="presence" aria-labelledby="presence-title" data-where>
+      <div class="container">
+        <div class="where__top grid">
+          <div class="where__head">
+            <h2 class="section-head" id="presence-title">
+              <span class="section-head__mr" lang="mr" data-mr-reveal>महाराष्ट्र</span>
+              <span class="section-head__en" data-lines-reveal>Where we work</span>
+            </h2>
+          </div>
+          <p class="where__lede">JSU has reported project experience across several districts of Maharashtra, including <span data-verify="pending" data-verify-note="districts">Nashik, Satara, Raigad, Thane, Jalgaon, Dhule, Nandurbar, and Ahilyanagar</span>. The organisation aims to progressively expand its operational footprint across India.</p>
+        </div>
+
+        <div class="where__body grid">
+          <figure class="where__map" data-map>
+            <div class="map" data-map-stage>
+              <!-- District boundaries: INDIAN-SHAPEFILES (github.com/datta07/INDIAN-SHAPEFILES), MIT License, © 2022.
+                   Projected and simplified for this site. Credits and licence: docs/credits.md -->
+              <!-- Map data: INDIAN-SHAPEFILES by Akula Datta (github.com/datta07/INDIAN-SHAPEFILES), MIT License; notice in LICENSES/INDIAN-SHAPEFILES.txt -->
+              <svg class="map__svg" viewBox="0 0 1000 827" role="img" aria-labelledby="map-title" focusable="false">
+                <title id="map-title">Map of Maharashtra’s districts. Nashik, Dhule, Nandurbar, Jalgaon, Ahilyanagar, Thane, Raigad and Satara are marked as districts with reported project experience. Ratnagiri is marked as a project location. The headquarters is in Nashik.</title>
+                <defs>
+            <path id="mh-gondia" d="M875 72l0 .2 .9 4.3-5.4 8.1-10.1 6.5 2.1 2.5 0 4.3 2.7 1.4-1.4 4.7 4.7 1.9-2.7 .1-1.4 3.5 4.4-.5-.3-2 3-.9 5.8 .1 3.3 2.9 2.9-.2 1.7 2.1 2.2-1.5 .4 2 4.5 1.5 2.5 6.8-3.1 5.5 3.3 3.6-2.4 5.3 4.1 1.2 .2 4.1-2.3 .6-2.5 4.8-2.9-2.2-4.1 2.2-7.5-1.1 .7 3.1-2.8 3.3 4.1 2.3 0 2.9-4.2-2-1.5 3.4-2.5-.6-2.8 3 6.9 1.9-1.1 3.1-1.9-2.9-4.4-1.4-.7 1.6 1.7 1.7-.7 2.7 2.4-1.3-.4 2.3 6.7-1.8-2.9 5.9 9.9-1 2.3-1.9-.7 3.6-1.9-.7-1.4 2.8 .3 5.2 0 .1 4 1.2 5-5.7 4.2 2.7 8.2-.3 9.6 4.8 7.9-9.1 2.8-11.8 6.3 2 3.7-2.5 5.3 .8 7.4-1.9 4.7 1.4-1.8-14.1-9.9 .7-2.4-8.2-2.3-1.8 3.4-3.8-1.6-7.3 2.3-2.3-1.6-.9 2.3-6.7 6-1 1.8-2.8 4.6 0 8.9-5.6 2.2-5.2 2.2-1-.6-3-1.5-1.5-7.5 .9-8.5-8.5-8.4-1-1.1 3.9-4.3-.6-1.9-4 3.1-4.1-5.5-10.4-5.4-3.1-.4-3-3.5-.5-5.4-6.2-7.2-1.4-4.6 3.7-4.1-.4-6.4 7-4-.2-4.1 2.8-3.2-3-4.3 .2z"/>
+            <path id="mh-bhandara" d="M829.9 69.9l-.1 0-7.1 5.3-3.7 8 3.3 1.2 .9 3.6 1.9 .2 6.5 8.7-.1 3.2 2.6 3.4-3.1 8.8 .9 6.4-7-3.4 1.2 2.8-1.8 2.8 4.1 2.4 .5 2.9-1.7 .7 1.3 1.7 2.6-1.4 2.6 2.8 3.1-.7 6.8 14.3-1.2 4.2-4.1 2.7-.2 4.9-3.6 2.7-5-1 2.4 5.6-3.2 4-1.4 7.4-.1 .3 .1 0 10.9 2.3 1.1 2.5 5 1.2 3.6 3.2 .1-4.1 7-1.9 .5-5.8 10.1 6.6 5.9-.9 4.8 2.5 .1 .1 0-.1 3.7-3.1 2.5 2.1 .1 .1 0-.1-.3-5.2 1.4-2.8 1.9 .7 .7-3.6-2.3 1.9-9.9 1 2.9-5.9-6.7 1.8 .4-2.3-2.4 1.3 .7-2.7-1.7-1.7 .7-1.6 4.4 1.4 1.9 2.9 1.1-3.1-6.9-1.9 2.8-3 2.5 .6 1.5-3.4 4.2 2 0-2.9-4.1-2.3 2.8-3.3-.7-3.1 7.5 1.1 4.1-2.2 2.9 2.2 2.5-4.8 2.3-.6-.2-4.1-4.1-1.2 2.4-5.3-3.3-3.6 3.1-5.5-2.5-6.8-4.5-1.5-.4-2-2.2 1.5-1.7-2.1-2.9 .2-3.3-2.9-5.8-.1-3 .9 .3 2-4.4 .5 1.4-3.5 2.7-.1-4.7-1.9 1.4-4.7-2.7-1.4 0-4.3-2.1-2.5 10.1-6.5 5.4-8.1-.9-4.2-1 .2-5.6-1.1-8.4-7-6.5-2.2-9.2 3.4-1.1 2.7z"/>
+            <path id="mh-jalgaon" d="M312.7 86.3l-.1 0-5.6 1.3-2.5 2.7 1.2 4.2-3.3 .7 2.6 1.7-.4 4.8-4.1 6.7-5.7 2.2-2.5 3.7-3.6 .6-4.1-4.4-3.3-.6 2.3 4-8.2 5.7-3.1 9.1-2.8 .8-.7 2 6 .4 2.5 2.7 2.4 7.7-2.3 .8 .2 4.4 5.7 3.4 .4 5.5 2.4 4-3 3 3.8 6.2-.6 2.4-4.5 1.5 .9 3.8-2.8 4.4-14.3 3 0 .1-2.2 11.9-4 .2 2.6 4.5-1.4 3.6 2.6-.8 1.1 4.1 4.1 3.7-1.5 2.2 3.2 2.2 1.7 5.8-1.6 6.2 4 2.1 6-.1 3.9-4.3 2.2 .1 .9-4.1 7.1 3.5 .7-3.4 8-1.9-2.5-7.8 2.3-2.5 4.3-.7-.1-4.9 4.6 .2 .8-3 2.6 .6 3.7-10.4 4 1.3 3-1.1 .4-2.1 4.6-.6 .9 2.7 2.8-.3 .9 7.1 3.9 1.1-.7-2.2 2.8-1 1 3 .2-4.7 4.2 3.3 1.5-3.2 2.7-.7-.8-4.2 1.8-2.2 7.4 .8 1.7-.4-.8-2.3 6.5-.3 .8-5.6 4.5 1.2-.6 5.5 6.6 .4 .6 4.7 3.4-1-.1 2.6 4.4 .8 2.5-1.2-2-.7 1.1-5.4 3.6-.7 2.4 6.3 4.4-.4 3.6-6.1 3.8 .5 2.3-3.8 .1-.2-1.5-6.5 2.6-3.9-3.7-3.8 3.3-2.9 4.1-.2 .2-3.7 7.3-8.4 .5-1.3-4.3-2.1 .3-2.4 9.2-9.5 .7-4.1 12.2 7 1.7 2.9 7.9 .8 4.1-3.3 1.8-5.9-1.4-6.6-.2 .1-12.3 .7-2.4-2.6-11.1 1.3 .5-3-4.1-2.1-3-5.8 2.6-1.2 4.7 1.2 0-4.9-3.7-2.8 2.2-3.5-3.7-4-3.9-10.6-5.7 2.8-10.1-5.1-6.3 .9-2.9-1.6-6.3 2.3-12.5-1.5-7 1.8-5.6-.1-1.9-2.1-7.5 2.9-2.9-2.3-16.4 1-3-2.8-6.9 2.1-.5-3.7-4.9 1.5z"/>
+            <path id="mh-wardha" d="M679.1 176.7l0 .1-3.4 6.6 3.6 10.5 15.7 6 11.8-1.6 6.4 10.7 10.1 .6-.1 2.1 7.4 8.7-.1 4.9 3.5 2.2 7.4-.9 4-2.8-1.8-9.4 3.7-1.7-.8-2.9 1.8 1.5 5.1-1.9 6.5 1.1 1.6-4 2.4-.7 1.7 1.8 2.6-4 11.4 4.1 11.2-12.1 .9-4.5 0-.1-3.8-2-5.5-10.1-4.5-1.1-.2-3.6-19.2-6.5 .4-3.3-3.9-1.8 0-3.5-3.5-1-.7 1.8-2-1.5-1.2-5.6-7.8-.5-1.5-1.8 1.2-.9-6-4.5-.8-7.3-13.4-7.5-1.7-5.6-5.3-1-9.3-13.1-3.8-2-1.8 1.3-11.9-3.1-.7-2.6-2.5-.5 1.1-2.4-2.1 .2-5.4-4.7-.1-.2-.1 .1-10.9-.1-9.8-3.1-1.1 6.9 1.8 2.4-2.4 .6-1 2.7 5.3 7.2-.6 2.6 6.3 5-2 3 2.8 4.9-1.8 4.8 .8 10.8 3.1 1.3 1.5 4.8 3.8-.6 5.3 2.9 4.1 7.4 2.5-.6-2.5 6.5 2.4 5.5-1.7 4.7-.7-1.3z"/>
+            <path id="mh-buldhana" d="M486.4 103l0 .3-.1 4.7-2.4 .5-2.2 6.6-6.7-1.8-4.4 2.2-4.5-1.5-4.4 10.8-5.4 .7 .2 1.7-3.4 1.6 1.4 6.6-1.8 5.9-4.1 3.3-7.9-.8-1.7-2.9-12.2-7-.7 4.1-9.2 9.5-.3 2.4 4.3 2.1-.5 1.3-7.3 8.4-.2 3.7-4.1 .2-3.3 2.9 3.7 3.8-2.6 3.9 1.5 6.5 .1 .2 2.9 1.2 .7 9.9-2.6 1 .4 2.7-5.3-.1-.2-.1-.1 0-3.8 3.7 1.8 4.6-1.9 4.7 3.2 7.4-3 0 0 3.5-2.3 2.6 .9 2.5 4.6-1.8 7.6 1.3 6.4-7.7 .8 2.3 4.1 .5 1.7 5.5 6.3 .1-3.2 7.7-4 2 2 2.2-4.9 5.3-1.7 8.5-4.6-.3-.6 1.7 2.2 1.5-6 1.8 .5 4.3-6.9 2.7 .3 1.9 5.3 1.8 0 2.5 4.2 .9 1.3 3.5 2.5 .8-.1 4 2.3 3 3.7-1 1.2 2.6 13.8-4.1 5 1 4.8-1.8 3.6-5.7 2.9 3.1 2.1-2.1 10.1 0-.2 3.4 5.1 5.3 0 .1 9 1.7 4.4-3.8 .2 0 .1-.3 1-3.5-5.5 .6-.7-3.9 3.7-1.2-.3-2.8 3.2-2.6-1.8-1 2-8-4.6-.4 .7-4 2.3 1.6 2.3-7.1 10.5-.2-1.2-10 4.6 .4 3.1-1.9 1.6-3.1-.6-4.7-.1 0-3.9-1.2 .8-3.1-11.2-4.7 3.4-5.9-4-7.8 2.1-1.5 .5-5.3 2.4 .4 0 2.3 4.1-3.1 1.5-6.9-1.6-.5 2.4-1.4-.7-2-2.7 .1 1.2-3.1-2.5-.3 1.3-2.5-3.4-.8 .8-4-1.9-.3 1.7-3.2 3.1-.6-1.1-2.3 2.3-4.7-3.5-3.4 2.4-6.9-2.4-3.9-2.1 .6-4.2-4.3 6.4-1.4 4.8 2.7-1.1-3.1 1.6-3.8 2.7 .2-4.3-3.7 2.5-1.7-.3-3-2.5 .4-1-1.9 2.2-1.7-1.1-4 1.8-2.6-2.2-9.4 1.3-1 .1-.2-4.3-4.3 .3-3.5-3-4.9z"/>
+            <path id="mh-akola" d="M500.7 114.8l-.1 0-1.3 1 2.2 9.4-1.8 2.6 1.1 4-2.2 1.7 1 1.9 2.5-.4 .3 3-2.5 1.7 4.3 3.7-2.7-.2-1.6 3.8 1.1 3.1-4.8-2.7-6.4 1.4 4.2 4.3 2.1-.6 2.4 3.9-2.4 6.9 3.5 3.4-2.3 4.7 1.1 2.3-3.1 .6-1.7 3.2 1.9 .3-.8 4 3.4 .8-1.3 2.5 2.5 .3-1.2 3.1 2.7-.1 .7 2-2.4 1.4 1.6 .5-1.5 6.9-4.1 3.1 0-2.3-2.4-.4-.5 5.3-2.1 1.5 4 7.8-3.4 5.9 11.2 4.7-.8 3.1 3.9 1.2 .1 0 3.8-2.5 3.4 2.7 3.6-4.2-2.1-.6 .6-2.3 4.6-4.4 5 0 1.7-4.8 2.6-.6 1-4.6 4.6 .5-1.6 3.5 1.1 3.9 4-1.1 .2-2.8 3.5 .9 2.4 3.9 1.3-2.5 3.7 .2 1.7-3.4-1.3-3 4.7 .2 .5-3.3 4.4 1.9 2.9 4.8 .8-3.2 5.5-3.3-2-3.2 5.1 .1-.1 2 2.4-2.7 .8-3-7.2 0 .5-6.2 2.7 .9 5.3-2.8 .5-2.6 5.8-.9-2.3-3.1-2.9-.4 1-1.7 6.5-.5 1.3-2.4 2.5 2.2 .2-2.3 3.2-.1-2.3-2.4 5 .2 1.9-3.3 4 1.2 0-.2-.1-10.2-6.8-2.9-.3-3.9-9-.9 .5-2.3-1.8-.1-3.5 4.7-11.7-.1-2.6-1.7-16.1 1-2.4-2.6-.9 1.4-2.8-.6 .7-7.2 3.1-6.4-3.1-.4-.2-1.8 4.1 0 .5-3.1-2.6-2.5 0-4.6 3.1-.3-.5-5.9 2.9-.3 0-2.2-4.3-.8 3.6-12.2-13.2 3.2-5.5-3.9-3.3 2.3-.9 4.2z"/>
+            <path id="mh-nashik" d="M161.6 158.5l-.1 .1 .1 12.4-2.9 2.1-5.1-.6-2.3 4.7-2.3-1.2-2.8 1.2 3.2 4.2-.1 4.8-7.4 2.5-3.8 4.6-5.9-1.8-5.1 1.8-6.3-9.1-5.8-1.5-3.6-3.8-3.8 2.9-1.7-8.1-3 .3-1.9 6.2-5 2.8 1.8 2.8 1.6-.4 1.3 4.2 5 1.2 .3 5.1 2.2 .7-2.9 2.3-6 13.5-4.7 2.5 .3 2.6 2.6-1.7 1 3.2 1.8 10.2-1.9 1.8 1.1 7.5-3.8 1.7-.6-2.4-2.3 2-1-2.2-1.6 1.7-5.2-1.2-2 1.4-.4 6.1-3.6 3.4 2.6 3.4 5.1 .6 .3 5.4 4.9 1 1 2.6 4.9 .2 2.2 4.1 3.1 .4 .5 3-1.9 .4-2.2 5 1.9 5.3-2.8 2 .8 2.9 2.6 1.1 .8 7.6 6.1 .9 .5 3.2-2.3 1 0 .1 .1 .1 5.2 3.4 4 9.8 2.6 1-1 1.1 4.7 2.1 .1 .1 2.2-1.4 5.6 1 4.8-4 6.4-.8 .1-1.8 2-.2-1.4-2.2 3-2.2-1.7-1.3 2.1 .5 3.2-7.1 2.3-1 5.1 .3-.4 3.7 3.7 5.5 11.3-.1 11.8 4 5.6-11.2 9.6-1.7 3.3-4.3 5.1 1.7 1.2-3.9 5.5-.8-1.3-8.8-10.5-4.4-.3-3.4-2.9-.2 0-3.6 3.9 .8 .6-3.8 2.1 2.6 1.9-2.4 3.4 .1 1.8 2.4 2.3-1.9 7.3 .9 1.8-2.7 2.7 0-.2 3.9 5.3-1.6 5.4 2.8 11.9 1 .2 0 0-.3 2.3-7.6 3.3-1.1-.9-7.8 3.1 0-.7-4.3-3.1-.1 1.9-9.8 4.8 .9 .3-2.4 3.3-.8 1.1-2.7-1.9-.2 4.2-2.1 4.2 2.5 .2 6.4 4.8-.1 1.3 3.2 2.5 .1 .1-7.9-2.4-.3-.3-3.4 3.2-.6 .3-2.4-6 .1-4-2.1 1.6-6.2-1.7-5.8-3.2-2.2 1.5-2.2-4.1-3.7-1.1-4.1-2.6 .8 1.4-3.6-2.6-4.5 4-.2 2.2-11.9 0-.1-.1-.1-1.2-3.3-18.2-4.3 1.9-10.2-10.4-5.2-.7-2-4.1-.6-3.1 3.5-4-3.2-4.8 4.2-6.1-4.4 1.9-.2-.7-2.8-2 2.5-3.8-2.3-2 2.8-4.9-2.6-4.9-.6-1.9 1.6-9.1-1.7-1.3 1.5-2.2-1.8-3.8 2.9-4.1-.9-2.7 1.7-1.6-2.1-2.1 2.3-5-2.4z"/>
+            <path id="mh-gadchiroli" d="M882.7 179.1l-.1-.1-2.5-2.1-3.7 3.1 0 .1 1.2 4.9-1.8 9.6 3.1 3.1-1.5 11 2.9 3.3-.7 4.2 1.8 3.7-3.5 8 5.7 9.4-6.6 2.7-2.9 5.7 6.8 3.9 2.6 9.1-4.3 6.8-5 3.2-4.6-1.8-2.4-6.1-5 .2-3.6 2.6-1.4 5.2 4.1 9.3-7.9 9.6 1.9 7.4 3.5 3.8 2.9 18.7 .1 .1 6.8 8.5 6 1.8 3.6 3.3 4.1 10.1-2.4 6.8 .8 4.2-4.9 9.5 2.5 7.4-10.4 8.4 1.5 7.7 6.9-1 1.4 2.2 2.5 20.8-5.7 5.4 6 6.3 6.5 .4 4.1 5.8 7.8 5.6 4.7-2.6 4.6 2.5 2-3.1 4.2-.1 2.9-2.1-3.3-5.3 3.6 0 3-3.7 6.1-2.8-.2-3.9-9.4-11.4 .3-6.9 3.6-3.7-.7-3.4 3.8-2.6 .4-9.5 7.3-5.4-.6-6.3 7.1-3.6 4.3-9.2 4.3-1 6.6-6.9 4.4 11.7 8-2.6 1.2 5.4 2.5 .7 5.6-1 11.4-9.4-3-2-2.2-5.1 2.5-2.9 6.2-1.1 1.9-3.6-.3-4.9-4.7-.5-2.5-5.5-7.2 .6-.8-3.2-5.9-3.5-6.4 .5 1.3-11.1-14.8-8.3-.7-6.7-3.1-1.7-4.8 .5-1.4 2.2 2 1 .4 4.1-2.9-3.3-7.5 0 .1-2.6 4.6 .8 7.7-7.6-1.7-4-9.2-.6-.3-3.9 4.8-2.4 4.4 3.4 4.9-1.2 2.4-5.8 .8-10.9-1.5-3 1-2.8-5.6-3.3-5.4-.8-3.2 1.9-3.8-1.5-1.6-2.2 4.1-5.2-3.2-4.9 10.2-3.8 4.5 1.1 3.7-5.4 9.1-2.9-4.1-7.7 2.6-5.2-1.4-1.9 3-14.4-1.1-2.8 1.7-1.6-6.1-1.2-7.2 3.5-4.7-4.8 4.7-4.9 8-3.2-4.3-10.3 1.2-7.4-4.7-1.4-7.4 1.9-5.3-.8-3.7 2.5-6.3-2-2.8 11.8-7.9 9.1-9.6-4.8-8.2 .3-4.2-2.7-5 5.7z"/>
+            <path id="mh-washim" d="M505.1 229.1l.6 4.7-1.6 3.1-3.1 1.9-4.6-.4 1.2 10-10.5 .2-2.3 7.1-2.3-1.6-.7 4 4.6 .4-2 8 1.8 1-3.2 2.6 .3 2.8-3.7 1.2 .7 3.9 5.5-.6-1 3.5-.1 .3 .1 .2 3.8 2.4 1.9-3.6 5.1 .3 .9-5 2 1 1.1-3.9 5.8 .8 1.9-4.3 6.9 1.9 3.2-3.4 7.9-2.8 .6-2.5 8 2.9 5.1 7.8 11.7-7.4 1.6 2.3-.9 4.1 3.5 .4-.1 5.9 5.7-3.1 0 .1 .1-.1 0-2.8 2.4-3.5 2.1 .7 1.7-1.8 .5-4.3 3.8-4.8-2.3-2.4 1.4-4.2 11.8 3.6 7.3-3.4 6.7 8.5 5.7-.8 4.9-8.4 1.2-8.3-4.2-2.4 2.6-7.6-6.7-2.1-3.1-7.9-2-.4 .7-8.9 1-1.9 1.7 .4 .2-4.3 2.1-2.5 3.4 2 1.2-6 4.3-3.4-2.5-1.9-3.1 1 .9-4.1-2.7-.3 3.8-9.9-.6-2-2.3 .3-.1-6.7-2.8-.7-4-1.2-1.9 3.3-5-.2 2.3 2.4-3.2 .1-.2 2.3-2.5-2.2-1.3 2.4-6.5 .5-1 1.7 2.9 .4 2.3 3.1-5.8 .9-.5 2.6-5.3 2.8-2.7-.9-.5 6.2 7.2 0-.8 3-2.4 2.7 .1-2-5.1-.1 2 3.2-5.5 3.3-.8 3.2-2.9-4.8-4.4-1.9-.5 3.3-4.7-.2 1.3 3-1.7 3.4-3.7-.2-1.3 2.5-2.4-3.9-3.5-.9-.2 2.8-4 1.1-1.1-3.9 1.6-3.5-4.6-.5-1 4.6-2.6 .6-1.7 4.8-5 0-4.6 4.4-.6 2.3 2.1 .6-3.6 4.2-3.4-2.7z"/>
+            <path id="mh-chandrapur" d="M827.3 174.4l-.1 0 0 .1-3.4 .5-6.3 6.1-4.5 .3-2.3-3-3.7 .8 .6 2.9-3.9 8.8-11.9 0-.1 .1 0 .1-.9 4.5-11.2 12.1-11.4-4.1-2.6 4-1.7-1.8-2.4 .7-1.6 4-6.5-1.1-5.1 1.9-1.8-1.5 .8 2.9-3.7 1.7 1.8 9.4-4 2.8 2.5 3-.5 3.3 12.2-.7 5.2 5.7-.9 4.9 3.3 2.8-1.5 2.8 6 2 3.4 3.2-.4 2.2 3.4 .6 1.2 5.2 3 1.7 .4 2.3-2.4 1.1 2.1 1.6-2.4 2.6 .3 4.1 6.9 2.5-1.7 3.7-5.4 2.6-2.1 3.6-3.7-.4-2.1 2.7-8.6 .2-1.7 2.7 1.5 3.5-5.9 1.5-2.6-1.5 .1-2.2-4.6 .6 0 .1 2.3 9-1 4 4.2 .4 2-1.9 6.2 1.8 0 7 2.1 2.3-3.9 3.8 4 .3 .9-1.4 2 2.6 5.7-1.1 6.2 2.1 11 9.2 4-1.3-2.4-3.1 4.4-5.2 1.5-7.3-1.1-3 7.5 2.6 .9 3.8 6.2-1.3 4.7 5.1 3.3-.2 4.6 4.7 5.6-2.5 0-2.9 2.6-1.5 1.5 3.9 5.2 2.1 3.8-8.3 9.6-1.4 4.1-3.1 7.4 3.7 .2 .1-2.9-18.7-3.5-3.8-1.9-7.4 7.9-9.6-4.1-9.3 1.4-5.2 3.6-2.6 5-.2 2.4 6.1 4.6 1.8 5-3.2 4.3-6.8-2.6-9.1-6.8-3.9 2.9-5.7 6.6-2.7-5.7-9.4 3.5-8-1.8-3.7 .7-4.2-2.9-3.3 1.5-11-3.1-3.1 1.8-9.6-1.2-4.9-.1-.1-4.8-2.5-5.9 .9-10.1-6.6-.5 5.8-7 1.9-.1 4.1-3.6-3.2-5-1.2-1.1-2.5z"/>
+            <path id="mh-yavatmal" d="M604.5 193.3l-.2 0-.9 4.1 3.1-1 2.5 1.9-4.3 3.4-1.2 6-3.4-2-2.1 2.5-.2 4.3-1.7-.4-1 1.9-.7 8.9 2 .4 3.1 7.9 6.7 2.1-2.6 7.6 4.2 2.4-1.2 8.3-4.9 8.4-5.7 .8-6.7-8.5-7.3 3.4-11.8-3.6-1.4 4.2 2.3 2.4-3.8 4.8-.5 4.3-1.7 1.8-2.1-.7-2.4 3.5 0 2.8-.1 .1 .1 .1 .9 1.3 2.5-1.2-2.1 3.6 3.3-.5 4.7 3.5-2.2 4.4 5.4 .7-1.3 4.1 3.2 1.5-2.5 1-.6 4.8 3.9-2 5.5 7.9 .1 0 .2 .2 17.5 4.1 2.5 5.4 2-.2 .6 6.3-1.7 1 7.2 1.3 1.2 2.2 4.7-.5-.7 5.4-3.4 .7-1.5 4.9 6 1.1 6.8-4.3 3.1 3.1 1.8-1.7-2.3-3.3 2-1.2 0-2.8 1.9-1.4 3.1 2.6 2.6-4.1 3.7 4.7 3.9-1.5 2.5 6.7 2.7 0 1.2-4.4 5.3 4 5.2-3 2.8-4.7-1.9-3.7 8.2-1.2 .9-7.3-1.8-4-6-2.1-5 3.5-4.1-3.4-.9-3.3-7.3 1.7-.7-2.9-5.5-4.9-5.3 1.6-3.3-2.2-1.6-7.1 5.7-9.6 6.8-4.2 7.4 .1 4.6-2.1 2.4 3.5 3.5 .8 4.7-2.6 7.4 1.6 5.5-3.3 .7 2.9-1.9 2.4 1.5 2.1 6.4-6.1 .2 0 2.7 .1 .1 3.6 5.8 .6 .7 4.4 4.3 3.5 5.9 0 2.2 3.1 2.9-3.3 4.4-.6 16.9 4.1 3.1 3.1 2.5-2.1 5 .6 2.4 2.8 4.1-.6 .5-.1 4.6-.6-.1 2.2 2.6 1.5 5.9-1.5-1.5-3.5 1.7-2.7 8.6-.2 2.1-2.7 3.7 .4 2.1-3.6 5.4-2.6 1.7-3.7-6.9-2.5-.3-4.1 2.4-2.6-2.1-1.6 2.4-1.1-.4-2.3-3-1.7-1.2-5.2-3.4-.6 .4-2.2-3.4-3.2-6-2 1.5-2.8-3.3-2.8 .9-4.9-5.2-5.7-12.2 .7 .5-3.3-2.5-3-7.4 .9-3.5-2.2 .1-4.9-7.4-8.7 .1-2.1-10.1-.6-6.4-10.7-11.8 1.6-15.7-6-3.6-10.5 3.4-6.6 0-.1-2.2-.2-.4 1.8-5.2-1-.7 2.2-9.3 1.4 .2 2-2.2 1-2.1-.2-.5-3.9-6.3 .8-1.9 4.9-3 .2-2.7 4.7-4.8 1.5-.9 2.1-1.5-1 .6-5.1-2.7-2.2-3.4 1.8-3.1 5.8-3.6-2.5-3.8 5.6-10.5-4.8-2.9-.2z"/>
+            <path id="mh-jalna" d="M360.3 341.9l0 .1 0 .2 13.3 3.6 4-.2 .8-4.1 4-1.3 6.1 3.7 8.2-2.8 1.6 1.4-2.6 6 2.7 4.7 6.3-1.1 5-4.3 2.5 7.1 4.8 .5 2.4-3.7 12.7 4.2 .1 .1 .2-.2 .1-5.4 2.4 .8 1.1-3.3 2.8 .7 1.5-1.7-2.2-1.3 3-1.2 .7-8.5 1.5 .2 1.4-4.3 2.9 1.6 .8-2.4 2.4 .3 1.3-8.5 8-.5 .7-5.4-1.9-2.2 2.3-1.5-.2-6 4.5-2-.5-5.6-2.8-.4 0-2.6 6-2-3.4-3.4 .4-1.6 3.1 .2 .3-3.2 .1 .1 0-.1 .7-3.3 1.6 0 .1 0 0-.1-5.1-5.3 .2-3.4-10.1 0-2.1 2.1-2.9-3.1-3.6 5.7-4.8 1.8-5-1-13.8 4.1-1.2-2.6-3.7 1-2.3-3 .1-4-2.5-.8-1.3-3.5-4.2-.9 0-2.5-5.3-1.8-.3-1.9 6.9-2.7-.5-4.3 6-1.8-2.2-1.5 .6-1.7 4.6 .3 1.7-8.5 4.9-5.3-2-2.2 4-2 3.2-7.7-6.3-.1-1.7-5.5-4.1-.5-.8-2.3-6.4 7.7-7.6-1.3-4.6 1.8-.9-2.5 2.3-2.6 0-3.5 3 0-3.2-7.4 1.9-4.7-1.8-4.6 3.8-3.7 .1 0-13.5-3.7 2.8 4.1-2.8 .5-1.4 4.8 5.1 5.1-3.5 .7-.6-2.4-4.2-1.7-3.3 2.8-3.5-.2-1.2 3.6-2.8 1.8 2.1 1-.4 3.9 3 4.3-6.5 .7-4.1 3 1.5 3.4-2.5 5.7 .6 5.4-4 .8-2.5 10.7-4.5 .4 2.1 5.9-1.4 5.5 6.2 .1-.1 6.1 4.6 4.5-3.2 1.9-1.1 8 1.6 2.5-3 1.6 1.4 3.6-2.6 1.5 .9 12.8-5.5 4 1.6 4.7 6 .7 .8 3.1-2.9 13.3-2.2-.3-1 1.9z"/>
+            <path id="mh-ahilyanagar" d="M122.8 316.8l-.1 .1 .8 5.4 4.2 .6 .8 3.2 1.9-.9 .8 2.3 2.6 .7 .6 1.3-4.7 3 2.2 3.4 4.5 .4-.4 1.7 6.1 3.9 .1 0 .3-.2 3.4-.7 5.2 4.8 4.1-2.4 4.7 4.5 8.6-2.7 3.2 5.8 0 2.1-1.7 0 2.5 2.3-.2 3.6 1.6-1.4 .7 2.2 4.6 2.1-.6-1.4 8.2 1.6 .6 3 1.3-2.7 6.1 2.6 4.9-3 6.7 2.4-6 3.3-3.8 7.4-2.9-.6-4.3 12.2 4.6 2.8 1 4.8 8.9 8.5 1.4 6.1 2.2 2.1 2.8-.9 5.8 2.3-1.7 2.9 1.8 7.7 3.3-.8 2.1 3.5 4 .3-.3 4 4.2 2.5-4.6 3.3 4.5 3.6 4.8 .1-1 4 4.4 3.9-3.8 5.3 1.4 1.9 10.6 5.4 3.3-1.7-2.2-1.5 .5-1.9 5.6-1.9 2.5 2.7-1.4 7.1 1.5 3 7.8 .3 1.8 2.4-1.9 3.6 4.5 2.2 0 .2 .1 0 2.2 .7 1.8-2.9 5.1-.6 .8-2.7 10.8-3.2 1.3-4.2 7.6 1.7 6.4-13 8.1-.6 1.4-2.8 5.5 5.7 6.4-1.5 .1 0 1.9-.4 1.5-4.7 8.7 3.7 5.6-9.4 9.4-4.2 .3-5.2 4.6-.5 .2-1.6 0-.1-3.5-1.3 .3-3.5-3.7-2.1 0 2.4-2.1 1.2-6.9-3.4-1.1-5.2-5.1-5-2 7.8-2.4-2.5-2.5 .5-1.4-2.5-6.3 9.6-2.6 1.2-9.8-2.1-1.9 12-18-17.8 .5-2.6-2.8 .8-1.5-4-6.1 .1-.4-3.3-3 1-1.3-8.6-2.9 1.9-4-4.1 .4-3.8-2.4-1.1 2-2.5 1.3 2.6 4.4-1.9 5.2 3.4 .8-1.8 3.6-.1-.4-7.5-4.2-.7 .7-7.1 2.6-4.9 3.8 2.8 4.4 .9 1.7-1.4-.1 1.5 2.3-.9-.8 1 2.5 .5 2.3-.9-.9-1.9 4.2-.8-.9 5.8-2.2 0 1.4 1.6-2.4 1.6 11.4 2.3 1.8 3.2 3.4-1.3-2.9-3.8 1.4-1.9-1.2-3.3 3.5-2.4 1 5.7 4.4-.3 1.1 2-1.7 3.6 1.4 3.4 3.2 2.2 5.5-1.2-.2-4.8-6.6-.7 1-5.1-1.4-.8 3.3-2.2 6.7 2.5-4.1-9.4 2.6 .5-.2 2.8 6.8-1.8-4.7 7.5 9.1-1.4 .6 1.2 4.3-2.9-.4-2.6-6.2 1-.9-2.4 3.7-.8-.6-2.7-5.5-3.8 2.3-3.1 2.9 0 1.5-3.8 7.1-3.3 2.5-4 .1-2.5-2.7-.3 1.7-5.7-5.5-.8 .3-4.5-1.6-.8 0 .1-3.7 1.3-.3-1.9-8.9 3.8-3.3-1 2-3.4-1.1-2.1-2.3 1.4-.5-3.2 4.2-2.1-.2-2.6-2.1 .3-.5 2.3-.7-3.2-2 1.4-1.1-2-3.5-.5 .1-5-2 4.1-6.4-5.1-2.1-4.4-4 1-7.8-2.9-3.3 .9-2.5-2.6-4.7 .2-4.5-3-3.6 1.3-1.9-1.4-3.4 1.2-.4-2.1-4.3 1.1-4.7-5.2 .7-2-3.4-1.5-.1-2.4-6.3-4.4-1.2 1.9-.6-3.2-2.7 3.1-7-4.7-4.6 2.6 .7-9.2 6.4 1.3-1.3-9.4 3.7-1.9-.7-2.8-.1 0-.2 0-11.9-1-5.4-2.8-5.3 1.6 .2-3.9-2.7 0-1.8 2.7-7.3-.9-2.3 1.9-1.8-2.4-3.4-.1-1.9 2.4-2.1-2.6-.6 3.8-3.9-.8 0 3.6 2.9 .2 .3 3.4 10.5 4.4 1.3 8.8-5.5 .8-1.2 3.9-5.1-1.7-3.3 4.3-9.6 1.7-5.6 11.2-11.8-4-11.3 .1-3.7-5.5 .4-3.7-5.1-.3-2.3 1-3.2 7.1-2.1-.5 1.7 1.3-3 2.2 1.4 2.2-2 .2-.1 1.8-6.4 .8-4.8 4-5.6-1z"/>
+            <path id="mh-hingoli" d="M484.8 281.4l-.1-.2-.2 0-4.4 3.8-9-1.7-.1 0-1.6 0-.7 3.3 0 .1 .1 0 5.8 1.1 3.7-1.9 2 4.9-1.4 1.9 2.8-.9 .8-2.7 1.6 3.8 2.6-.4 2.4 2.6 3.7-1.5 1.9 6.9 3.3 3.6 2.6-6 1.1 7.9 2-1.6 1.6 1.6-.8-4 4.2-.6 1.7 3.9-1.6 3.2 3.1 1.3-.8 2.1 5-2.4 1.5 5.8-4 2-1 6-3.2-.2-.7 3.2 2 5.3 2.5 .6-2.6 3.1 7.1 .1-4.3 10.4 3.4 2.4-3.1 3.4 4 1.4 0-1.5 5.9-1.2 1.9 4.9 3.9-.5-1.3 4 4.3 .4 .7 1.7-2 4.2 4.3 1.1 3 2.6-.6 2.1 3.2 .8-3.3 1.3 .9 4.1-1.5 4.7 6.2 0 2.2-1.7 .7-4.6 3.1-1.4-1.3-12.3 5-5.8 1.8 .1 .6-6.1 4.8 .8 3.5-1.7 .2-3.2 8 2.1 4.5-4.9 3.6-.9-1.3-3 1.5-4 2.5 .2 2.3-5.7-.4-1.7-1.8 .8-.5-9.2-1.8-.7 3.4-3.8-2-1.2-.6-9.1 .1-.2-.1 0-5.5-7.9-3.9 2 .6-4.8 2.5-1-3.2-1.5 1.3-4.1-5.4-.7 2.2-4.4-4.7-3.5-3.3 .5 2.1-3.6-2.5 1.2-.9-1.3-.1-.1 0-.1-5.7 3.1 .1-5.9-3.5-.4 .9-4.1-1.6-2.3-11.7 7.4-5.1-7.8-8-2.9-.6 2.5-7.9 2.8-3.2 3.4-6.9-1.9-1.9 4.3-5.8-.8-1.1 3.9-2-1-.9 5-5.1-.3-1.9 3.6z"/>
+            <path id="mh-nanded" d="M581.6 304.7l-.2-.2-.1 .2 .6 9.1 2 1.2-3.4 3.8 1.8 .7 .5 9.2 1.8-.8 .4 1.7-2.3 5.7-2.5-.2-1.5 4 1.3 3-3.6 .9-4.5 4.9-8-2.1-.2 3.2-3.5 1.7-4.8-.8-.6 6.1-1.8-.1-5 5.8 1.3 12.3-3.1 1.4-.7 4.6-2.2 1.7-6.2 0 1.5-4.7-.9-.1-3.7 5.3 .6 4.7-2.8-.2 1.7 5.3-4.1 7.2-4-.3-1.1 2.8-2.9-2.7-3.1 4.1 3 1.3-.3 2.2 7.5-.8 .6 4.5-3.5 1.9-.1 0 0 .1 2.2 7.9 5.7-.5-1.2 10.8 10.9-1.8 .5-1.9 1.2 1.6 3.1-.3 2 1.6-4.3 1.2-.6 4.2 5.4-.1 1.5 3 6.7 1.5-.7 5.6 4.2 2.6-5.9 5.9 3.6 3-2.8 3.1 1.4 3.7 .3 0 5.8-2.5 .4-2 3 3.1 2.4-2.2 .9 6.3 4.9 1.1-2.3 3 .6 2.7-5.1 3.4 1 1.7 8.6-.4 1.2 5.1 2.1 .9 5.5-2.5 .2-3.4 4.6 2.2 2.3-3.3-6-4.9 3.7-4 .6-3.9-3.4-1.2-.1-1.7 6.9-.5-4.3-2.8 2.9-.1 .4-2.2 3.2 1.3 .2-2.5-2.3-1 1.3-5.6 6.1-.8 1 3.1 9.8-3.3 1.4-4.1-2.4-9.8 2.8-4.3 1.8-.6 2.3 2.9 6.2-15.4 13-3.1 0-1.7-5.4-3-2.1-4.7-5.1-.6 1.9-5.1-4.7 .4 .3-4.1-6-.1-.8-10.5 4.2 1.4 1.3-6.8 2.4 2.4 2.3-.3-2-5.7 3.2-5.8-1.5-1.2 2.8-8.3 4.3-1.6-5-2-.3-2.6 5.8-1.5 3.7-3.3 11.9 9.1-.8 2.5 2.4 1.7 2.8-2.2 1.2 1.9 3.3-1.2 3.5 2.5 4.2-2.3-.6-3.9 2.1-4.6-2.6-4.4 1.8-5.7-1.3-2.2 2.2 .7 3-3.3 2.9 .5 3.1-3.4 2 .9 2.3-1.8-1.6-10-2.2-1.5 3.5-1.9 .2-4.8-1.8-4.9-3.3-2.4 1.6-3.4 4.3 .1 3.7-2.7 2.6-8.6-.9-3.1-2.8-1.1 .3-3-6-1.2 2.5-8.4-6.4 6.1-1.5-2.1 1.9-2.4-.7-2.9-5.5 3.3-7.4-1.6-4.7 2.6-3.5-.8-2.4-3.5-4.6 2.1-7.4-.1-6.8 4.2-5.7 9.6 1.6 7.1 3.3 2.2 5.3-1.6 5.5 4.9 .7 2.9 7.3-1.7 .9 3.3 4.1 3.4 5-3.5 6 2.1 1.8 4-.9 7.3-8.2 1.2 1.9 3.7-2.8 4.7-5.2 3-5.3-4-1.2 4.4-2.7 0-2.5-6.7-3.9 1.5-3.7-4.7-2.6 4.1-3.1-2.6-1.9 1.4 0 2.8-2 1.2 2.3 3.3-1.8 1.7-3.1-3.1-6.8 4.3-6-1.1 1.5-4.9 3.4-.7 .7-5.4-4.7 .5-1.2-2.2-7.2-1.3 1.7-1-.6-6.3-2 .2-2.5-5.4z"/>
+            <path id="mh-parbhani" d="M468.8 286.7l-.1 0-.1-.1-.3 3.2-3.1-.2-.4 1.6 3.4 3.4-6 2 0 2.6 2.8 .4 .5 5.6-4.5 2 .2 6-2.3 1.5 1.9 2.2-.7 5.4-8 .5-1.3 8.5-2.4-.3-.8 2.4-2.9-1.6-1.4 4.3-1.5-.2-.7 8.5-3 1.2 2.2 1.3-1.5 1.7-2.8-.7-1.1 3.3-2.4-.8-.1 5.4-.2 .2 .1 .1 1.7 3.9 9.9-2.9 6.5 3.5 0 10.5-3.3 2.2-1.4 3.9 3.3 1 3.2-4.2 4.1 5 2.9-.7-.3 3.2 2.4 2.8-1.7 .8 2.1 4.4 2.8 1-.2 5.9 3 .5 2.1 4 1.5 .1 .4-4 5.9 .8-.4 8.7 4.6 .8 2.9 6 3.1 .8 .8 7 5.2 1 .1 .1 .1-.1 2.3-3.3 4.3 .1 .1-2.4 8.6-1.8 3.6-3.3 13 .8 .1 0 3.5-1.9-.6-4.5-7.5 .8 .3-2.2-3-1.3 3.1-4.1 2.9 2.7 1.1-2.8 4 .3 4.1-7.2-1.7-5.3 2.8 .2-.6-4.7 3.7-5.3 .9 .1-.9-4.1 3.3-1.3-3.2-.8 .6-2.1-3-2.6-4.3-1.1 2-4.2-.7-1.7-4.3-.4 1.3-4-3.9 .5-1.9-4.9-5.9 1.2 0 1.5-4-1.4 3.1-3.4-3.4-2.4 4.3-10.4-7.1-.1 2.6-3.1-2.5-.6-2-5.3 .7-3.2 3.2 .2 1-6 4-2-1.5-5.8-5 2.4 .8-2.1-3.1-1.3 1.6-3.2-1.7-3.9-4.2 .6 .8 4-1.6-1.6-2 1.6-1.1-7.9-2.6 6-3.3-3.6-1.9-6.9-3.7 1.5-2.4-2.6-2.6 .4-1.6-3.8-.8 2.7-2.8 .9 1.4-1.9-2-4.9-3.7 1.9z"/>
+            <path id="mh-pune" d="M142.5 341.7l-.3 .2 .1 .1 1.8 6.9-2.6-1.4 .1 1.4-3.7 1-.2-1.5-8.2 4.1 2.5 6.3-3.9 1.6-3.7 4.5-2.1-.9-.4 2.2-7.9 1.1-1.6 3.6 2 1.9-.5 2.9-1.9-1.4-.1 0 0 .1-1.6 4.2 1.9 1.3-.2 3.9-1.3 1 3-.2-.2 3.9 1.8 .5-5.2 5.9-3.5-1.8-.2 1.7-2.1 .1-.4 4.6-3.3 1.7 1.2 2.1-1.9 4.9-2.8 2.2-1.5-1.3-1.2 7.6-3.4 4.6 .6 4.4-2.8 2.6 5.1-1.1 1.7 7-6.5 5.7-1.3 6.5 4.3-.1-2 3.4 6.5 3.3-2.7 1.5 .6 1.5-2.3-.4 .6 1.9 5.1-3.8-1.1 12.5 2.5-.4 .4 3.8 2.3 1.9-2.9 6.2 6.9 1.1 .2 4.2 2.7-1.8 1.7 1.2-1.1 2 3.8 1.6-2 7.1 2.1-.3 .4-2.3 1.9 1.4 .2-2.2 2.8 4.5 1.9-1.5 8 3.5-3.7 2-.7 3-3 .6 .5-2.8-1.6 4 1.9 1.4-.9 2.1 2.1 .6-.9 2.1 5.5 3.7 0 .1 5.4-2.1 6.5 1.1 1 1.8 3.1 .3 2.4-2.2 5.4 .9 2.6-7-2.2-4.2 4.8-1-3.4-4.8 2.4-2 1.2 2.9 4.9-2.7 5 3.5 2.3-.8 2.8 3.3 3-1 2.9 2.4 4.9-1.5 21.6 8.3 6.4-3.8 3.3 3.4 6.6 .8 2.8 2.3 11.8-3 2.7 3 5.7-1.4 1.3 1.7 2.9-3.3 5.5 5.1 .1 .1 .2 0 6.4 .5 4.3 3.5 2-2.3 1.4 2.7 3.8 .2-2.1 5.8 11 .7 .6 2 9 2 .7 1.7 3.5-1.2-.4-2.8 2.7 1.2 1.8-1.1-.8-1.8 3.7 .3 2.1-2.4-1.5-1.8 2.2 0-2.6-3.8-1.3 3.1-3.7-.5-2.1 3.7-4.1-1.9 8.9-12.8 4.4-1 4-4.6-8.7-1.2 1.8-12.2-10.1 3.8-1.6-2.6 3.9-6.7-6.1 3-5-3.3-13.2 2.4-5.2-5.6 1.1-1.5 5.1 .1-1.8-4 0-.2 0-.2-4.5-2.2 1.9-3.6-1.8-2.4-7.8-.3-1.5-3 1.4-7.1-2.5-2.7-5.6 1.9-.5 1.9 2.2 1.5-3.3 1.7-10.6-5.4-1.4-1.9 3.8-5.3-4.4-3.9 1-4-4.8-.1-4.5-3.6 4.6-3.3-4.2-2.5 .3-4-4-.3-2.1-3.5-3.3 .8-1.8-7.7 1.7-2.9-5.8-2.3-2.8 .9-2.2-2.1-1.4-6.1-8.9-8.5-1-4.8-4.6-2.8 4.3-12.2 2.9 .6 3.8-7.4 6-3.3-6.7-2.4-4.9 3-6.1-2.6-1.3 2.7-.6-3-8.2-1.6 .6 1.4-4.6-2.1-.7-2.2-1.6 1.4 .2-3.6-2.5-2.3 1.7 0 0-2.1-3.2-5.8-8.6 2.7-4.7-4.5-4.1 2.4-5.2-4.8z"/>
+            <path id="mh-beed" d="M344.6 337.1l1.6 .8-.3 4.5 5.5 .8-1.7 5.7 2.7 .3-.1 2.5-2.5 4-7.1 3.3-1.5 3.8-2.9 0-2.3 3.1 5.5 3.8 .6 2.7-3.7 .8 .9 2.4 6.2-1 .4 2.6-4.3 2.9-.6-1.2-9.1 1.4 4.7-7.5-6.8 1.8 .2-2.8-2.6-.5 4.1 9.4-6.7-2.5-3.3 2.2 1.4 .8-1 5.1 6.6 .7 .2 4.8-5.5 1.2-3.2-2.2-1.4-3.4 1.7-3.6-1.1-2-4.4 .3-1-5.7-3.5 2.4 1.2 3.3-1.4 1.9 2.9 3.8-3.4 1.3-1.8-3.2-11.4-2.3 2.4-1.6-1.4-1.6 2.2 0 .9-5.8-4.2 .8 .9 1.9-2.3 .9-2.5-.5 .8-1-2.3 .9 .1-1.5-1.7 1.4-4.4-.9-3.8-2.8-2.6 4.9-.7 7.1 4.2 .7 .4 7.5-3.6 .1-.8 1.8-5.2-3.4-4.4 1.9-1.3-2.6-2 2.5 2.4 1.1-.4 3.8 4 4.1 2.9-1.9 1.3 8.6 3-1 .4 3.3 6.1-.1 1.5 4 2.8-.8-.5 2.6 18 17.8 1.9-12 9.8 2.1 2.6-1.2 6.3-9.6 1.4 2.5 2.5-.5 2.4 2.5 2-7.8 5.1 5 1.1 5.2 6.9 3.4 2.1-1.2 0-2.4 3.7 2.1-.3 3.5 3.5 1.3 .1 .1 8.9 6.6 1.2-5.9 7 2.1 2.2-.9 5 3.3 1.6-2.3 6.7 1.8-.2 1.4 10 1 1.1 4.5 5.5-1.3-1.5 3 1.3 1.1 1.8-.3 .5-2.8 5.3 4.5 9.2-2 2.5 1 .6 3 1.1-3.6 10.2 1.1 2.3 2.2 .2 0 .1 0 1.8-2.2 11.8 4.3 .9-7.4 1.7-1.2 5.6-1.2 1.5-2.3 .9 3.3 3.4-.6 4.3-4.5 4.4 4.5 1.5-7.2 5.2-.3-.7 3.7 5.7 1.5 .3-1.8-2.3-.8 2.4-4.7 6.2-.9-1.4-6.2 0-.1-.1-.1-5.2-1-.8-7-3.1-.8-2.9-6-4.6-.8 .4-8.7-5.9-.8-.4 4-1.5-.1-2.1-4-3-.5 .2-5.9-2.8-1-2.1-4.4 1.7-.8-2.4-2.8 .3-3.2-2.9 .7-4.1-5-3.2 4.2-3.3-1 1.4-3.9 3.3-2.2 0-10.5-6.5-3.5-9.9 2.9-1.7-3.9-.1-.1-.1-.1-12.7-4.2-2.4 3.7-4.8-.5-2.5-7.1-5 4.3-6.3 1.1-2.7-4.7 2.6-6-1.6-1.4-8.2 2.8-6.1-3.7-4 1.3-.8 4.1-4 .2-13.3-3.6 0-.2-.1 .2-6.5-.3-7.5-7.2z"/>
+            <path id="mh-mumbai" d="M28.7 407.7l.5 .8 4.1-6.7 5.3-3.8-1-4.7-.2-.1-2.4-1.1-.2-7.5-4.9-.1-.8 3.3-1.9-.5-.1 5.4-2.7 4.3 3.7 .8 .3 2.9-2.6 1.8z"/>
+            <path id="mh-latur" d="M493.6 422.1l-.1 .1 0 .1 1.4 6.2-6.2 .9-2.4 4.7 2.3 .8-.3 1.8-5.7-1.5 .7-3.7-5.2 .3-1.5 7.2-4.4-4.5-4.3 4.5-3.4 .6-.9-3.3-1.5 2.3-5.6 1.2-1.7 1.2-.9 7.4-11.8-4.3-1.8 2.2-.1 0 0 .6-.8 3.9-1.8 .3 1.8 12.5-5.1-1.6-2.8 5.1 6.6 3.7 3.8-3-.6 6 3.9 1.3-.3 6.1-3.7 4 .2 2.3 1.9 .2-2.5 6-.2 9.3 5.8 1.6 .5 2.5 5.7-1.5 5.6 6.9 8.2 1 .5-3 1.6 .6-.4 2.7 1.8 .2 1-1.8 2.4 1.2 1.6-1.7 5.3 .2-.9 4 9 1.3 1.2 3.3-1.9 .4 .2 6.1 5.9 0 1.9 2.3 .1 0 3.3-.1 .8 2.9 3.8 .9 .4-2.1 3.6-1.5 5.3 .6 2-2.9 2.1 .2-1.6-11.8 1.1-3.3 4.5-.6-.9-5.4 2.6-1.9-5.4-2.3 1.2-5.4 1.3 .4 1.1-4 3.2-.5 2.7 3.9 2.7 .3 1.1-2.9 3.7 3.9 5.7-.7-1.7-5.1 6.5-2.6 2.8-8.5 4.5 .6-1.6-4.6 2.3-1.2 .8-5 2.5-.7-1.5-2.2 .9-3 2.8-1.2 .1-.1-1.4-3.7 2.8-3.1-3.6-3 5.9-5.9-4.2-2.6 .7-5.6-6.7-1.5-1.5-3-5.4 .1 .6-4.2 4.3-1.2-2-1.6-3.1 .3-1.2-1.6-.5 1.9-10.9 1.8 1.2-10.8-5.7 .5-2.2-7.9 0-.1-13-.8-3.6 3.3-8.6 1.8-.1 2.4-4.3-.1z"/>
+            <path id="mh-dharashiv" d="M357.7 428.8l-.1-.1 0 .1-.2 1.6-4.6 .5-.3 5.2-9.4 4.2-5.6 9.4-8.7-3.7-1.5 4.7-1.9 .4-.1 0 0 .1-2 3.3 .8 7.3-2 3.9 5.8 2 6.4 7.8 1.8-.2-1 8.2 4.1 .3-1.2 2.7 2.2 4.4-1.1 3.7 4 2.1 .2-1.6 2.6-.3 .2 2.8 1.9-.6 2.7 3.2 5.2-13.3 2.2-2.1 4.9 1.3 .1-2.8-1.8-.7 3.9-7.4 8.4-.9 1.3-3.3-2.7-4.1 2.1-4.8 4.7-.8 3.9 7.6 12 2.7 6.1 16-1.4 4.8 2.7 4.1-2.3 4.4 .8 2.4 1.3 2.6 3.6-.3 1.1 2.6-1.3 1.7 4.1 1.5-4.7 8.8-6.8-.2-1.8-3.8-6.5-.6-1.9 7.7 2.3 9.9 6.4 4.6 3.7-2.5 3 4.3 1.7-3.2 4.6 2-1.9 9.9 10.1-3.6 1.7 1.7 3.2-.4 2.2 4.3 3.3 .5-1.2 2-2.1-.4-.3 2.3 5.2 2 4-.6 5.7-5.1 3.1 0 3.2 4.1 4.1-.1 2.7 1.4 .1 3.3 5.8 2 7.3-2.2-.3-6.8 4.4-.1-.1-5.6 5.9-.1-.3 6.9 1.4 0 4-8.1 5.8 10.4 3.2 .8 1-5.8 3.5-1.3-1.7-5.5 5.7-.7 3.4-5-2.8-3.3-3.4-.5 .2-5.2-.1-.3-1.9-2.3-5.9 0-.2-6.1 1.9-.4-1.2-3.3-9-1.3 .9-4-5.3-.2-1.6 1.7-2.4-1.2-1 1.8-1.8-.2 .4-2.7-1.6-.6-.5 3-8.2-1-5.6-6.9-5.7 1.5-.5-2.5-5.8-1.6 .2-9.3 2.5-6-1.9-.2-.2-2.3 3.7-4 .3-6.1-3.9-1.3 .6-6-3.8 3-6.6-3.7 2.8-5.1 5.1 1.6-1.8-12.5 1.8-.3 .8-3.9 0-.6-.2 0-2.3-2.2-10.2-1.1-1.1 3.6-.6-3-2.5-1-9.2 2-5.3-4.5-.5 2.8-1.8 .3-1.3-1.1 1.5-3-5.5 1.3-1.1-4.5-10-1 .2-1.4-6.7-1.8-1.6 2.3-5-3.3-2.2 .9-7-2.1-1.2 5.9z"/>
+            <path id="mh-solapur" d="M267.9 474.5l-.1 0 0 .2 1.8 4-5.1-.1-1.1 1.5 5.2 5.6 13.2-2.4 5 3.3 6.1-3-3.9 6.7 1.6 2.6 10.1-3.8-1.8 12.2 8.7 1.2-4 4.6-4.4 1-8.9 12.8 4.1 1.9 2.1-3.7 3.7 .5 1.3-3.1 2.6 3.8-2.2 0 1.5 1.8-2.1 2.4-3.7-.3 .8 1.8-1.8 1.1-2.7-1.2 .4 2.8-3.5 1.2-.7-1.7-9-2-.6-2-11-.7 2.1-5.8-3.8-.2-1.4-2.7-2 2.3-4.3-3.5-6.4-.5-.2 0-.1 .1-5.7 3-1.2 10.5-2.1 2.4 .1 3.6-3.5 3.6 4.3 1.7 2.7-4.1 2.9 4.2-.8 2.3 2.3 .4-.5 2.5 5.7-1.5-1.2 1.2 2.4 2.3-1.3-1.3-.7 2 2.9 1.2 1.9-2.2 6.9 6.1 3.9-.1-.7 4.2 2.4 1.4 2.5 6.7 .1 .2 .3 0 1.8 1.3-.9 4.9 5.3-1.5 .1 3.4 2.9 2.5-5.8 4.5 3.8 4.9 7.5-3.2 1.3 3.6-.9 6.1-4.4 1.6 1.2 4.8-4.5 3-1.3 6.4-6.1 2.4-2.7 6.7-4.4 2 2.4-.6-.7 1.7 1.9 1.2 1.9-.9-1 1.8 6.4 1.2 1.5-2.1-1.2-1.5 4.2 .8 4.4-4.1 7.5 .5 .3-3.2 1.6-.5 10.3 1.9 2.9-4.4 2.7 2.1 2.5-.4-1 5.3-3 1.9 1 2.1 5.5-.2 .2 4.7 3.1 .2 .9-3.1-2.4-2.8 .4-2.9 5.2-.4 .5-2.6 3.7 .4 .5 5.8 4.3 .6 1.8-10.1 11.5 3.2 3.2-4.7 7.2-3.5 .7-5-3.5-.8-.8-4 4.7-1.1-.8-3.6 3.1-7.2 5.1 2.7 1.8 5.9 5.1-1.4 7.1 6.4 2.5-.4 .9-6.1 3.5 1.3 1.2 3.2 2.8-4.1 .8 7.7 4.8 4.3 9.9-3.9 5.5-.2 2.3 3 4.7-4.9 5.2 3.2 1.7 5.6-.7-6.6 8.5-3.3 1.1 2.4 2.5-.1 .5 3.3 4.9 .3-.4-2 3.7-.8 1.1 5.1 3.5-.1 3.4-4.6-.3-2.5-5.5-.8 1-7.4-4.6 .3-.3-4.6 5.3-2.5-3.5-.3 .1-2.5 2.4-1-.5-2.2-2.6-.6-1.2-6.8 10.6-.9 1.1-5-5.8-2-.1-3.3-2.7-1.4-4.1 .1-3.2-4.1-3.1 0-5.7 5.1-4 .6-5.2-2 .3-2.3 2.1 .4 1.2-2-3.3-.5-2.2-4.3-3.2 .4-1.7-1.7-10.1 3.6 1.9-9.9-4.6-2-1.7 3.2-3-4.3-3.7 2.5-6.4-4.6-2.3-9.9 1.9-7.7 6.5 .6 1.8 3.8 6.8 .2 4.7-8.8-4.1-1.5 1.3-1.7-1.1-2.6-3.6 .3-1.3-2.6-.8-2.4 2.3-4.4-2.7-4.1 1.4-4.8-6.1-16-12-2.7-3.9-7.6-4.7 .8-2.1 4.8 2.7 4.1-1.3 3.3-8.4 .9-3.9 7.4 1.8 .7-.1 2.8-4.9-1.3-2.2 2.1-5.2 13.3-2.7-3.2-1.9 .6-.2-2.8-2.6 .3-.2 1.6-4-2.1 1.1-3.7-2.2-4.4 1.2-2.7-4.1-.3 1-8.2-1.8 .2-6.4-7.8-5.8-2 2-3.9-.8-7.3 2-3.3 0-.1-6.4 1.5-5.5-5.7-1.4 2.8-8.1 .6-6.4 13-7.6-1.7-1.3 4.2-10.8 3.2-.8 2.7-5.1 .6-1.8 2.9z"/>
+            <path id="mh-satara" d="M127.8 513l-.1 .2-3.5 4.8 1.2 2.3-4.8 4-2.3-.8-5.3 6.1 4.1 2.1 .2 .3 .2 0 2.9 3.5-1.4 2.7 2.2 4.3-2.5 .8 1.2 1.6-2.8 6.6 2.6 2.7 2.9-1.4 2.3 2.1 2-1.5 4.3 2.8 1.6 3.6-1.2 3.8 3.6 .9-.6 6 3.6 2.2-6.2 8.7 1.2 7.9-4.4 4-3 .2 5.1 4.9-.8 7.2 2 4.1 0 .1 .1 0 6.1-2 2.3 3.5 8.2 3 5.9 9 11.4 2.9 6.2 5.2 2.4-1.9 5.3 .5 1.8-2.9 2.2 1.3 3.3-1.4 2.4-3 8.3 1 .1-1.7-1.7 0 2.5-2.1-.7-1.5 3.5 .6 1-2-2.4-3.5 2.7-3.1-2.9-1.2-1-4.6 4.4-2.5-1.5-3 1.1-2.6-4.1-.6 3.5-7.4 7.5-.1-.4 1.4 18.4 3.4 3.6-4.6 6.6 .8 1.5-4.5 3.5 6.1 5.5 1.5 1.7-.8 1.3-5.9-1.3-5.7 14.8 4 6-7-.3-6.2 5.6-8.6 .2-.1-.1-.2-2.5-6.7-2.4-1.4 .7-4.2-3.9 .1-6.9-6.1-1.9 2.2-2.9-1.2 .7-2 1.3 1.3-2.4-2.3 1.2-1.2-5.7 1.5 .5-2.5-2.3-.4 .8-2.3-2.9-4.2-2.7 4.1-4.3-1.7 3.5-3.6-.1-3.6 2.1-2.4 1.2-10.5 5.7-3 .1-.1-.1-.1-5.5-5.1-2.9 3.3-1.3-1.7-5.7 1.4-2.7-3-11.8 3-2.8-2.3-6.6-.8-3.3-3.4-6.4 3.8-21.6-8.3-4.9 1.5-2.9-2.4-3 1-2.8-3.3-2.3 .8-5-3.5-4.9 2.7-1.2-2.9-2.4 2 3.4 4.8-4.8 1 2.2 4.2-2.6 7-5.4-.9-2.4 2.2-3.1-.3-1-1.8-6.5-1.1z"/>
+            <path id="mh-ratnagiri" d="M54 519.2l.1 .3-1.3 4.3 3.1 1.5-.4 3.4 4.9 8-.6 4.2 2.9 2.4 2.5 9 1.3-.6-.6 2.5-3 .9 3.6 7.2-2.1 .2 2.1 4.5 3.9 2.3-4.7 3.4 5.6 5.8 .3 8.5 2.9 .6-5.3 4.2 2 2.5 2.8-.2 2.8 6.4-1.4 .8 3 .9 .6 5.2-2.7-.1-.4-2.6-4 .4 1.7 3.7 .3-1.5 2 2 2.4 8.5 1.4-.5-2.9 .5 5.4 5.2-1.5 .3 .5 5.3 2 1.5 .6-1.8-.2 7.8-1.3 2.2-2.2-1.6-.4 2.7 3.3 1.8-1.4 3.3 3 .3-2.3 11.6 3.1 .1-2 1.4 1.7 2.5-1.5 .4 .9 5.1 2.7 1.4-1.5 9.5 1.6 4.3 3.1 .7-1.9 .7-.9 5.2 2.4 .7-1.4 2.3 2.6 .7-4.2 1.6 1.8 5.1 3.9 6.1 6.3-.2 6.1 2.6 3.4-3.3 5.6 .7 4.2-3.8 2.4 .1 2.6-4.8 2.9 2.6 5.5-7.9 2.1 2.7 7 0-1.7-4.8 2.2-3.1 9.4 2 .1 0 .1-.1 .8-3.9-5.7-3.3 3-3.3-.8-2.6-2-1.8-2.5 .8-1.2-2.1-2.5 1.1 .1-4-6.1-3.5 3.2-1.9 1.8 1.2 1.8-2.4-3.6-6.2 .5-1.7 2.4 1.9 3.4-1 .7-2.4-3.9-4 .7-1.4 2-2.7 4.3 .7 1.5-1.6-1.6-4.8 1.1-2.5-3.2-.4 .3-2.9-7.3-5.8-.9 1.2-3.2-2.8-2.6 .2-.3-2.2 2.5-1.5 .1 0-.1-.1-1.6-1.1 2.6-3.4-2.7-3 .2-3.8 0-.1 0-.1-2-4.1 .8-7.2-5.1-4.9 3-.2 4.4-4-1.2-7.9 6.2-8.7-3.6-2.2 .6-6-3.6-.9 1.2-3.8-1.6-3.6-4.3-2.8-2 1.5-2.3-2.1-2.9 1.4-2.6-2.7 2.8-6.6-1.2-1.6 2.5-.8-2.2-4.3 1.4-2.7-2.9-3.5-.2 0-.3 .4-2.1 1.3-2-2.3-3.3 4.1-2-2-5.2 1.9-2.3-7.3-2.4 3.3-4.2-.6 .4-4.7-3.9-5.9 2.1-4.3-1.6-2.5-1.4 1.9-.7-1.8-3.3 .2-1.6-6-13.4 1.4-7.1 10.1-3.6-1.2z"/>
+            <path id="mh-sangli" d="M277 563.5l-.3 0-.2 .1-5.6 8.6 .3 6.2-6 7-14.8-4 1.3 5.7-1.3 5.9-1.7 .8-5.5-1.5-3.5-6.1-1.5 4.5-6.6-.8-3.6 4.6-18.4-3.4 .4-1.4-7.5 .1-3.5 7.4 4.1 .6-1.1 2.6 1.5 3-4.4 2.5 1 4.6 2.9 1.2-2.7 3.1 2.4 3.5-1 2-3.5-.6 .7 1.5-2.5 2.1 1.7 0-.1 1.7-8.3-1-2.4 3-3.3 1.4-2.2-1.3-1.8 2.9-5.3-.5-2.4 1.9-6.2-5.2-11.4-2.9-5.9-9-8.2-3-2.3-3.5-6.1 2-.1 0 0 .1-.2 3.8 2.7 3-2.6 3.4 1.6 1.1 .1 .1 .1-.1 4-.7 .8 3.1 2.8 .6 .4-4.4 8.9 4 7.6 10.1 1.9-.5 5.9 5.1-.6 5.8 2.1-1.1 3.8 1.6-.1 5.5 5.1 4.8 3.1-2 3.5 .7 3 3.7 3.4-2.4 4.3 1.2 1.4-2.6 2 3.5 5.2-4.1 1.2 2.7 7.3 3.1 1 2.4 4.8-3.7 1.6 .9-1 3.7 6.1-.7 2-2.1 2.5 1.5 .4 3.4 2.1-3.7 5.2 6.7 7.9 2.2 2.1 4.4 6.5 2.4-.9 2.4 4.9-.4 4.7-4.1 9.3-2.7 8.3 0-2.1-11.4 7-2.3 .4-3.6-5-2.6 1.2-1.8 3.9 2.2 0-2.6 3.4-.6 4 1-.1 2.1 7.6-3 .9 4.8 2.5 0 2.3 4.9 6.2-.1-.8 4.1 3.8 .2 2.8-3.3 3.3 .6 2-2.2-.3-9.6 8.4-.2 5.1-2.8 4.2 1.7 4.5-2.7 2.8 5.5 4.8-3.1 4.6 .4 .7-5.5 4 .6 .1 4.3 3.1 .1 1.3 2 3.1-1-.1-9.6-3.4 .1 1.1-2.5 3.1-1-.5-6.4-2.6 0-3-7.3 4.4-5.2-.5-6.1-3.6-1.4-2.8-3.9-7.2 3.5-3.2 4.7-11.5-3.2-1.8 10.1-4.3-.6-.5-5.8-3.7-.4-.5 2.6-5.2 .4-.4 2.9 2.4 2.8-.9 3.1-3.1-.2-.2-4.7-5.5 .2-1-2.1 3-1.9 1-5.3-2.5 .4-2.7-2.1-2.9 4.4-10.3-1.9-1.6 .5-.3 3.2-7.5-.5-4.4 4.1-4.2-.8 1.2 1.5-1.5 2.1-6.4-1.2 1-1.8-1.9 .9-1.9-1.2 .7-1.7-2.4 .6 4.4-2 2.7-6.7 6.1-2.4 1.3-6.4 4.5-3-1.2-4.8 4.4-1.6 .9-6.1-1.3-3.6-7.5 3.2-3.8-4.9 5.8-4.5-2.9-2.5-.1-3.4-5.3 1.5 .9-4.9z"/>
+            <path id="mh-kolhapur" d="M133.8 621.2l-.1 .1-.1 0-2.5 1.5 .3 2.2 2.6-.2 3.2 2.8 .9-1.2 7.3 5.8-.3 2.9 3.2 .4-1.1 2.5 1.6 4.8-1.5 1.6-4.3-.7-2 2.7-.7 1.4 3.9 4-.7 2.4-3.4 1-2.4-1.9-.5 1.7 3.6 6.2-1.8 2.4-1.8-1.2-3.2 1.9 6.1 3.5-.1 4 2.5-1.1 1.2 2.1 2.5-.8 2 1.8 .8 2.6-3 3.3 5.7 3.3-.8 3.9-.1 .1 .1 0 1.2 5-3.7 7.6-2 .7 3.7 2.1-.7 2.5 2.8 4.3 2.5-.3 .4 3.4-6.3 6 3.5 4-3.8 3.1 2 2.8-1.2 .9 .9 2 1.1-2 5.8-1.5-3 6.1 4.5 4.3-3.3 2.1 6.2-1.9-2.2 5.2 4 .1-2.2 2 .7 1.4-3.2 .3-1 4.4-7.6-1.9 1 1.9-2.3 5.5 3.1 3.1-2.1-2.8 2.3-1.9 4.4 2.3 .9-1.4 10.3 .8 1.9 2.7-1.5 1.3 .8 3.1 5.1 .7 1.8-2.5 4.2 5.5-5.9 6.4 3.3 1 2.4 9.6-7.4 4.8 .4 4 8.2-4.8 .6 2.3 4.5-1.3-.3 1.4 1.8-.1-.6 4.5 2.4 1.7 4.2-1 3-.7 .5 5.4 3.6-1.4 2.1 1.7 9.8-5.6-.9-3.9 2.7-4.1-5.3-.7 3.6-5 2.3 5.1 2.2-.2-2.3-6.2 5.2-6.5 3.9-10.9-4-2.1-5.8 3-1.4-.4 .9-2-1.9 .1 1.3-3.1 6.6-4.2 6.8 2.6-.5-7 3.3-7-3.2-6-1.5 1.2-6.1-2.2-.3-3.1-3.8 .6-1.2 2-3.2-4 .5 2.3-3 .4-.5-1.6 2.6-1.7-3.1-3.6 1.2-2-1.1-4.8 2.2-1.6 2.1 3.4 1.2-4.9-3.4 .5-.3-6.7-5.2-1.1 .2-5.3-3.6 3.2-1.6-2.2 3.7-1-1.6-4.4 1.5-.6 .7 2.6 2.2-.6 .5 3.2 1.2-6.4 2.8 .8 2-1.5 .2 2.7 2.6 1.3 2-6.9 8.4-3-1.4-5.1 2-2.1 2.1 4.2 6.6-.6-.1 5 2.8 1.3-1.4 2.8 2 1.2 3.4-1.4 4.2-2.4 .4-3.3 5.9 .2-4.2-3.9 1.4-3.3 2.9-1.5 .1-4.7 .1-.1 .9-2.4-6.5-2.4-2.1-4.4-7.9-2.2-5.2-6.7-2.1 3.7-.4-3.4-2.5-1.5-2 2.1-6.1 .7 1-3.7-1.6-.9-4.8 3.7-1-2.4-7.3-3.1-1.2-2.7-5.2 4.1-2-3.5-1.4 2.6-4.3-1.2-3.4 2.4-3-3.7-3.5-.7-3.1 2-5.1-4.8 .1-5.5-3.8-1.6-2.1 1.1 .6-5.8-5.9-5.1-1.9 .5-7.6-10.1-8.9-4-.4 4.4-2.8-.6-.8-3.1z"/>
+            <path id="mh-sindhudurg" d="M88.8 698.1l-2.5 2.5 .6 3.6 4.3 8.8 4.1-.6-3.6 .8 1.2 5.7 6-2.9 5.6 .4 1.3-2.9-1.1 2.9 4.1-.2-10.9 1.4-.9 2.3-1.5-.7-1.8 2.3-.1-1.6-.4 3.1 8.4-1-5.9 1.4-.5 3 3 7.9 4.7-4.4-4.5 4.6 5.3 18.2 .1 9.4 3.1 2.2 3.3 12.5 3.5 0 5.8 3.5 4.5 7.3 4.7 12.2-1.4 1.5 4.8 2.6 4.1 .4 1.7-2 5.1 1.2 4.7-1.9 4.5-7.3 2 3.1-.5 2.9 7.6 1.1 .6 5.5 2.4 1 .4 7.6 6.4 3.1 1.2-2.1 9.8-3-3-3.3 4.5-1.1-.4-5 4.7-3.8 4.7-1 .9-2.6 0-.2-4.2 1-2.4-1.7 .6-4.5-1.8 .1 .3-1.4-4.5 1.3-.6-2.3-8.2 4.8-.4-4 7.4-4.8-2.4-9.6-3.3-1 5.9-6.4-4.2-5.5-1.8 2.5-5.1-.7-.8-3.1 1.5-1.3-1.9-2.7-10.3-.8-.9 1.4-4.4-2.3-2.3 1.9 2.1 2.8-3.1-3.1 2.3-5.5-1-1.9 7.6 1.9 1-4.4 3.2-.3-.7-1.4 2.2-2-4-.1 2.2-5.2-6.2 1.9 3.3-2.1-4.5-4.3 3-6.1-5.8 1.5-1.1 2-.9-2 1.2-.9-2-2.8 3.8-3.1-3.5-4 6.3-6-.4-3.4-2.5 .3-2.8-4.3 .7-2.5-3.7-2.1 2-.7 3.7-7.6-1.2-5-.1 0-.1 0-9.4-2-2.2 3.1 1.7 4.8-7 0-2.1-2.7-5.5 7.9-2.9-2.6-2.6 4.8-2.4-.1-4.2 3.8-5.6-.7-3.4 3.3-6.1-2.6-6.3 .2z"/>
+            <path id="mh-thane" d="M24.7 351.8l0-.1-1.2 5.6 4.7 2.4 1.8-2.6 3-.3 4.9 2.6 3.6 7 3.8 1.9 1.6 3.1-1.7 7.1 1.3 7-2.5 6.7 .2 0 4.9 .1 5.3-2.6 .6-11.5 3.5-2 6.3 .7 1.5-2.3 4 2.3 2.2-2.3 6.7 8.3 3.4-3.2 2.1 1.9 2.6-1.1-1.4-3.3 5.6-3.1 20.4 .2 .1 0 1.9 1.4 .5-2.9-2-1.9 1.6-3.6 7.9-1.1 .4-2.2 2.1 .9 3.7-4.5 3.9-1.6-2.5-6.3 8.2-4.1 .2 1.5 3.7-1-.1-1.4 2.6 1.4-1.8-6.9-.1-.1-.1 0-6.1-3.9 .4-1.7-4.5-.4-2.2-3.4 4.7-3-.6-1.3-2.6-.7-.8-2.3-1.9 .9-.8-3.2-4.2-.6-.8-5.4 .1-.1-.1-.1-4.7-2.1 1-1.1-2.6-1-4-9.8-5.2-3.4-.1-.1-12.2 3.2-2.7 3.3-1.5-2.6-3.2 2.4-4.2-2.2-1.8 4.4 1.7 4.1-3.3-.5-1 2.4-6.4 1.3 1.9 4.9-5.4 4.9-3.8 .6-.1 2.1-9.1 2.7-6.4-3-1.3 4.3 2.8 3.2-4.6 5.7-2.3-.3-1.2 3.7-.7 5 2.1 4-6.8 1.6-5.7-4z"/>
+            <path id="mh-palghar" d="M25 350.6l-.3 1.2 7.2-1.4 5.7 4 6.8-1.6-2.1-4 .7-5 1.2-3.7 2.3 .3 4.6-5.7-2.8-3.2 1.3-4.3 6.4 3 9.1-2.7 .1-2.1 3.8-.6 5.4-4.9-1.9-4.9 6.4-1.3 1-2.4 3.3 .5-1.7-4.1 1.8-4.4 4.2 2.2 3.2-2.4 1.5 2.6 2.7-3.3 12.2-3.2 0-.1 2.3-1-.5-3.2-6.1-.9-.8-7.6-2.6-1.1-.8-2.9 2.8-2-1.9-5.3 2.2-5 1.9-.4-.5-3-3.1-.4-2.2-4.1-4.9-.2-1-2.6-4.9-1-.3-5.4-5.1-.6-2.6-3.4-.2-.3-3.6-1.4-.8 6.4-2.6 1 .4 3.5-3.1-.6-3.5-4-3 1.5-1-1.9-4.7-1.1-2.3 4.2-5.2-5.9 1.2-2.9-1.6-1-2.5 3.8-1.5-1.7 1.5-6.7-1.8-.6 .1-3.3-11-2.3-1.1 2.6-2.7-.2-.2 2.7-2.5 .5 1 5.3-2.2-1.6-2.5 1.2 1.1 2.8-6.8-.6-.3 4.4-3.2 2.7 1 12.3 1.3-1.9 .6 2.1 .9-2.1 .2 2.4 2.9-1.6 1.3 2.7-3.6 1.1 2.8-.2-1 2.2 1.6 4.5-2.1 2.3-.8-4.3-1.1 1.7-2.6-4.4 .7-2-1.8-1.2 1.2-.6-3.7 1.2-3.1 3.1 1.7 4.2 .9-1.1-.6 5.5 2.5-1.8-.2 2.7-1.9-1.2-3.5 4 3.1 1.6 1.3 3.6-.7 4.7 2.2 2.8-1.1 1.1 2.2 4.1 .6 7.6-.3-1.5 2.2 2.2-.3-2.5 1.9 .2 .3 3.5-2.9-1.2 .4 3.4 2.6-1.9 .9 1.1 1.7-3.5 0 3.5 1.9 1.4-8.6 .5-.1 2.4 .4 4.4 5.8 4 .6 2.7-3.4 3.4 2.1 7.8 1.6-2-2.1 4.7zM49.4 237.3l.9-1.7-1.9-1.1-2.2 2.3z"/>
+            <path id="mh-nandurbar" d="M150.3 138.4l.3 0 .6-4.1 6.4-1.3 4.8 1.3 0-6.4 3.1-3.7 3.1-1.1 1.9 2.4-.8-3.2 3.2-2.2 3.9 2.4 1.8-1.8-3.2-3.6 7.5-5.6 3.1 .7 1.4-2.9 2.5 2.7 8.1-4.9 8.4 0 .1 1.9 2.4 .6 2.3-.4-.1-2.6 6.7-1.8 3.1 1.5-.4 2.2 6.6-.7 1.3-5.2-3.3-2.8 .3-5.5 1.7 0 2.2-5-1.8-.3 .3-4.3 4.6-.1 4.3 3.1 3.2-1.8 4.3 1.9 6.3-.3 1.6-8.2 6.4-1.3 .6-12.3 2-4.9-23-6.3-.2-2.3-3.2 .3-.8-4.8-5-.9 1.1-5-1.9-3 3.1-15.2-4.3-5.8-5.9-2.6-.8-2.8 2.4-.7-2.5-3.2-5.4-.5 1.4 1.4-2.7 2.8-3.7 3.2-5.2 1-2.4 4.3-10.5 .9-7-3.1-31.4 13.8-7.5 .5-1.5 1.6 5 4.4-1.6 3.6 7 6.1 1.4 4.6-2.5 3.7-11.1 2.4 4 3.4 4.5 13 6.4-3.4 5.5 1.5 .7-3.5 1.1 2.4 1.9 0-1-2.6 2.9 .5 .8-1.9 15.7 .9 2.5-2.8 2.2 0 2.3 4.6 4-2.8 .9 1.9 3.2-.1 3.8-3.7 4.4 3.2-1.3 5.7-8.1 3.9-4.6-1.8-.6 2.5-5.8-.8-3 1.6-1.3-1.4-2.9 2.4-4.5-3.4-2.2 7-5-.2-5.2 3.2-2.4-1.2 .4 13.4-7.5 4.2-6.8-.6-.8 12.2-3.7-1.3-1.5 2.4-3.8-.8-.9 3.7-1.7 .3-6.1-1.9-3.9 1.7-3.3-2.2-.1-2.5-3.5 1 .2 2.5 2.4-.7 2.2 1.7 .1 3.1 8.4 2.2 1.7-2.2 3.2 2.3 1.7-1.9-1.7 4.1 6 2.3 3.3-2.6 .4 3.2-1.8 1.9z"/>
+            <path id="mh-amravati" d="M485.8 102.2l.6 .8 7.3-1.1 3 4.9-.3 3.5 4.3 4.3-.1 .2 .1 0 25.8-1.1 .9-4.2 3.3-2.3 5.5 3.9 13.2-3.2-3.6 12.2 4.3 .8 0 2.2-2.9 .3 .5 5.9-3.1 .3 0 4.6 2.6 2.5-.5 3.1-4.1 0 .2 1.8 3.1 .4-3.1 6.4-.7 7.2 2.8 .6 .9-1.4 2.4 2.6 16.1-1 2.6 1.7 11.7 .1 3.5-4.7 1.8 .1-.5 2.3 9 .9 .3 3.9 6.8 2.9 .1 10.2 0 .2 2.8 .7 .1 6.7 2.3-.3 .6 2-3.8 9.9 2.7 .3 .2 0 1.7-1.9 2.9 .2 10.5 4.8 3.8-5.6 3.6 2.5 3.1-5.8 3.4-1.8 2.7 2.2-.6 5.1 1.5 1 .9-2.1 4.8-1.5 2.7-4.7 3-.2 1.9-4.9 6.3-.8 .5 3.9 2.1 .2 2.2-1-.2-2 9.3-1.4 .7-2.2 5.2 1 .4-1.8 2.2 .2 1.8-1.7 .7 1.3 1.7-4.7-2.4-5.5 2.5-6.5-2.5 .6-4.1-7.4-5.3-2.9-3.8 .6-1.5-4.8-3.1-1.3-.8-10.8 1.8-4.8-2.8-4.9 2-3-6.3-5 .6-2.6-5.3-7.2 1-2.7 2.4-.6-1.8-2.4 1.1-6.9 9.8 3.1 10.9 .1 .1-.1 13.8-7.9 5.3 1.6 1.4-2.3 3.2-.4-2.4-9.4 1-2.9 0-.1-2-8.8 1-3.6-6.6-1.8 1.1 2.8-2.2 2.1-2.4-1.7-4.4 2.4-.4-1.8-4.3-1 .9 2.9-11 1.5-.7 7.2-28.1 14.3-6.9 1.3-9.8-4.3-.5 2.6-5.6 .8-1.5 2.6-3.3 .6-2.1-5-2.7 3.6-1.9-2.8-5.7 0 .2 3.3-2.4 .2-2.9-.8-.2-3.3-3.5-3-2.1 5.5-3.2 .2-1.7-10.1-3.8-2.2-1.9-8.3 3.4-2 14.4 3.4 4.4-1.5-2-2.7-2.2 .6-.1-8.3-3.8-10.5-7.7-6.3 0-2-9 2.2-13.6-1-.4 4.9-7.1 .6-2 3.4-4.1-4.5-1.3 1.9-11-1.1-20.4 15.4-5.7-2.1-2.6 3.1-4.5-.6-1.6 3.7 .9 3.5-3.1 2 3.9 4-1.2 3-4.9 3.2-.5 3.6-14.2 10z"/>
+            <path id="mh-dhule" d="M261.1 60.8l-2 4.9-.6 12.3-6.4 1.3-1.6 8.2-6.3 .3-4.3-1.9-3.2 1.8-4.3-3.1-4.6 .1-.3 4.3 1.8 .3-2.2 5-1.7 0-.3 5.5 3.3 2.8-1.3 5.2-6.6 .7 .4-2.2-3.1-1.5-6.7 1.8 .1 2.6-2.3 .4-2.4-.6-.1-1.9-8.4 0-8.1 4.9-2.5-2.7-1.4 2.9-3.1-.7-7.5 5.6 3.2 3.6-1.8 1.8-3.9-2.4-3.2 2.2 .8 3.2-1.9-2.4-3.1 1.1-3.1 3.7 0 6.4-4.8-1.3-6.4 1.3-.6 4.1 .1 .2 6.1 2 .8 2.9-1.9 .5-.5 2.8 3.5 3.2 .8 7.1 2.1 1.4 3-1.5 5 2.4 2.1-2.3 1.6 2.1 2.7-1.7 4.1 .9 3.8-2.9 2.2 1.8 1.3-1.5 9.1 1.7 1.9-1.6 4.9 .6 4.9 2.6 2-2.8 3.8 2.3 2-2.5 .7 2.8-1.9 .2 6.1 4.4 4.8-4.2 4 3.2 3.1-3.5 4.1 .6 .7 2 10.4 5.2-1.9 10.2 18.2 4.3 1.2 3.3 .1 .1 14.3-3 2.8-4.4-.9-3.8 4.5-1.5 .6-2.4-3.8-6.2 3-3-2.4-4-.4-5.5-5.7-3.4-.2-4.4 2.3-.8-2.4-7.7-2.5-2.7-6-.4 .7-2 2.8-.8 3.1-9.1 8.2-5.7-2.3-4 3.3 .6 4.1 4.4 3.6-.6 2.5-3.7 5.7-2.2 4.1-6.7 .4-4.8-2.6-1.7 3.3-.7-1.2-4.2 2.5-2.7 5.6-1.3-11.8-6.2-6.7-13.2-3.8-.2-14.1-7.7-4.6-.6-5.2 3.2z"/>
+            <path id="mh-nagpur" d="M698.1 75.3l-1 2.9 2.4 9.4-3.2 .4-1.4 2.3-5.3-1.6-13.8 7.9 .1 .2 5.4 4.7 2.1-.2-1.1 2.4 2.5 .5 .7 2.6 11.9 3.1 1.8-1.3 3.8 2 9.3 13.1 5.3 1 1.7 5.6 13.4 7.5 .8 7.3 6 4.5-1.2 .9 1.5 1.8 7.8 .5 1.2 5.6 2 1.5 .7-1.8 3.5 1 0 3.5 3.9 1.8-.4 3.3 19.2 6.5 .2 3.6 4.5 1.1 5.5 10.1 3.8 2 .1-.1 11.9 0 3.9-8.8-.6-2.9 3.7-.8 2.3 3 4.5-.3 6.3-6.1 3.4-.5 0-.1 .1-.3 1.4-7.4 3.2-4-2.4-5.6 5 1 3.6-2.7 .2-4.9 4.1-2.7 1.2-4.2-6.8-14.3-3.1 .7-2.6-2.8-2.6 1.4-1.3-1.7 1.7-.7-.5-2.9-4.1-2.4 1.8-2.8-1.2-2.8 7 3.4-.9-6.4 3.1-8.8-2.6-3.4 .1-3.2-6.5-8.7-1.9-.2-.9-3.6-3.3-1.2 3.7-8 7.1-5.3 .4-3.2-3.7-2-1-3.8 1.6-1.4-2.5-6.1-8.8-2.3-3.5 2.3-4.8-.5-14.5-5.6-.9 9.3-8.2-1.4 1.6 2.8-6.7 1.7-2.2 3.3-9.7-.2-1.7-2.5-10 3.8-.1 2.3 2.1 1.1-2.9 1.1 4.4 4.7-.8 3.8-4.5-1.8-1 1.9-10.8-.6-2.9 3.2-3-3.6-2.7 3.9-4.8-2.5-12.3-.6-1.8-3.5-7-1.8-4.3 3.5z"/>
+            <path id="mh-chhatrapati-sambhajinagar" d="M280.2 230.4l-.3 2.4-3.2 .6 .3 3.4 2.4 .3-.1 7.9-2.5-.1-1.3-3.2-4.8 .1-.2-6.4-4.2-2.5-4.2 2.1 1.9 .2-1.1 2.7-3.3 .8-.3 2.4-4.8-.9-1.9 9.8 3.1 .1 .7 4.3-3.1 0 .9 7.8-3.3 1.1-2.3 7.6 0 .3 .1 0 .7 2.8-3.7 1.9 1.3 9.4-6.4-1.3-.7 9.2 4.6-2.6 7 4.7 2.7-3.1 .6 3.2 1.2-1.9 6.3 4.4 .1 2.4 3.4 1.5-.7 2 4.7 5.2 4.3-1.1 .4 2.1 3.4-1.2 1.9 1.4 3.6-1.3 4.5 3 4.7-.2 2.5 2.6 3.3-.9 7.8 2.9 4-1 2.1 4.4 6.4 5.1 2-4.1-.1 5 3.5 .5 1.1 2 2-1.4 .7 3.2 .5-2.3 2.1-.3 .2 2.6-4.2 2.1 .5 3.2 2.3-1.4 1.1 2.1-2 3.4 3.3 1 8.9-3.8 .3 1.9 3.7-1.3 0-.1 1.6-2.4 7.5 7.2 6.5 .3 .1-.2 0-.1-.2-8.3 1-1.9 2.2 .3 2.9-13.3-.8-3.1-6-.7-1.6-4.7 5.5-4-.9-12.8 2.6-1.5-1.4-3.6 3-1.6-1.6-2.5 1.1-8 3.2-1.9-4.6-4.5 .1-6.1-6.2-.1 1.4-5.5-2.1-5.9 4.5-.4 2.5-10.7 4-.8-.6-5.4 2.5-5.7-1.5-3.4 4.1-3 6.5-.7-3-4.3 .4-3.9-2.1-1 2.8-1.8 1.2-3.6 3.5 .2 3.3-2.8 4.2 1.7 .6 2.4 3.5-.7-5.1-5.1 1.4-4.8 2.8-.5-2.8-4.1 13.5 3.7 .2 .1 5.3 .1-.4-2.7 2.6-1-.7-9.9-2.9-1.2-.1-.2-.1 .2-2.3 3.8-3.8-.5-3.6 6.1-4.4 .4-2.4-6.3-3.6 .7-1.1 5.4 2 .7-2.5 1.2-4.4-.8 .1-2.6-3.4 1-.6-4.7-6.6-.4 .6-5.5-4.5-1.2-.8 5.6-6.5 .3 .8 2.3-1.7 .4-7.4-.8-1.8 2.2 .8 4.2-2.7 .7-1.5 3.2-4.2-3.3-.2 4.7-1-3-2.8 1 .7 2.2-3.9-1.1-.9-7.1-2.8 .3-.9-2.7-4.6 .6-.4 2.1-3 1.1-4-1.3-3.7 10.4-2.6-.6-.8 3-4.6-.2 .1 4.9-4.3 .7-2.3 2.5 2.5 7.8-8 1.9-.7 3.4-7.1-3.5-.9 4.1-2.2-.1z"/>
+            <path id="mh-raigad" d="M44.2 392.2l-.2 0-.7 0-5.7 1 0 .1 1 4.7-5.3 3.8-4.1 6.7 .6 1.1 3.7 6.3-1.5 12.6 1.2 6 8.1 14-2.4 1.3-.9-1.3 .7 4.2-2 5.6 1.4 7.5 2.3 2.1-1.4 4.1 4.6 2.5 4.8 7.7 2.7-1.5 1.5 2.7 3-.8-2-2.8 1-2.6 3.2 .7 1.9-3.6 3 .8-3.6 2.3 2.4 5.8-2.4-3.4-3.9-.5 2.7 4.2-1.3 1.4 3.6 4.2-1.7 3.8 3.1 6.2-3.8-1.3-2.5-4.1 1.9-3.9-6-3.9-5 .5-1-4.8-3.7-.3-.4 7.8 2.9 .1 3.3 2.9 .7 4.8-2.2 3.2 3.4 7.2-1.2 2.3 2.3 .8 1.2 3-1.9 .7 4.3 5.1 .1 0 5.4-1.2 3.6 1.2 7.1-10.1 13.4-1.4 1.6 6 3.3-.2 .7 1.8 1.4-1.9 1.6 2.5-2.1 4.3 3.9 5.9-.4 4.7 4.2 .6 2.4-3.3 2.3 7.3 5.2-1.9 2 2 3.3-4.1 2 2.3 2.1-1.3 .3-.4-.2-.3-4.1-2.1 5.3-6.1 2.3 .8 4.8-4-1.2-2.3 3.5-4.8 .1-.2 0-.1-5.5-3.7 .9-2.1-2.1-.6 .9-2.1-1.9-1.4 1.6-4-.5 2.8 3-.6 .7-3 3.7-2-8-3.5-1.9 1.5-2.8-4.5-.2 2.2-1.9-1.4-.4 2.3-2.1 .3 2-7.1-3.8-1.6 1.1-2-1.7-1.2-2.7 1.8-.2-4.2-6.9-1.1 2.9-6.2-2.3-1.9-.4-3.8-2.5 .4 1.1-12.5-5.1 3.8-.6-1.9 2.3 .4-.6-1.5 2.7-1.5-6.5-3.3 2-3.4-4.3 .1 1.3-6.5 6.5-5.7-1.7-7-5.1 1.1 2.8-2.6-.6-4.4 3.4-4.6 1.2-7.6 1.5 1.3 2.8-2.2 1.9-4.9-1.2-2.1 3.3-1.7 .4-4.6 2.1-.1 .2-1.7 3.5 1.8 5.2-5.9-1.8-.5 .2-3.9-3 .2 1.3-1 .2-3.9-1.9-1.3 1.6-4.2 0-.1-20.4-.2-5.6 3.1 1.4 3.3-2.6 1.1-2.1-1.9-3.4 3.2-6.7-8.3-2.2 2.3-4-2.3-1.5 2.3-6.3-.7-3.5 2-.6 11.5-5.3 2.6z"/>
+            <path id="mh-mumbai-suburban" d="M29.9 384.5l4.9 .1 .2 7.5 2.4 1.1 .2 .1 0-.1 5.7-1 .7 0 2.5-6.7-1.3-7 1.7-7.1-1.6-3.1-3.8-1.9-3.6-7-4.9-2.6-3 .3-1.8 2.6-4.7-2.4-1 5.2 .8 3.8 1.6-.2-1.7 3.6 .5 4.5 1.8-1.6 2.2 2.8-.3 9.7 2.5-.6z"/>
+                  <pattern id="mh-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="map__hatch-line" d="M0 0V7"/></pattern>
+                </defs>
+                <g class="map__edge" aria-hidden="true"><use href="#mh-gondia"/><use href="#mh-bhandara"/><use href="#mh-jalgaon"/><use href="#mh-wardha"/><use href="#mh-buldhana"/><use href="#mh-akola"/><use href="#mh-nashik"/><use href="#mh-gadchiroli"/><use href="#mh-washim"/><use href="#mh-chandrapur"/><use href="#mh-yavatmal"/><use href="#mh-jalna"/><use href="#mh-ahilyanagar"/><use href="#mh-hingoli"/><use href="#mh-nanded"/><use href="#mh-parbhani"/><use href="#mh-pune"/><use href="#mh-beed"/><use href="#mh-mumbai"/><use href="#mh-latur"/><use href="#mh-dharashiv"/><use href="#mh-solapur"/><use href="#mh-satara"/><use href="#mh-ratnagiri"/><use href="#mh-sangli"/><use href="#mh-kolhapur"/><use href="#mh-sindhudurg"/><use href="#mh-thane"/><use href="#mh-palghar"/><use href="#mh-nandurbar"/><use href="#mh-amravati"/><use href="#mh-dhule"/><use href="#mh-nagpur"/><use href="#mh-chhatrapati-sambhajinagar"/><use href="#mh-raigad"/><use href="#mh-mumbai-suburban"/></g>
+                <g class="map__base" aria-hidden="true"><use href="#mh-gondia" data-district="gondia"/><use href="#mh-bhandara" data-district="bhandara"/><use href="#mh-jalgaon" data-district="jalgaon"/><use href="#mh-wardha" data-district="wardha"/><use href="#mh-buldhana" data-district="buldhana"/><use href="#mh-akola" data-district="akola"/><use href="#mh-nashik" data-district="nashik"/><use href="#mh-gadchiroli" data-district="gadchiroli"/><use href="#mh-washim" data-district="washim"/><use href="#mh-chandrapur" data-district="chandrapur"/><use href="#mh-yavatmal" data-district="yavatmal"/><use href="#mh-jalna" data-district="jalna"/><use href="#mh-ahilyanagar" data-district="ahilyanagar"/><use href="#mh-hingoli" data-district="hingoli"/><use href="#mh-nanded" data-district="nanded"/><use href="#mh-parbhani" data-district="parbhani"/><use href="#mh-pune" data-district="pune"/><use href="#mh-beed" data-district="beed"/><use href="#mh-mumbai" data-district="mumbai"/><use href="#mh-latur" data-district="latur"/><use href="#mh-dharashiv" data-district="dharashiv"/><use href="#mh-solapur" data-district="solapur"/><use href="#mh-satara" data-district="satara"/><use href="#mh-ratnagiri" data-district="ratnagiri"/><use href="#mh-sangli" data-district="sangli"/><use href="#mh-kolhapur" data-district="kolhapur"/><use href="#mh-sindhudurg" data-district="sindhudurg"/><use href="#mh-thane" data-district="thane"/><use href="#mh-palghar" data-district="palghar"/><use href="#mh-nandurbar" data-district="nandurbar"/><use href="#mh-amravati" data-district="amravati"/><use href="#mh-dhule" data-district="dhule"/><use href="#mh-nagpur" data-district="nagpur"/><use href="#mh-chhatrapati-sambhajinagar" data-district="chhatrapati-sambhajinagar"/><use href="#mh-raigad" data-district="raigad"/><use href="#mh-mumbai-suburban" data-district="mumbai-suburban"/></g>
+                <g class="map__fills" aria-hidden="true"><use href="#mh-nashik" data-fill="nashik" data-origin="205 203"/><use href="#mh-dhule" data-fill="dhule" data-origin="240 131"/><use href="#mh-nandurbar" data-fill="nandurbar" data-origin="185 44"/><use href="#mh-jalgaon" data-fill="jalgaon" data-origin="337 141"/><use href="#mh-ahilyanagar" data-fill="ahilyanagar" data-origin="250 343"/><use href="#mh-thane" data-fill="thane" data-origin="98 339"/><use href="#mh-raigad" data-fill="raigad" data-origin="60 418"/><use href="#mh-satara" data-fill="satara" data-origin="181 548"/></g>
+                <use class="map__hatch" href="#mh-ratnagiri" data-hatch/>
+                <g class="map__borders" aria-hidden="true"><use href="#mh-gondia"/><use href="#mh-bhandara"/><use href="#mh-jalgaon"/><use href="#mh-wardha"/><use href="#mh-buldhana"/><use href="#mh-akola"/><use href="#mh-nashik"/><use href="#mh-gadchiroli"/><use href="#mh-washim"/><use href="#mh-chandrapur"/><use href="#mh-yavatmal"/><use href="#mh-jalna"/><use href="#mh-ahilyanagar"/><use href="#mh-hingoli"/><use href="#mh-nanded"/><use href="#mh-parbhani"/><use href="#mh-pune"/><use href="#mh-beed"/><use href="#mh-mumbai"/><use href="#mh-latur"/><use href="#mh-dharashiv"/><use href="#mh-solapur"/><use href="#mh-satara"/><use href="#mh-ratnagiri"/><use href="#mh-sangli"/><use href="#mh-kolhapur"/><use href="#mh-sindhudurg"/><use href="#mh-thane"/><use href="#mh-palghar"/><use href="#mh-nandurbar"/><use href="#mh-amravati"/><use href="#mh-dhule"/><use href="#mh-nagpur"/><use href="#mh-chhatrapati-sambhajinagar"/><use href="#mh-raigad"/><use href="#mh-mumbai-suburban"/></g>
+                <use class="map__hot" href="#mh-nashik" data-hot aria-hidden="true"/>
+                <path class="map__leader" d="M116 645L196 660" data-map-leader/>
+                <path class="map__leader" d="M156 265H172" data-map-leader/>
+              </svg>
+
+              <div class="map__labels" aria-hidden="true">
+                <span class="map__label" data-label="nashik" style="--x:20.5%;--y:24.55%">Nashik</span>
+                <span class="map__label" data-label="dhule" style="--x:24%;--y:15.84%">Dhule</span>
+                <span class="map__label" data-label="nandurbar" style="--x:18.5%;--y:5.32%">Nandurbar</span>
+                <span class="map__label" data-label="jalgaon" style="--x:33.7%;--y:17.05%">Jalgaon</span>
+                <span class="map__label" data-label="ahilyanagar" style="--x:25%;--y:41.48%">Ahilyanagar</span>
+                <span class="map__label" data-label="thane" style="--x:9.8%;--y:40.99%">Thane</span>
+                <span class="map__label" data-label="raigad" style="--x:6%;--y:50.54%">Raigad</span>
+                <span class="map__label" data-label="satara" style="--x:18.1%;--y:66.26%">Satara</span>
+                <span class="map__label map__label--side" data-label="ratnagiri" data-verify="pending" data-verify-note="Ratnagiri: the Chiplun project location, not in the list of eight districts" style="--x:20%;--y:79.81%">Ratnagiri (project location)</span>
+                <span class="map__hq" style="--x:14.35%;--y:32.02%"><img src="assets/brand/jsu-mark.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="map__label map__label--hq" style="--x:17.35%;--y:32.02%">Headquarters — Nashik</span>
+              </div>
+
+              <ul class="map__markers" role="list" aria-label="Ongoing project locations">
+                <li class="map-ms" style="--x:11.35%;--y:33.11%" data-ms><button class="map-ms__btn" type="button" aria-describedby="ms-tip-nashik"><svg class="map-ms__icon" viewBox="0 0 10 15" aria-hidden="true" focusable="false"><path class="map-ms__body" d="M1.5 14.5V5.5a3.5 3.5 0 0 1 7 0v9z"/><path class="map-ms__cap" d="M1.5 7V5.5a3.5 3.5 0 0 1 7 0V7z"/><path class="map-ms__base" d="M.5 14.5h9"/></svg><span class="visually-hidden">Ongoing project</span></button><span class="map-ms__tip" role="tooltip" id="ms-tip-nashik">Nashik Simhastha Cement Concrete Road Project</span></li>
+                <li class="map-ms" style="--x:8.9%;--y:60.6%" data-ms><button class="map-ms__btn" type="button" aria-describedby="ms-tip-mahad"><svg class="map-ms__icon" viewBox="0 0 10 15" aria-hidden="true" focusable="false"><path class="map-ms__body" d="M1.5 14.5V5.5a3.5 3.5 0 0 1 7 0v9z"/><path class="map-ms__cap" d="M1.5 7V5.5a3.5 3.5 0 0 1 7 0V7z"/><path class="map-ms__base" d="M.5 14.5h9"/></svg><span class="visually-hidden">Ongoing project</span></button><span class="map-ms__tip" role="tooltip" id="ms-tip-mahad">Mahad Water Supply Scheme</span></li>
+                <li class="map-ms" style="--x:11.51%;--y:63.31%" data-ms><button class="map-ms__btn" type="button" aria-describedby="ms-tip-poladpur"><svg class="map-ms__icon" viewBox="0 0 10 15" aria-hidden="true" focusable="false"><path class="map-ms__body" d="M1.5 14.5V5.5a3.5 3.5 0 0 1 7 0v9z"/><path class="map-ms__cap" d="M1.5 7V5.5a3.5 3.5 0 0 1 7 0V7z"/><path class="map-ms__base" d="M.5 14.5h9"/></svg><span class="visually-hidden">Ongoing project</span></button><span class="map-ms__tip" role="tooltip" id="ms-tip-poladpur">Poladpur Water Supply Scheme</span></li>
+                <li class="map-ms" style="--x:11.07%;--y:69.61%" data-ms><button class="map-ms__btn" type="button" aria-describedby="ms-tip-chiplun"><svg class="map-ms__icon" viewBox="0 0 10 15" aria-hidden="true" focusable="false"><path class="map-ms__body" d="M1.5 14.5V5.5a3.5 3.5 0 0 1 7 0v9z"/><path class="map-ms__cap" d="M1.5 7V5.5a3.5 3.5 0 0 1 7 0V7z"/><path class="map-ms__base" d="M.5 14.5h9"/></svg><span class="visually-hidden">Ongoing project</span></button><span class="map-ms__tip" role="tooltip" id="ms-tip-chiplun">Chiplun AMRUT 2.0 Water Supply Scheme</span></li>
+              </ul>
+            </div>
+            <figcaption class="map__legend">
+              <span class="map__key"><i class="map__swatch map__swatch--fill" aria-hidden="true"></i>Reported project experience</span>
+              <span class="map__key" data-verify="pending" data-verify-note="Ratnagiri: the Chiplun project location, not in the list of eight districts"><i class="map__swatch map__swatch--hatch" aria-hidden="true"></i>Ratnagiri (project location)</span>
+              <span class="map__key"><i class="map__swatch map__swatch--ms" aria-hidden="true"><svg class="map-ms__icon" viewBox="0 0 10 15" aria-hidden="true" focusable="false"><path class="map-ms__body" d="M1.5 14.5V5.5a3.5 3.5 0 0 1 7 0v9z"/><path class="map-ms__cap" d="M1.5 7V5.5a3.5 3.5 0 0 1 7 0V7z"/><path class="map-ms__base" d="M.5 14.5h9"/></svg></i>Ongoing project</span>
+              <span class="map__key map__key--hq"><i class="map__swatch map__swatch--hq" aria-hidden="true"><img src="assets/brand/jsu-mark.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></i>Headquarters — Nashik</span>
+            </figcaption>
+          </figure>
+
+          <div class="where__text">
+            <ul class="where__list" role="list" data-verify="pending" data-verify-note="districts">
+              <li><button class="where__district" type="button" data-district-link="nashik" aria-pressed="false">Nashik</button></li>
+              <li><button class="where__district" type="button" data-district-link="dhule" aria-pressed="false">Dhule</button></li>
+              <li><button class="where__district" type="button" data-district-link="nandurbar" aria-pressed="false">Nandurbar</button></li>
+              <li><button class="where__district" type="button" data-district-link="jalgaon" aria-pressed="false">Jalgaon</button></li>
+              <li><button class="where__district" type="button" data-district-link="ahilyanagar" aria-pressed="false">Ahilyanagar</button></li>
+              <li><button class="where__district" type="button" data-district-link="thane" aria-pressed="false">Thane</button></li>
+              <li><button class="where__district" type="button" data-district-link="raigad" aria-pressed="false">Raigad</button></li>
+              <li><button class="where__district" type="button" data-district-link="satara" aria-pressed="false">Satara</button></li>
+            </ul>
+            <p class="where__aim">Aiming to progressively expand our operational footprint across India.</p>
+            <p class="where__public">JSU’s infrastructure experience includes projects associated with public authorities and government infrastructure programmes, including NHAI, municipal corporations, PWD, Zilla Parishads, and other infrastructure development agencies. Such engagements may be undertaken through direct contracts, joint ventures, or subcontracting arrangements. The relevant government authority is not necessarily JSU’s direct contractual client.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="social" id="social" aria-labelledby="social-title" data-social>
+      <div class="container">
+        <div class="social__top grid">
+          <div class="social__head">
+            <h2 class="section-head" id="social-title">
+              <span class="section-head__mr" lang="mr" data-mr-reveal>सामाजिक बांधिलकी</span>
+              <span class="section-head__en" data-lines-reveal>Beyond business</span>
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div class="social__band grain">
+        <div class="container">
+        <div class="social__body grid">
+          <p class="social__intro">Dr. Tushar Jagtap believes that leadership extends beyond business and includes responsibility towards society.</p>
+          <p class="social__text">During the COVID-19 pandemic, he personally initiated humanitarian relief activities primarily across Nashik District, Maharashtra. His efforts included support for COVID care facilities, free oxygen assistance, and ambulance services for people in need. These activities were undertaken through his personal initiative and reflected his commitment to community welfare during a challenging period.</p>
+        </div>
+
+        <ul class="relief" role="list">
+          <li class="relief__item">
+            <svg class="relief__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false" data-draw><path d="M5 10V40M5 26H59V40M5 33H59M14 26V20Q14 17 17 17H26Q29 17 29 20V26M33 26V21Q33 19 35 19H55Q59 19 59 23V26M9 40V43M55 40V43"/></svg>
+            <span class="relief__label">COVID care facilities</span>
+          </li>
+          <li class="relief__item">
+            <svg class="relief__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false" data-draw><path d="M24 44V17Q24 11 32 11Q40 11 40 17V44ZM28 11V7H36V11M26 4H38M32 4V7M24 22H40M30 30H34M32 28V32M40 30H46Q50 30 50 26V18"/></svg>
+            <span class="relief__label">Free oxygen assistance</span>
+          </li>
+          <li class="relief__item">
+            <svg class="relief__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false" data-draw><path d="M3 36V14H38L46 22H56Q61 22 61 27V36H54M44 36H20M10 36H3M38 14V22H46M8 24H32M20 19V29M15 24H25M10 36A5 5 0 1 0 20 36A5 5 0 1 0 10 36M44 36A5 5 0 1 0 54 36A5 5 0 1 0 44 36M22 10H28V14"/></svg>
+            <span class="relief__label">Ambulance services</span>
+          </li>
+        </ul>
+
+        <p class="social__more"><a class="link-arrow" href="leadership.html#awards"><span class="link-arrow__text">Awards &amp; recognition</span><svg class="link-arrow__icon" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16.4M11.6 1.1 16.5 6l-4.9 4.9"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next-page container" aria-label="Next page">
+      <button class="totop totop--band" type="button" data-totop>
+        <svg class="totop__icon" viewBox="0 0 24 40" aria-hidden="true" focusable="false"><line class="totop__pole" x1="5" y1="4" x2="5" y2="39"/><path class="totop__flag" d="M5.6 4 L21 9 L5.6 14 Z" data-totop-flag/></svg>
+        <span class="totop__label">Back to top</span>
+      </button>
+      <a class="dirsign" href="leadership.html" aria-label="Next page: Leadership">
+        <span class="dirsign__text"><span class="dirsign__mr" lang="mr">पुढे</span><span class="dirsign__name">Leadership</span></span>
+        <svg class="dirsign__arrow" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M0 9.5H23V1.5L39 14L23 26.5V18.5H0Z"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <!-- partial:footer -->
+<!-- Site footer. Edit here, then run: node tools/stamp-partials.js
+     Links are written for the homepage ("#vision", "#forts"); on other pages the
+     stamp tool points them at index.html#… unless that page has the id itself. -->
+  <footer class="site-footer surface-navy-deep grain grain--light" data-footer>
+    <div class="container">
+      <div class="site-footer__top">
+        <img class="site-footer__logo" src="assets/brand/web/jsu-lockup-horizontal-light.svg" alt="JSU, The Jagtap Group" width="413" height="98" loading="lazy" decoding="async" data-snap>
+        <p class="site-footer__tagline">Building Infrastructure. Creating Opportunities. Transforming Tomorrow.</p>
+      </div>
+
+      <div class="site-footer__cols">
+        <nav class="site-footer__col" aria-labelledby="ft-company">
+          <h2 class="site-footer__h" id="ft-company">Company</h2>
+          <ul role="list">
+            <li><a href="about.html" aria-current="page">About</a></li>
+            <li><a href="leadership.html">Leadership</a></li>
+            <li><a href="leadership.html#message">Chairman’s message</a></li>
+            <li><a href="index.html#vision">Vision 2040</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col site-footer__col--wide" aria-labelledby="ft-services">
+          <h2 class="site-footer__h" id="ft-services">What we do</h2>
+          <ul role="list">
+            <li><a href="services.html#water">Water Supply &amp; Pipeline Infrastructure</a></li>
+            <li><a href="services.html#roads">Roads &amp; Highway Construction</a></li>
+            <li><a href="services.html#bridges">Bridges, VUP &amp; Civil Structures</a></li>
+            <li><a href="services.html#building">Building &amp; Civil Construction</a></li>
+            <li><a href="services.html#integrated">Integrated Infrastructure Project Execution</a></li>
+            <li><a href="services.html#rmc">Ready-Mix Concrete (RMC)</a></li>
+            <li><a href="services.html#asphalt">Asphalt &amp; Hot Mix Production</a></li>
+            <li><a href="services.html#aggregates">Stone Crushing &amp; Aggregates</a></li>
+            <li><a href="services.html#sand">Washed Sand Production</a></li>
+            <li><a href="services.html#machinery">Construction Machinery &amp; Equipment Rental</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-labelledby="ft-forts">
+          <h2 class="site-footer__h" id="ft-forts">The six forts</h2>
+          <ul class="site-footer__forts" role="list">
+            <li><a href="index.html#forts"><span class="site-footer__fort-mr" lang="mr">शिवनेरी</span><span class="site-footer__fort-en">Shivneri</span></a></li>
+            <li><a href="index.html#forts"><span class="site-footer__fort-mr" lang="mr">राजगड</span><span class="site-footer__fort-en">Rajgad</span></a></li>
+            <li><a href="index.html#forts"><span class="site-footer__fort-mr" lang="mr">प्रतापगड</span><span class="site-footer__fort-en">Pratapgad</span></a></li>
+            <li><a href="index.html#forts"><span class="site-footer__fort-mr" lang="mr">पन्हाळा</span><span class="site-footer__fort-en">Panhala</span></a></li>
+            <li><a href="index.html#forts"><span class="site-footer__fort-mr" lang="mr">सिंधुदुर्ग</span><span class="site-footer__fort-en">Sindhudurg</span></a></li>
+            <li><a href="index.html#forts"><span class="site-footer__fort-mr" lang="mr">रायगड</span><span class="site-footer__fort-en">Raigad</span></a></li>
+          </ul>
+        </nav>
+        <div class="site-footer__col">
+          <h2 class="site-footer__h">Contact</h2>
+          <address class="site-footer__address" data-verify="pending" data-verify-note="address spelling and PIN">3rd Floor, Akravi Disha,<br>Near Dhanwantari Hospital,<br>Tilak Wadi, Sharanpur,<br>Nashik, Maharashtra, India</address>
+          <p class="site-footer__line"><a href="tel:+919273737373">+91 92737 37373</a></p>
+          <p class="site-footer__line"><a href="mailto:info@jsugroup.in">info@jsugroup.in</a></p>
+        </div>
+      </div>
+
+      <div class="site-footer__end">
+        <button class="totop" type="button" data-totop>
+          <svg class="totop__icon" viewBox="0 0 24 40" aria-hidden="true" focusable="false"><line class="totop__pole" x1="5" y1="4" x2="5" y2="39"/><path class="totop__flag" d="M5.6 4 L21 9 L5.6 14 Z" data-totop-flag/></svg>
+          <span class="totop__label">Back to top</span>
+        </button>
+        <p class="site-footer__signoff" lang="mr">जय भवानी, जय शिवाजी</p>
+      </div>
+
+      <div class="site-footer__bar">
+        <p>© 2026 <span data-verify="pending" data-verify-note="legal entity, LLP or Pvt. Ltd.">Jay Shivray Udyog Samuh LLP</span></p>
+        <p>Website: <a class="site-footer__credit" href="https://makemycampaign.co.in/" target="_blank" rel="noopener">MakeMyCampaign<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- /partial:footer -->
+</body>
+</html>

@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /styleguide.html
+Disallow: /styleguide
+Disallow: /type-test.html
+Disallow: /type-test
+Disallow: /docs/
+Disallow: /tools/
+Disallow: /partials/
+
+Sitemap: https://jsugroup.in/sitemap.xml

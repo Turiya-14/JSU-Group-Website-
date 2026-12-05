@@ -1,0 +1,211 @@
+/* ==========================================================================
+   JSU — Six Forts, सहा गड. सहा विभाग. / Six forts. One way of working.
+   Base (<1024px, reduced motion, no JS): a vertical route of six signs.
+   .forts--pinned (≥1024px with motion, set by JS): the ridge route stage.
+   ========================================================================== */
+
+.forts { position: relative; overflow: clip; }
+.forts__intro { padding-top: var(--section-y); }
+.forts__head { grid-column: 1 / -1; }
+.forts__lede {
+  grid-column: 1 / -1;
+  margin-top: var(--s-32);
+  max-width: 52ch;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--stone-80);
+}
+@media (min-width: 1024px) {
+  .forts__head { grid-column: 1 / span 7; }
+  .forts__lede { grid-column: 8 / span 5; align-self: end; margin-top: 0; }
+}
+
+/* ---- Base: vertical route ----------------------------------------------- */
+.forts__stage { position: relative; padding-block: clamp(var(--s-64), 8vw, var(--s-128)) var(--section-y); }
+.forts__ridge, .forts__steps, .fort__bigname { display: none; }
+.forts__track { position: relative; }
+.forts .forts__list { position: relative; display: grid; gap: clamp(var(--s-64), 10vw, var(--s-128)); padding-left: var(--s-48); } /* beats the ol[role=list] reset */
+.forts__route {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) + 10px);
+  width: 2px;
+}
+.forts__route::before { /* the route still to walk */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, var(--stone-30) 0 6px, transparent 6px 12px);
+}
+.forts__route-line { position: absolute; inset: 0; background: var(--saffron); transform-origin: 50% 0; }
+.forts__route-flag { /* a small bhagwa on its pole at the walked end of the route */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 22px;
+  margin-top: -22px;
+  background: var(--stone-70);
+}
+.forts__route-flag::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0;
+  border-left: 14px solid var(--saffron);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.js .forts__route-line { transform: scaleY(0); }
+.motion-fallback .forts__route-line { transform: none; }
+
+.fort { position: relative; display: grid; gap: var(--s-32); align-items: start; }
+.fort__sign { width: min(100%, 22rem); --rod-h: 2.25rem; }
+.fort__text { max-width: 40ch; }
+.fort__num { display: block; font-family: var(--font-mr); font-size: 1.375rem; font-weight: 600; line-height: 1; color: var(--saffron); }
+.fort__mr {
+  margin-top: var(--s-16);
+  font-family: var(--font-mr);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--saffron);
+}
+.fort__en {
+  margin-top: var(--s-8);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2.25rem, 1.8rem + 1.2vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: var(--display-tracking);
+  color: var(--stone);
+}
+.fort__desc { margin-top: var(--s-16); font-size: var(--fs-body); line-height: var(--lh-body); color: rgb(242 238 230 / 0.75); }
+.forts__finale {
+  margin-top: clamp(var(--s-64), 10vw, var(--s-128));
+  padding-left: var(--s-48);
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: var(--display-tracking);
+  color: var(--stone);
+}
+.forts__finale { margin-inline: auto; width: min(100% - 2 * var(--gutter), var(--content-max)); }
+@media (min-width: 768px) {
+  .fort { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); }
+}
+
+/* ---- Pinned: the ridge route -------------------------------------------- */
+@media (min-width: 1024px) {
+  .forts--pinned .forts__stage { height: 100vh; padding: 0; overflow: hidden; }
+  .forts--pinned .forts__track { position: absolute; inset: 0; max-width: none; padding: 0; }
+  .forts--pinned .forts__route { display: none; }
+  .forts--pinned .forts__list { position: absolute; inset: 0; display: block; padding: 0; }
+  .forts.forts--pinned .forts__list { padding: 0; }
+  .forts--pinned .fort { position: absolute; inset: 0; display: block; pointer-events: none; }
+  .forts--pinned .fort.is-active { pointer-events: auto; }
+
+  .forts--pinned .fort__bigname {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    translate: -50% -50%;
+    font-family: var(--font-mr-heritage);
+    font-size: clamp(14rem, 25vw, 30rem);
+    line-height: 1;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(242 238 230 / 0.12);
+    opacity: 0;
+    user-select: none;
+  }
+  .forts--pinned .fort__sign {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: clamp(20rem, 12rem + 16vw, 28rem);
+    --fs-name: clamp(2.75rem, 1.6rem + 2.2vw, 3.75rem);
+    --fs-dept: 1rem;
+    --pad-y: 1.5rem;
+    --pad-x: 2.5rem;
+    --rod-w: 4px;
+    --rod-h: calc(var(--nav-h) + 3vh);
+  }
+  /* GSAP drives the signs here: switch off the CSS drop animation */
+  .forts--pinned .fort-sign--swing,
+  .forts--pinned .fort-sign--swing.is-in { animation: none; opacity: 0; transform: none; }
+  .forts--pinned .fort__sign-mr { display: none; }
+
+  .forts--pinned .fort__text {
+    position: absolute;
+    top: 27vh;
+    right: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+    width: min(40ch, 34vw);
+    max-width: none;
+    opacity: 0;
+  }
+  .forts--pinned .fort__en { font-size: clamp(2.25rem, 1.4rem + 1.4vw, 2.75rem); }
+
+  .forts--pinned .forts__ridge {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34vh;
+  }
+  .forts__ridge svg { width: 100%; height: 100%; overflow: visible; }
+  .forts__line { fill: none; stroke: rgb(242 238 230 / 0.35); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .forts__line--lit { stroke: var(--saffron); stroke-width: 2; }
+  .forts__fort path { fill: none; stroke: rgb(242 238 230 / 0.45); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke 0.6s var(--ease-out); }
+  .forts__fort.is-reached path { stroke: rgb(240 90 36 / 0.85); }
+  .forts__flag line { stroke: var(--stone); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .forts__flag path { fill: var(--saffron); }
+
+  .forts.forts--pinned .forts__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    position: absolute;
+    right: clamp(6px, 1vw, 18px);
+    top: 27vh;
+    z-index: 2;
+  }
+  .forts__step {
+    display: flex;
+    align-items: center;
+    gap: var(--s-8);
+    min-height: 32px;
+    padding: 0 6px;
+    font-family: var(--font-mr);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--stone-60);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .forts__step::before { content: ''; width: 12px; height: 1.5px; background: currentColor; transition: width var(--dur-fast) var(--ease-out); }
+  .forts__step:hover { color: var(--stone); }
+  .forts__step[aria-current='step'] { color: var(--saffron); }
+  .forts__step[aria-current='step']::before { width: 20px; }
+
+  .forts--pinned .forts__finale {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    translate: -50% -50%;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    max-width: 18ch;
+    text-align: center;
+    font-size: clamp(2.5rem, 1.6rem + 2.2vw, 3.5rem);
+    opacity: 0;
+  }
+}

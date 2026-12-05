@@ -1,0 +1,236 @@
+/* ==========================================================================
+   JSU — Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--white);
+  --focus-color: var(--saffron);
+  /* stone shows at the sides when the media clips inward on scroll */
+  background: transparent;
+  /* content drifts down (parallax) as the hero leaves; it sinks behind the edge */
+  overflow: clip;
+}
+
+/* ---- Media stack --------------------------------------------------------- */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--navy-deep);
+  clip-path: inset(0% 0% 0% 0% round 0px);
+  will-change: clip-path;
+}
+.hero__media-inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+/* Placeholder: deep navy field, a faint lift top-right (first light), and
+   real topographic isolines drifting a few pixels. */
+.hero__field {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 75% at 82% 8%, rgb(14 72 119 / 0.95) 0%, rgb(14 72 119 / 0) 62%),
+    radial-gradient(60% 50% at 10% 100%, rgb(4 22 38 / 0.9) 0%, rgb(4 22 38 / 0) 70%),
+    var(--navy-deep);
+}
+.hero__contours {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  max-width: none;
+  object-fit: cover;
+  animation: contour-drift 38s var(--ease-in-out) infinite alternate;
+}
+.hero__media.is-offscreen .hero__contours { animation-play-state: paused; }
+@keyframes contour-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-14px, -9px, 0); }
+}
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.hero__media.has-video .hero__video { opacity: 1; }
+
+/* Readability: navy-deep rises from the bottom; a flat shade deepens on scroll */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--navy-deep) 0%, rgb(8 38 63 / 0.9) 22%, rgb(8 38 63 / 0.35) 55%, rgb(8 38 63 / 0) 78%),
+    linear-gradient(90deg, rgb(8 38 63 / 0.55) 0%, rgb(8 38 63 / 0) 55%);
+}
+.hero__shade { position: absolute; inset: 0; background: var(--navy-deep); opacity: 0; }
+.hero__media::after { /* light grain over everything in the media */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain-light);
+  background-size: 240px 240px;
+}
+
+/* ---- Content ----------------------------------------------------------------- */
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(var(--nav-h) + var(--s-32));
+  will-change: transform, opacity;
+}
+
+/* Headline row is the size container for the headline. Sizes come from the
+   measured text (Anek Latin 700, sentence case):
+   ≥600px  SemiCondensed: longest line "Transforming tomorrow." is 9.03em, so
+           10.6% of the content width fills ~96% of it; capped at 128px.
+   <600px  Condensed: the same line is 7.53em, so three lines still fit a
+           375px phone at ~42px.
+   The svh term keeps laptops (1366×768) inside one screen.                  */
+.hero__head {
+  position: relative;
+  container-type: inline-size;
+  --hero-fs: clamp(2.25rem, calc((100cqi - 2 * var(--gutter)) * var(--hero-k-narrow, 0.128)), 3.5rem);
+  --hero-stretch: var(--display-stretch-tight);
+}
+@media (min-width: 600px) {
+  .hero__head {
+    --hero-fs: clamp(3rem, min(calc((100cqi - 2 * var(--gutter)) * var(--hero-k, 0.106)), 14svh), 8rem);
+    --hero-stretch: var(--display-stretch);
+  }
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--hero-stretch);
+  font-size: var(--hero-fs);
+  line-height: var(--display-lh);
+  letter-spacing: var(--display-tracking);
+  color: var(--white);
+  font-synthesis: none;
+  font-kerning: normal;
+}
+.hero__title .hero__accent { color: var(--saffron); }
+/* SplitText line masks: room for descenders (g, p, y) and the final period */
+.hero__title .hero__line-mask { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+
+/* Below the headline: Marathi line left, supporting copy + CTAs offset right */
+.hero__sub {
+  margin-top: clamp(var(--s-24), 3vw, var(--s-48));
+  row-gap: var(--s-24);
+  align-items: start;
+}
+.hero__marathi {
+  grid-column: 1 / -1;
+  font-size: var(--fs-marathi);
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgb(201 163 91 / 0.8);
+}
+.hero__aside { grid-column: 1 / -1; }
+.hero__lede {
+  max-width: 46ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--stone-80);
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-12) var(--s-32);
+  margin-top: var(--s-32);
+}
+.hero__ctas .link-arrow { color: var(--stone); }
+@media (min-width: 1024px) {
+  .hero__marathi { grid-column: 1 / span 5; padding-top: 0.1em; }
+  .hero__aside { grid-column: 7 / span 6; }
+}
+@media (min-width: 1280px) {
+  .hero__aside { grid-column: 8 / span 5; }
+}
+
+/* ---- Foot: one quiet line + scroll cue ------------------------------------------ */
+.hero__foot {
+  position: relative;
+  margin-top: clamp(var(--s-32), 5vh, var(--s-96));
+  padding-block: var(--s-24);
+  padding-right: var(--s-64); /* room for the scroll cue */
+  border-top: 1px solid var(--hairline-dark);
+}
+.hero__place {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--white);
+  opacity: 0.7;
+}
+/* Absolute inside the hero (never fixed). Its line crosses the hairline above
+   like a survey scale mark. A real link to the next section. */
+.scroll-cue {
+  position: absolute;
+  right: 0;
+  bottom: var(--s-24);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-12);
+  color: var(--stone-70);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.scroll-cue:hover { color: var(--white); }
+.scroll-cue__label {
+  writing-mode: vertical-rl;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.scroll-cue__track { position: relative; width: 5px; height: 72px; }
+.scroll-cue__track::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--stone-30);
+}
+.scroll-cue__dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--saffron);
+  animation: scroll-cue 2.6s var(--ease-in-out) infinite;
+}
+@keyframes scroll-cue {
+  0%   { transform: translateY(0); opacity: 0; }
+  12%  { opacity: 1; }
+  70%  { transform: translateY(67px); opacity: 1; }
+  86%, 100% { transform: translateY(67px); opacity: 0; }
+}
+
+/* ---- Pre-animation states (JS reveals; failsafe shows all) ---------------------- */
+.js [data-hero-reveal] { opacity: 0; }
+.motion-fallback [data-hero-reveal],
+.motion-fallback .hero__title { opacity: 1 !important; }
+.motion-fallback .preloader { display: none !important; }
+.motion-fallback .site-header .brand { opacity: 1 !important; }

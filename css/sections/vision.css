@@ -1,0 +1,137 @@
+/* ==========================================================================
+   JSU — Vision 2040, ध्येय २०४०: "the pour".
+   Giant outlined numerals fill with saffron from the bottom up, like
+   concrete rising in formwork, as the pinned stage scrolls. Four
+   commitments are annotated at 25 / 50 / 75 / 100% of the fill.
+   Base (phones, reduced motion, no JS): numerals filled, commitments listed.
+   ========================================================================== */
+
+.vision { position: relative; overflow: clip; }
+.vision__intro { padding-top: var(--section-y); }
+.vision__stage { position: relative; padding: clamp(var(--s-48), 6vw, var(--s-96)) var(--gutter) var(--section-y); }
+.vision__pour { position: relative; display: flex; flex-direction: column; align-items: center; }
+.vision__mr {
+  font-family: var(--font-mr-heritage);
+  font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.75rem);
+  line-height: 1.3;
+  color: var(--gold);
+}
+.vision__fig { position: relative; margin-top: var(--s-8); }
+.vision__numerals {
+  position: relative;
+  font-family: var(--font-num);
+  font-weight: var(--display-weight);
+  font-stretch: var(--num-stretch);
+  width: fit-content;
+  margin-inline: auto;
+  font-size: clamp(8.5rem, 19vw, 24rem);   /* the four digits run about 40vw wide */
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+  user-select: none;
+}
+.vision__num { display: block; padding: 0.04em 0.02em 0; }
+.vision__num--outline { position: relative; color: var(--stone); filter: url(#vision-outline); } /* the filter keeps only a 1.5px ring outside the glyphs (stone at 24%); a text-stroke would show the variable font's overlap seams */
+.vision__num--fill {
+  position: absolute;
+  inset: 0;
+  color: var(--saffron);   /* base / no-JS: fully poured */
+}
+/* JS takes over: the fill is a clipped background that rises */
+.vision.is-pouring .vision__num--fill {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='16'%3E%3Cpath d='M0 9C30 5 60 5 90 9S150 13 180 9V16H0Z' fill='%23F05A24'/%3E%3C/svg%3E"),
+    linear-gradient(var(--saffron), var(--saffron));
+  background-repeat: repeat-x, no-repeat;
+  background-size: 180px 16px, 100% 0;
+  background-position: 0 200%, 0 100%;
+}
+
+/* Commitments: base = a plain list under the numerals */
+.vision .vision__marks { display: grid; gap: var(--s-16); margin: var(--s-48) auto 0; padding: 0; max-width: 34rem; list-style: none; counter-reset: mark; }
+.vision__mark {
+  position: relative;
+  padding: var(--s-12) 0 var(--s-12) var(--s-32);
+  border-top: 1px solid var(--hairline-dark);
+  font-family: var(--font-display);
+  font-weight: calc(var(--display-weight) - 100);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.2;
+  color: var(--stone);
+}
+.vision__mark::before { /* a short saffron leader */
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.15em;
+  width: 18px;
+  height: 1px;
+  background: var(--saffron);
+}
+.vision__aside {
+  display: block;
+  margin-top: var(--s-4);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  font-size: var(--fs-small);
+  color: var(--stone-70);
+}
+
+/* Annotated, beside the numerals (wide screens) */
+@media (min-width: 1024px) {
+  .vision .vision__marks { position: absolute; inset: 0; margin: 0; max-width: none; display: block; }
+  .vision__mark {
+    position: absolute;
+    bottom: var(--at);
+    width: min(19rem, 23vw);
+    padding: 0;
+    border: 0;
+    translate: 0 50%;
+  }
+  .vision__mark--l { right: calc(100% + 4.5rem); text-align: right; }
+  .vision__mark--r { left: calc(100% + 4.5rem); }
+  .vision__mark::before { top: 50%; width: 3.75rem; }
+  .vision__mark--l::before { left: calc(100% + 0.75rem); }
+  .vision__mark--r::before { left: auto; right: calc(100% + 0.75rem); }
+  .vision__mark::after { /* tick where the leader meets the numerals */
+    content: '';
+    position: absolute;
+    top: calc(50% - 4px);
+    width: 1px;
+    height: 9px;
+    background: var(--saffron);
+  }
+  .vision__mark--l::after { left: calc(100% + 4.5rem); }
+  .vision__mark--r::after { right: calc(100% + 4.5rem); }
+  .vision__mark[style*='100%'] { translate: 0 30%; }
+}
+
+/* End beat: the mission */
+.vision__mission { max-width: 46rem; margin: clamp(var(--s-64), 7vw, var(--s-96)) auto 0; text-align: center; }
+.vision__mission-label {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--stone);
+}
+.vision__mission-text { margin-top: var(--s-16); font-size: var(--fs-lead); line-height: 1.55; color: var(--stone-80); text-wrap: balance; }
+
+/* ---- Pinned (≥1024px with motion, set by JS) ---------------------------------- */
+@media (min-width: 1024px) {
+  .vision--pinned .vision__stage {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--nav-h) 0 var(--s-32);
+  }
+  .vision--pinned .vision__mission { margin-top: clamp(var(--s-32), 4vh, var(--s-64)); }
+}

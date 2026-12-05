@@ -1,0 +1,60 @@
+/* ==========================================================================
+   JSU — Type test page only (type-test.html). Not used on the site.
+   ========================================================================== */
+
+.tt-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background-color: var(--stone);
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-ui);
+}
+.tt-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12) var(--s-24);
+  padding-block: var(--s-12);
+}
+.tt-bar__brand img { width: 152px; height: 36px; }
+.tt-switch { display: flex; flex-wrap: wrap; gap: var(--s-8); }
+.tt-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 2.75rem;
+  padding: 0.1em var(--s-16) 0;
+  border: 1.5px solid var(--hairline);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.tt-switch__btn:hover { border-color: var(--navy); }
+.tt-switch__btn[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.tt-switch__key { font-weight: 700; }
+.tt-bar__fonts { padding-bottom: var(--s-12); font-size: var(--fs-small); color: var(--ink-70); }
+
+.tt-hero { padding-block: var(--s-96) var(--s-64); }
+.tt-hero .hero__head { margin-bottom: 0; }
+
+.tt-about { padding-block: var(--s-96); }
+.tt-about__head { grid-column: 1 / -1; margin-bottom: var(--s-32); }
+.tt-about__body { grid-column: 1 / -1; }
+.tt-about__p { margin-top: var(--s-32); max-width: 40ch; font-size: 1.125rem; line-height: 1.6; }
+@media (min-width: 1024px) {
+  .tt-about__head { grid-column: 1 / span 4; margin: 0; }
+  .tt-about__body { grid-column: 6 / -1; }
+}
+
+.tt-stone { padding-block: var(--s-96); }
+.tt-stone__row { display: flex; align-items: flex-end; gap: var(--s-32); }
+.tt-stone__row .milestone { --w: 10rem; }
+.tt-stone__row .journey__text { padding-bottom: var(--s-24); }
+.tt-stone .journey__title { color: var(--white); }
+.tt-stone .journey__body { margin-top: var(--s-8); color: var(--stone-80); max-width: 32ch; }

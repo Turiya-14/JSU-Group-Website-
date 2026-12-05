@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-type="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Type test — JSU | The Jagtap Group</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/brand/jsu-mark.svg" type="image/svg+xml">
+  <script>
+    (function (d, w) {
+      var m = /[?&]type=([abc])\b/.exec(w.location.search);
+      if (m) d.documentElement.setAttribute('data-type', m[1]);
+    })(document, window);
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/about.css">
+  <link rel="stylesheet" href="css/type-test.css">
+  <script defer src="js/type-test.js"></script>
+</head>
+<body>
+  <header class="tt-bar">
+    <div class="tt-bar__inner container">
+      <a class="tt-bar__brand" href="index.html" aria-label="JSU, The Jagtap Group: home page">
+        <img src="assets/brand/web/jsu-lockup-horizontal.svg" width="152" height="36" alt="">
+      </a>
+      <div class="tt-switch" role="group" aria-label="Type pairing">
+        <button class="tt-switch__btn" type="button" data-set-type="a" aria-pressed="true"><span class="tt-switch__key">A</span> Made in Mumbai</button>
+        <button class="tt-switch__btn" type="button" data-set-type="b" aria-pressed="false"><span class="tt-switch__key">B</span> Annual report</button>
+        <button class="tt-switch__btn" type="button" data-set-type="c" aria-pressed="false"><span class="tt-switch__key">C</span> Engineering</button>
+      </div>
+    </div>
+    <p class="tt-bar__fonts container" aria-live="polite" data-fonts></p>
+  </header>
+
+  <main>
+    <!-- Hero, as on the homepage (static) -->
+    <section class="tt-hero surface-navy-deep grain grain--light" aria-labelledby="tt-hero-title">
+      <div class="hero__head">
+        <div class="container">
+          <h1 class="hero__title" id="tt-hero-title">Building infrastructure.<br>Creating opportunities.<br>Transforming <span class="hero__accent">tomorrow.</span></h1>
+        </div>
+      </div>
+      <div class="container">
+        <div class="hero__sub grid">
+          <p class="hero__marathi" lang="mr">जय शिवराय उद्योग समूह</p>
+          <div class="hero__aside">
+            <p class="hero__lede">A Maharashtra-based infrastructure and construction organisation — water supply, roads and highways, civil works, construction materials and plant &amp; machinery.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--primary" href="index.html"><span class="btn__label">Explore Our Work</span></a>
+              <a class="link-arrow" href="index.html#journey"><span class="link-arrow__text">The Six Forts</span><svg class="link-arrow__icon" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16.4M11.6 1.1 16.5 6l-4.9 4.9"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One About paragraph -->
+    <section class="tt-about" aria-labelledby="tt-about-title">
+      <div class="container grid">
+        <div class="tt-about__head">
+          <h2 class="section-head" id="tt-about-title">
+            <span class="section-head__mr" lang="mr">ओळख</span>
+            <span class="section-head__en">Who we are</span>
+          </h2>
+        </div>
+        <div class="tt-about__body">
+          <p class="about__statement">JSU | The Jagtap Group is a Maharashtra-based infrastructure and construction organisation operating through Jay Shivray Udyog Samuh LLP.</p>
+          <p class="tt-about__p">Established in 2021, the organisation has developed its presence across water supply infrastructure, road and highway construction, civil engineering, building construction, construction materials, and plant and machinery operations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- One milestone stone -->
+    <section class="tt-stone surface-navy-deep" aria-label="Milestone stone">
+      <div class="container tt-stone__row">
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">स्थापना</span>
+                    <span class="milestone__year">2021</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+        <div class="journey__text">
+          <h3 class="journey__title t-h3">JSU is founded</h3>
+          <p class="journey__body">Starting with Jal Jeevan Mission water supply works, built on entrepreneurial capital and supplementary banking support.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

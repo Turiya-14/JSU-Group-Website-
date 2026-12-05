@@ -1,0 +1,766 @@
+/* ==========================================================================
+   JSU — Components
+   brand, header/nav, buttons, links, fort sign, mobile menu, preloader
+   section head, milestone stone, information board, odometer, placeholder
+   ========================================================================== */
+
+:root {
+  /* Custom thin-line arrow, used as a mask so it can take any colour */
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M0 6h16.4M11.6 1.1 16.5 6l-4.9 4.9' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+/* Shared SVG <defs> holder (gradients, filters). Not display:none, or the
+   gradients it holds stop rendering in some browsers. */
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---- Brand lockup -----------------------------------------------------------
+   The official horizontal lockups as <img>. Two are stacked and cross-faded
+   (light wordmark over dark backgrounds, navy wordmark over stone).          */
+.brand {
+  --h: var(--logo-h);
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: calc(var(--h) * 4.2306); /* 236.91 / 56, the files' own ratio */
+  height: var(--h);
+}
+.brand__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.45s var(--ease-out);
+}
+.brand__img--dark { opacity: 0; }
+.site-header.is-solid .brand__img--light { opacity: 0; }
+.site-header.is-solid .brand__img--dark { opacity: 1; }
+.js.is-intro .site-header .brand { opacity: 0; } /* the preloader mark lands here */
+
+/* ---- Site header ----------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
+  height: var(--nav-h);
+  color: var(--stone);
+  font-family: var(--font-ui);
+  transition: transform 0.7s var(--ease-out), color 0.4s var(--ease-out);
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--stone);
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+  border-bottom: 1px solid var(--hairline);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+.site-header.is-solid { color: var(--ink); --focus-color: var(--saffron-ink); }
+.site-header.is-solid::before { opacity: 1; }
+.site-header:not(.is-solid) { --focus-color: var(--saffron); }
+.site-header.is-hidden { transform: translateY(-100%); }
+
+.site-header__bar {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-32);
+}
+.site-nav { margin-left: auto; }
+.site-nav__list { display: flex; align-items: center; gap: clamp(var(--s-16), 0.4rem + 1.4vw, 2.25rem); }
+.site-header__cta { margin-left: clamp(var(--s-8), 1vw, var(--s-24)); }
+
+/* Nav link: thin saffron underline draws left → right, retracts to the right */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: var(--s-8);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1.5px;
+  background: var(--saffron);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.is-hover::after { transform: scaleX(1); transform-origin: left center; }
+
+/* Hamburger: two hand-set lines of unequal length */
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+  margin-right: calc(var(--s-12) * -1);
+  color: inherit;
+}
+.menu-toggle svg { width: 26px; height: 14px; margin: auto; overflow: visible; }
+.menu-toggle line { stroke: currentColor; stroke-width: 1.5; transition: transform 0.5s var(--ease-out); }
+.menu-toggle:hover line:last-child { transform: translateX(-6px); }
+@media (max-width: 899px) {
+  .site-header .site-nav,
+  .site-header .site-header__cta { display: none; }
+  .site-header .menu-toggle { display: grid; }
+}
+
+/* ---- Buttons ----------------------------------------------------------------
+   The hover fill wipes left → right. Label and arrow are painted with the same
+   moving gradient as the fill, so their colour flips exactly at the edge.    */
+.btn {
+  --btn-bg: transparent;
+  --btn-fill: var(--saffron);
+  --btn-fg: var(--stone);
+  --btn-fg-hover: var(--ink);
+  --btn-line: transparent;
+  --btn-h: 3.25rem;
+  --btn-dur: 0.65s;
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--btn-fill) 50%, var(--btn-bg) 50%) 100% 0 / 200.5% 100% no-repeat;
+  box-shadow: inset 0 0 0 1.5px var(--btn-line);
+  transition: background-position var(--btn-dur) var(--ease-out), transform 0.2s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn__label {
+  display: flex;
+  align-items: center;
+  min-height: var(--btn-h);
+  padding: 0.1em 3.5rem 0 1.5rem;
+  color: var(--btn-fg); /* read by contrast checkers; the visible colour is the gradient */
+  background: linear-gradient(90deg, var(--btn-fg-hover) 50%, var(--btn-fg) 50%) 100% 0 / 200.5% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position var(--btn-dur) var(--ease-out);
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--btn-fg-hover) 50%, var(--btn-fg) 50%) 100% 0 / 200.5% 100% no-repeat;
+  -webkit-mask: var(--icon-arrow) no-repeat right 1.375rem center / 18px 12px;
+  mask: var(--icon-arrow) no-repeat right 1.375rem center / 18px 12px;
+  transition: background-position var(--btn-dur) var(--ease-out), -webkit-mask-position var(--btn-dur) var(--ease-out), mask-position var(--btn-dur) var(--ease-out);
+}
+.btn:hover, .btn:hover .btn__label, .btn:hover::after,
+.btn:focus-visible, .btn:focus-visible .btn__label, .btn:focus-visible::after,
+.btn.is-hover, .btn.is-hover .btn__label, .btn.is-hover::after,
+.btn.is-focus, .btn.is-focus .btn__label, .btn.is-focus::after { background-position: 0 0; }
+.btn:hover::after, .btn:focus-visible::after, .btn.is-hover::after, .btn.is-focus::after {
+  -webkit-mask-position: right 1.125rem center;
+  mask-position: right 1.125rem center;
+}
+.btn:active, .btn.is-active { transform: translateY(1px); }
+.btn[aria-disabled='true'] { pointer-events: none; opacity: 0.4; }
+.is-focus { outline: 2px solid var(--focus-color); outline-offset: 4px; }
+
+/* Primary: solid saffron, ink label (5.4:1). Hover wipes stone on dark, ink on light. */
+.btn--primary { --btn-bg: var(--saffron); --btn-fill: var(--stone); --btn-fg: var(--ink); --btn-fg-hover: var(--ink); }
+.surface-stone .btn--primary,
+.surface-stone-dark .btn--primary,
+.btn--primary.btn--on-light { --btn-fill: var(--ink); --btn-fg-hover: var(--stone); }
+/* Outline (secondary / Enquire): saffron line, saffron fill wipes in. */
+.btn--outline { --btn-line: var(--saffron); --btn-fill: var(--saffron); --btn-fg: currentColor; --btn-fg-hover: var(--ink); }
+.btn--sm { --btn-h: 2.75rem; }
+.btn--sm .btn__label { padding: 0.1em 3rem 0 1.125rem; }
+.btn--sm::after { -webkit-mask-position: right 1.125rem center; mask-position: right 1.125rem center; }
+.btn--sm:hover::after, .btn--sm:focus-visible::after, .btn--sm.is-hover::after { -webkit-mask-position: right 0.875rem center; mask-position: right 0.875rem center; }
+
+/* ---- Text link with arrow ---------------------------------------------------- */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-12);
+  min-height: 3.25rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  color: inherit;
+}
+.link-arrow__text {
+  padding-block: 4px 2px;
+  background:
+    linear-gradient(var(--saffron), var(--saffron)) 0 100% / 0% 1.5px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 40%, transparent), color-mix(in srgb, currentColor 40%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.6s var(--ease-out);
+}
+.link-arrow__icon { width: 18px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform 0.6s var(--ease-out); }
+.link-arrow:hover .link-arrow__text,
+.link-arrow:focus-visible .link-arrow__text,
+.link-arrow.is-hover .link-arrow__text { background-size: 100% 1.5px, 100% 1px; }
+.link-arrow:hover .link-arrow__icon,
+.link-arrow:focus-visible .link-arrow__icon,
+.link-arrow.is-hover .link-arrow__icon { transform: translateX(5px); }
+.link-arrow:active, .link-arrow.is-active { opacity: 0.75; }
+
+/* ---- Fort sign (signage: uppercase allowed) --------------------------------- */
+.fort-sign {
+  --fs-name: 2.25rem;
+  --fs-dept: 0.875rem;
+  --pad-y: 1.25rem;
+  --pad-x: 2rem;
+  --rod-h: 2.75rem;
+  --rod-w: 3px;
+  --rod-inset: 16%;
+  --gold-hi: #E6CB8E;
+  --gold-lo: #94702F;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  transform-origin: 50% 0;
+  max-width: 100%;
+}
+.fort-sign--lg { --fs-name: clamp(2.75rem, 2rem + 2.4vw, 4rem); --fs-dept: 1rem; --pad-y: 1.75rem; --pad-x: 3rem; --rod-h: 4.5rem; --rod-w: 4px; }
+.fort-sign--sm { --fs-name: 1.25rem; --fs-dept: 0.8125rem; --pad-y: 0.625rem; --pad-x: 1rem; --rod-h: 1.25rem; --rod-w: 2px; --rod-inset: 14%; }
+.fort-sign__rods { position: relative; height: var(--rod-h); margin-inline: var(--rod-inset); }
+.fort-sign__rods::before,
+.fort-sign__rods::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--rod-w);
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 22%),
+    linear-gradient(90deg, var(--steel-1) 0%, var(--steel-2) 45%, #5B6068 60%, var(--steel-1) 100%);
+  border-top: calc(var(--rod-w) * 0.9) solid var(--steel-1);
+}
+.fort-sign__rods::before { left: 0; }
+.fort-sign__rods::after { right: 0; }
+.fort-sign__plaque {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--pad-y) var(--pad-x) calc(var(--pad-y) * 0.92);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 38%, rgb(0 0 0 / 0.18)),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, transparent 0 5px, rgb(0 0 0 / 0.22) 5px 6px, transparent 6px 11px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.6),
+    0 1px 1px rgb(18 20 23 / 0.18),
+    0 18px 30px -22px rgb(8 38 63 / 0.6);
+  text-align: center;
+}
+.fort-sign__plaque::before,
+.fort-sign__plaque::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--rod-w) * 1.2);
+  width: calc(var(--rod-w) * 2);
+  height: calc(var(--rod-w) * 2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9AA0A8, var(--steel-1) 70%);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.6);
+  transform: translateX(-50%);
+}
+.fort-sign__plaque::before { left: calc(var(--rod-inset) + var(--rod-w) / 2); }
+.fort-sign__plaque::after { left: calc(100% - var(--rod-inset) - var(--rod-w) / 2); }
+.fort-sign__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-name);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch-tight);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase; /* signage */
+  color: var(--gold);
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 48%, var(--gold-lo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0.04em 0.05em 0;
+}
+.fort-sign__dept {
+  display: block;
+  margin-top: 0.5em;
+  font-family: var(--font-ui);
+  font-size: var(--fs-dept);
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgb(201 163 91 / 0.85);
+}
+.fort-sign__mr {
+  display: block;
+  margin-top: var(--s-12);
+  font-family: var(--font-mr-heritage);
+  font-size: calc(var(--fs-name) * 0.52);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--saffron);
+}
+.fort-sign__mr--above { order: -1; margin: 0 0 var(--s-8); }
+.fort-sign--on-light .fort-sign__mr { color: var(--saffron-ink); }
+.fort-sign--sm .fort-sign__mr { font-size: 1.0625rem; margin-top: var(--s-8); }
+.js .fort-sign--swing { opacity: 0; transform: translateY(-24px); }
+.js .fort-sign--swing.is-in { animation: fort-sign-drop 1.7s both; }
+@keyframes fort-sign-drop {
+  0%   { opacity: 0; transform: translateY(-24px) rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .8, .4); }
+  26%  { opacity: 1; transform: translateY(0) rotate(0.6deg); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  44%  { transform: translateY(0) rotate(1.5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64%  { transform: translateY(0) rotate(-0.9deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  82%  { transform: translateY(0) rotate(0.35deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .fort-sign--swing { transform: none; transition: opacity 0.6s linear !important; }
+  .js .fort-sign--swing.is-in { animation: none; opacity: 1; }
+}
+
+/* ---- Mobile menu (full-screen, navy-deep) ------------------------------------ */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--navy-deep);
+  background-image: var(--grain-light);
+  background-size: 240px 240px;
+  color: var(--stone);
+  --focus-color: var(--saffron);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu[hidden] { display: none; }
+.menu__bar { flex-shrink: 0; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
+.menu__close { width: 48px; height: 48px; margin-right: calc(var(--s-12) * -1); display: grid; place-items: center; color: var(--stone); }
+.menu__close svg { width: 22px; height: 22px; overflow: visible; }
+.menu__close line { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 32; stroke-dashoffset: 0; }
+.menu__nav { flex: 1; display: flex; align-items: center; padding-block: var(--s-32); }
+.menu__list { width: 100%; }
+.menu__item { border-top: 1px solid var(--hairline-dark); }
+.menu__item:last-child { border-bottom: 1px solid var(--hairline-dark); }
+.menu__link {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: baseline;
+  column-gap: var(--s-12);
+  padding-block: clamp(0.5rem, 1.6svh, 0.9rem);
+}
+.menu__num { font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--stone-60); font-variant-numeric: tabular-nums; }
+.menu__mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.menu__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.6rem + 4.6vw, 3.75rem);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  line-height: 1;
+  letter-spacing: var(--display-tracking);
+  transition: color 0.3s var(--ease-out);
+}
+.menu__link:hover .menu__label,
+.menu__link:focus-visible .menu__label { color: var(--saffron); }
+/* Quiet nod to the forts. 24px gold at 62% clears the 3:1 large-text bar on navy-deep. */
+.menu__fort { font-family: var(--font-mr-heritage); font-size: 1.5rem; line-height: 1; color: rgb(201 163 91 / 0.62); white-space: nowrap; }
+.menu__foot { flex-shrink: 0; padding-block: var(--s-24) max(var(--s-32), env(safe-area-inset-bottom)); }
+
+/* ---- Preloader ----------------------------------------------------------------
+   Plays on every load of the homepage. Two stone gates part like doors while
+   the mark flies into the nav. Shown only when JS is on.                     */
+.preloader { display: none; }
+.js.is-intro .preloader { display: block; }
+.preloader { position: fixed; inset: 0; z-index: var(--z-preload); cursor: default; }
+.preloader__gate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%; /* a hair of overlap: no seam at the centre */
+  background-color: var(--stone);
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+  will-change: transform;
+}
+.preloader__gate--left { left: 0; }
+.preloader__gate--right { right: 0; background-position: -120px 0; }
+.preloader__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+  pointer-events: none;
+}
+.pl-mark { width: clamp(6.5rem, 3.75rem + 6vw, 9.5rem); height: auto; overflow: visible; will-change: transform; }
+.pl-wordmark { width: clamp(14rem, 9rem + 14vw, 22rem); height: auto; overflow: visible; }
+.preloader .pl-ring { opacity: 0; }
+.preloader .pl-draw { fill: none; stroke: var(--saffron); stroke-width: 1.4; }
+.preloader .pl-tag { opacity: 0; }
+
+/* ---- Section head: Marathi first ------------------------------------------- */
+.section-head { display: flex; flex-direction: column; }
+.section-head__mr {
+  display: block;
+  font-family: var(--font-mr-heritage);
+  font-size: var(--fs-mr-section);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--saffron-deep);
+  margin-left: -0.03em;
+}
+.section-head__en {
+  display: block;
+  margin-top: var(--s-8);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.02;
+  color: var(--navy);
+}
+.surface-navy-deep .section-head__mr { color: var(--saffron); }
+.surface-navy-deep .section-head__en { color: var(--white); }
+.section-head .line-mask { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* pre-reveal states (JS reveals; failsafe shows) */
+.js [data-mr-reveal] { clip-path: inset(-25% 100% -35% 0%); } /* zero width: no glyph overhang peeks out */
+.js [data-lines-reveal] { visibility: hidden; }
+.motion-fallback [data-mr-reveal] { clip-path: none !important; }
+.motion-fallback [data-lines-reveal] { visibility: visible !important; }
+.motion-fallback .fort-sign--swing { opacity: 1 !important; transform: none !important; } /* no JS: signs are simply hung */
+
+/* ---- Milestone stone ----------------------------------------------------------
+   An Indian highway milestone: stone body, rounded saffron cap. Signage, so
+   the year may be uppercase ("TODAY").                                       */
+.milestone {
+  --w: 8.25rem;
+  position: relative;
+  width: var(--w);
+  flex-shrink: 0;
+}
+.milestone__stone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 120 / 176;
+  container-type: inline-size;
+  transform-origin: 50% 100%;
+}
+.milestone__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.milestone__cap-word {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 15%;
+  text-align: center;
+  font-family: var(--font-mr);
+  font-weight: 700;
+  font-size: 15.5cqi;
+  line-height: 1.15;
+  color: var(--white);
+}
+.milestone__year {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 54%;
+  text-align: center;
+  font-family: var(--font-num);
+  font-weight: var(--display-weight);
+  font-stretch: var(--num-stretch);
+  font-size: 23cqi;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase; /* signage */
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.milestone__ground {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -7px;
+  height: 16px;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0));
+  transform-origin: 50% 50%;
+}
+/* The future stone (Prompt 09, C6): a closed saffron outline with a blueprint hatch
+   while .is-hollow; it fills solid from the bottom when reached and then matches
+   the other stones. Without JS or with reduced motion it is shown filled. */
+/* ---- Barricades: saffron and white stripes on a small frame ---------------- */
+.barricade { position: relative; display: block; width: 44px; height: 34px; }
+.barricade::before {   /* the striped board */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 11px;
+  background: repeating-linear-gradient(-45deg, var(--saffron) 0 6px, var(--white) 6px 12px);
+  box-shadow: 0 0 0 1px rgb(18 20 23 / 0.35);
+}
+.barricade::after {    /* the legs */
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  bottom: 0;
+  border-inline: 2px solid rgb(242 238 230 / 0.7);
+}
+
+.milestone--future .ms-outline { fill: none; stroke: var(--saffron); stroke-width: 2; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+.milestone--future .ms-line { fill: none; stroke: var(--saffron); stroke-width: 1.25; vector-effect: non-scaling-stroke; transition: opacity 0.3s; }
+.milestone--future .ms-groundline { fill: none; stroke: rgb(242 238 230 / 0.55); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.milestone--future .milestone__cap-word { color: var(--white); transition: color 0.3s var(--ease-out); }
+.milestone--future .milestone__year { color: var(--ink); transition: color 0.3s var(--ease-out); }
+.milestone--future .milestone__ground { opacity: 1; }
+.milestone--future.is-hollow .milestone__cap-word,
+.milestone--future.is-hollow .milestone__year { color: var(--saffron); }
+.milestone--future.is-hollow .ms-line { opacity: 1; }
+.milestone--future:not(.is-hollow) .ms-line { opacity: 0; }
+.milestone--future.is-hollow .milestone__ground { opacity: 0.35; }
+.surface-stone .milestone--future.is-hollow .milestone__cap-word,
+.surface-stone .milestone--future.is-hollow .milestone__year { color: var(--saffron-ink); }
+.surface-stone .milestone--future .ms-groundline { stroke: rgb(18 20 23 / 0.35); }
+.surface-stone .barricade::after { border-color: rgb(18 20 23 / 0.55); }
+
+/* ---- Information board ---------------------------------------------------------
+   The project board at every Indian site: white face, navy frame and inner
+   rule, header band, ruled rows, on two square steel posts.                  */
+.board-stand { --post-h: clamp(7rem, 16vh, 13rem); --post-w: 14px; --post-inset: 13%; position: relative; }
+.board {
+  position: relative;
+  z-index: 1;
+  background-color: var(--board-white);
+  color: var(--ink);
+  border: 2px solid var(--navy);
+  outline: 1px solid var(--navy);
+  outline-offset: -7px;             /* inner rule, 4px inside the border */
+  padding: 12px;
+  box-shadow: 0 1px 0 rgb(18 20 23 / 0.08), 0 28px 40px -32px rgb(8 38 63 / 0.55);
+}
+.board__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-8) var(--s-16);
+  padding: var(--s-16) var(--s-24) var(--s-12);
+  background: var(--navy);
+  color: var(--white);
+}
+.board__head-mr { font-family: var(--font-mr); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.2; }
+.board__head-en { font-family: var(--font-ui); font-weight: 500; font-size: 1.125rem; line-height: 1.2; color: var(--stone-80); }
+.board__list { margin: 0; }
+.board__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: var(--s-24);
+  align-items: first baseline;
+  padding: var(--s-16) var(--s-24) var(--s-12);
+  border-bottom: 1px solid rgb(14 72 119 / 0.22);
+}
+.board__row dt { font-family: var(--font-ui); font-weight: 500; font-size: 1rem; line-height: 1.35; color: var(--navy); }
+.board__row dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: calc(var(--display-weight) - 100);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.3125rem, 1.05rem + 0.8vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+.board__val { display: block; }
+.board__sub { display: block; margin-top: var(--s-4); font-family: var(--font-body); font-weight: 400; font-stretch: normal; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-70); letter-spacing: 0; }
+.board__foot { padding: var(--s-16) var(--s-24) var(--s-12); font-size: var(--fs-foot); color: var(--ink-70); max-width: 72ch; }
+.board__bolt {
+  position: absolute;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #B9BEC5, var(--steel-1) 75%);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+  transform: translateX(-50%);
+}
+.board__posts { position: relative; height: var(--post-h); margin-inline: var(--post-inset); }
+.board__post {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--post-w);
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 14%),
+    linear-gradient(90deg, var(--steel-1) 0%, #6B717A 30%, var(--steel-2) 48%, #4A4F57 70%, var(--steel-1) 100%);
+}
+.board__post:first-child { left: 0; }
+.board__post:last-child { right: 0; }
+.board__post::after { /* soft cast shadow on the stone */
+  content: '';
+  position: absolute;
+  top: 6%;
+  bottom: 0;
+  left: 100%;
+  width: 22px;
+  background: linear-gradient(90deg, rgb(18 20 23 / 0.2), rgb(18 20 23 / 0));
+  filter: blur(3px);
+  transform: skewY(-4deg);
+  transform-origin: 0 100%;
+}
+@media (max-width: 767px) {
+  .board-stand { --post-h: 5rem; --post-w: 10px; --post-inset: 10%; }
+  .board__row { grid-template-columns: 1fr; row-gap: var(--s-4); padding-inline: var(--s-16); }
+  .board__head, .board__foot { padding-inline: var(--s-16); }
+}
+
+/* ---- Odometer: digit columns that roll once ---------------------------------- */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; vertical-align: baseline; }
+.odo__col { display: inline-block; height: 1.15em; overflow: clip; line-height: 1.15; } /* clip, not hidden: keeps the text baseline */
+.odo__strip { display: flex; flex-direction: column; }
+.odo__strip > span { display: block; height: 1.15em; }
+
+/* ---- Image placeholder (until real media lands) -------------------------------- */
+.ph-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--navy-deep);
+}
+.ph-frame__inner { position: absolute; inset: -6% 0; will-change: transform; }
+.ph-frame__inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+.ph-frame__inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 60% at 70% 20%, rgb(14 72 119 / 0.7), rgb(14 72 119 / 0) 70%);
+}
+.ph-frame__label {
+  position: absolute;
+  left: var(--s-24);
+  bottom: var(--s-24);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--stone-70);
+}
+
+/* ---- Page transition: "the gates" ---------------------------------------------
+   Leaving a page: two stone panels close from the sides and meet in the middle
+   (0.45s, power3.in), the mark appears at the seam, then the browser navigates.
+   Arriving after an internal link (html.is-gated, set before first paint): the
+   page starts closed and the gates open (0.55s, power3.out). Reduced motion:
+   a plain 150ms fade. js/transitions.js drives the classes.                  */
+.gates { position: fixed; inset: 0; z-index: calc(var(--z-preload) + 2); pointer-events: none; visibility: hidden; }
+.gates__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: var(--stone);
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+}
+.gates__panel--l { left: 0; transform: translateX(-101%); box-shadow: inset -1px 0 0 var(--hairline); }
+.gates__panel--r { right: 0; transform: translateX(101%); box-shadow: inset 1px 0 0 var(--hairline); }
+.gates__mark { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; translate: -50% -50%; opacity: 0; }
+.gates.is-closing { visibility: visible; pointer-events: auto; }
+.gates.is-closing .gates__panel { transform: none; transition: transform 0.45s cubic-bezier(.55, .055, .675, .19); }
+.gates.is-closing .gates__mark { opacity: 1; transition: opacity 0.18s linear 0.27s; }
+html.is-gated .gates { visibility: visible; pointer-events: auto; }
+html.is-gated .gates .gates__panel { transform: none; }
+html.is-gated .gates .gates__mark { opacity: 1; }
+html.is-gated .gates.is-opening .gates__panel--l { transform: translateX(-101%); transition: transform 0.55s cubic-bezier(.215, .61, .355, 1); }
+html.is-gated .gates.is-opening .gates__panel--r { transform: translateX(101%); transition: transform 0.55s cubic-bezier(.215, .61, .355, 1); }
+html.is-gated .gates.is-opening .gates__mark { opacity: 0; transition: opacity 0.2s linear; }
+html.is-gated .gates.is-opening { pointer-events: none; }
+.motion-fallback .gates { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gates .gates__panel { transform: none !important; }
+  .gates { opacity: 0; }
+  .gates.is-closing, html.is-gated .gates { opacity: 1; }
+  html.is-gated .gates.is-opening { opacity: 0; }
+  .gates, .gates.is-closing, html.is-gated .gates.is-opening { transition: opacity 0.15s linear !important; }
+}
+
+/* ---- Contact action rows (Prompt 09, C1) ------------------------------------
+   Four ruled rows, not pills or cards: icon, label over value, arrow.
+   Hover/focus: the bottom rule draws in saffron left to right, the arrow
+   moves 4px, the value warms (saffron-deep at 24px and up; saffron-ink on
+   compact rows, where saffron-deep would fail AA as small text).           */
+.acts { list-style: none; margin: 0; padding: 0; }
+.act {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.25rem;
+  align-items: center;
+  column-gap: var(--s-16);
+  min-height: 48px;
+  padding: var(--s-12) 0;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.act__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hairline); transform-origin: 0 50%; }
+.act::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--saffron);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s var(--ease-out);
+}
+.act:hover::after, .act:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+.act:focus-visible { outline-offset: 2px; }
+.act__icon { width: 24px; height: 24px; fill: none; stroke: var(--navy); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.act__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.act__label { font-family: var(--font-ui); font-size: var(--fs-caption); font-weight: 500; line-height: 1.25; color: rgb(18 20 23 / 0.62); }
+.act__value {
+  font-family: var(--font-display);
+  font-weight: calc(var(--display-weight) - 100);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.5rem, 1.2rem + 0.45vw, 1.625rem);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color 0.3s var(--ease-out);
+}
+.act:hover .act__value, .act:focus-visible .act__value { color: var(--saffron-deep); }
+.act__go { justify-self: end; width: 16px; height: 12px; fill: none; stroke: var(--ink); stroke-width: 1.4; transition: transform 0.45s var(--ease-out); }
+.act__go--ext { width: 12px; height: 12px; }
+.act:hover .act__go, .act:focus-visible .act__go { transform: translateX(4px); }
+.act:hover .act__go--ext, .act:focus-visible .act__go--ext { transform: translate(3px, -3px); }
+.acts--compact .act { padding-block: 10px; }
+.acts--compact .act__value { font-size: clamp(1.125rem, 1rem + 0.3vw, 1.25rem); }
+.acts--compact .act:hover .act__value, .acts--compact .act:focus-visible .act__value { color: var(--saffron-ink); }
+
+/* Down-arrow variant of the buttons ("Send an enquiry", pointing down) */
+:root { --icon-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M6 0v16.4M1.1 11.6 6 16.5l4.9-4.9' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E"); }
+.btn--down::after { -webkit-mask-image: var(--icon-arrow-down); mask-image: var(--icon-arrow-down); -webkit-mask-size: 12px 18px; mask-size: 12px 18px; transition: background-position var(--btn-dur) var(--ease-out), transform 0.45s var(--ease-out); }
+.btn--down:hover::after, .btn--down:focus-visible::after { -webkit-mask-position: right 1.375rem center; mask-position: right 1.375rem center; transform: translateY(3px); }

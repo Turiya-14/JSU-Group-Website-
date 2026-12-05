@@ -1,0 +1,278 @@
+/* ==========================================================================
+   JSU — Journey, प्रवास / Our journey, the milestone road
+   Three layouts:
+   1. base (<1024px): the road runs down the left edge, stops stacked beside it
+   2. .journey--pinned (≥1024px, motion on, set by JS): pinned horizontal road
+   3. ≥1024px without the pin (reduced motion / no JS): static horizontal
+   After "Today" the road is still being built: base (DLC), GSB, then
+   earthwork with a string line on surveyor pegs, barricades, and the 2040
+   stone as a closed outline that fills solid when reached (Prompt 09, C6).
+   Performance: only transform/opacity move on the pinned track; the "drawn"
+   centre line and the laying of the layers are flat covers that scale, so the
+   track (one composited layer) is never repainted while it moves.
+   ========================================================================== */
+
+.journey {
+  --road-w: 2.75rem;           /* vertical road width (mobile) */
+  --road-h: clamp(5rem, 12vh, 7.5rem); /* horizontal road height (desktop) */
+  --asphalt: var(--ink);
+  --dlc: #34373A;              /* dry lean concrete base */
+  --gsb: #8B8C89;              /* granular sub-base */
+  --earth: #7A5E44;            /* compacted earth */
+  --edge-line: rgb(242 238 230 / 0.55);
+  --tx-gravel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='1' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .31 2.6 0 0 0 -1.4'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)'/%3E%3C/svg%3E");
+  position: relative;
+  overflow: clip;
+}
+.journey__pin { position: relative; }
+.journey__track {
+  position: relative;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--section-y) var(--gutter);
+}
+.journey__intro { margin-bottom: clamp(var(--s-48), 8vw, var(--s-96)); }
+
+/* ---- The road (shared look) ---------------------------------------------- */
+.journey__road { pointer-events: none; }
+.journey__asphalt {
+  position: absolute;
+  background-color: var(--asphalt);
+  background-image: var(--grain-light);
+  background-size: 240px 240px;
+}
+.journey__centre { position: absolute; }
+.journey__centre-cover, .journey__works-cover { display: none; position: absolute; will-change: transform; }
+.journey--anim .journey__centre-cover, .journey--anim .journey__works-cover { display: block; }
+.journey__centre-cover { background: var(--asphalt); }
+.journey__works-cover { background: var(--navy-deep); }
+.journey__works { position: absolute; display: flex; }
+.journey__layer { position: relative; display: block; min-width: 0; min-height: 0; }
+.journey__layer--dlc { background: var(--grain-light) 0 0 / 240px 240px, var(--dlc); }
+.journey__layer--gsb { background: var(--tx-gravel) 0 0 / 140px 140px, var(--gsb); }
+.journey__layer--earth { flex: 1 1 auto; background: var(--grain-dark) 0 0 / 240px 240px, var(--earth); }
+.journey__layer i {
+  display: none;
+  position: absolute;
+  left: var(--s-12);
+  bottom: var(--s-8);
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--stone-80);
+}
+.journey__layer--gsb i { color: var(--ink); }   /* 5.5:1 on the gravel */
+/* The string line on surveyor pegs (saffron-topped stakes, a fine line between) */
+.journey__string { position: absolute; pointer-events: none; }
+
+/* ---- Year badge: a mini milestone with the current chapter's year ---------- */
+.ybadge { display: none; }
+.journey--yb .ybadge {
+  display: block;
+  position: sticky;
+  z-index: 3;
+  top: calc(var(--nav-h) + var(--s-12));
+  width: 58px;
+  height: 77px;
+  margin: 0 0 -77px calc(var(--gutter) - 7px);
+  pointer-events: none;
+}
+.ybadge__stone { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.35)); }
+.ybadge__body { fill: var(--stone-white); }
+.ybadge__cap { fill: var(--saffron); }
+.ybadge__edge { fill: none; stroke: rgb(18 20 23 / 0.15); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ybadge__val {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.2em;
+  overflow: hidden;
+  font-family: var(--font-num);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch-tight);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  color: var(--ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ybadge__row { position: absolute; left: 0; right: 0; top: 0; white-space: nowrap; }
+.ybadge__ch { display: inline-block; white-space: pre; }
+.ybadge__sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 74%;
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-70);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Stops ---------------------------------------------------------------- */
+.journey__stop { position: relative; display: flex; align-items: flex-start; gap: var(--s-24); }
+.journey__text { max-width: 30ch; padding-top: var(--s-8); }
+.journey__title { color: var(--white); }
+.journey__body { margin-top: var(--s-8); font-size: 1.0625rem; line-height: 1.55; color: var(--stone-80); }
+
+/* ---- 1. Base: vertical road ------------------------------------------------ */
+.journey__course { position: relative; padding-left: calc(var(--road-w) + var(--s-24)); }
+.journey__road { position: absolute; left: 0; top: 0; bottom: 0; width: var(--road-w); }
+.journey__road .journey__asphalt { left: 0; right: 0; top: 0; height: var(--asphalt-end, 100%); }
+.journey__road .journey__asphalt::before { /* edge lines */
+  content: '';
+  position: absolute;
+  inset: 0 5px;
+  border-inline: 2px solid var(--edge-line);
+}
+.journey__road .journey__centre {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: repeating-linear-gradient(180deg, var(--white) 0 30px, transparent 30px 52px);
+}
+.journey__road .journey__centre-cover { left: 50%; top: 0; bottom: 0; width: 7px; margin-left: -3.5px; transform-origin: 50% 100%; }
+.journey__road .journey__works { left: 0; right: 0; top: var(--asphalt-end, 100%); bottom: 0; flex-direction: column; }
+.journey__road .journey__layer--dlc, .journey__road .journey__layer--gsb { flex: 0 0 16%; }
+.journey__road .journey__string {   /* vertical: the line runs down beside the earthwork, a peg every 64px */
+  top: 32%;
+  bottom: 0;
+  right: -16px;
+  width: 12px;
+  background:
+    linear-gradient(rgb(242 238 230 / 0.6), rgb(242 238 230 / 0.6)) 5px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--saffron) 0 6px, transparent 6px) 2px 0 / 7px 64px repeat-y,
+    linear-gradient(rgb(242 238 230 / 0.7) 0 1.5px, transparent 1.5px) 0 8px / 11px 64px repeat-y;
+}
+.journey__road .journey__works-cover { left: 0; right: -18px; top: 0; bottom: 0; transform-origin: 50% 100%; }
+.journey__stops { display: grid; gap: clamp(var(--s-48), 9vw, var(--s-96)); }
+.journey__stop .milestone { --w: clamp(5.5rem, 4rem + 6vw, 7.5rem); }
+.journey__barricades { position: absolute; display: flex; gap: 8px; left: 0; bottom: calc(100% + var(--s-12)); }
+@media (max-width: 599px) {
+  .journey__stop { flex-direction: column; gap: var(--s-16); }
+  .journey__text { padding-top: 0; }
+}
+
+/* ---- 2. Pinned horizontal road (≥1024px, motion on) -------------------------- */
+@media (min-width: 1024px) {
+  .journey--pinned .journey__pin { height: 100vh; overflow: hidden; }
+  .journey--pinned .journey__track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 411vw;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    will-change: transform;   /* pinned layout only; set up front, not toggled (toggling re-rasterises the whole track) */
+  }
+  .journey--pinned .journey__track::before { /* faint survey contours across the land */
+    content: '';
+    position: absolute;
+    inset: 0 0 calc(100% - 70vh) 0;
+    background: url('../../assets/img/hero-contours.svg') repeat-x 0 0 / 100vw auto;
+    opacity: 0.55;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 35%, #000 80%, transparent);
+    mask: linear-gradient(180deg, transparent, #000 35%, #000 80%, transparent);
+  }
+  .journey--pinned .journey__intro {
+    position: absolute;
+    left: max(var(--gutter), 5vw);
+    top: calc(var(--nav-h) + 5vh);
+    width: 40vw;
+    margin: 0;
+  }
+  .journey--pinned.journey--yb .ybadge {
+    position: absolute;
+    top: calc(var(--nav-h) + var(--s-24));
+    right: var(--gutter);
+    width: 72px;
+    height: 96px;
+    margin: 0;
+  }
+  .journey--pinned .ybadge__val { font-size: 1rem; }
+  .journey--pinned .ybadge__sub { font-size: 0.6875rem; }
+
+  .journey--pinned .journey__course { position: absolute; inset: 0; padding: 0; }
+  .journey--pinned .journey__road {
+    left: 0; right: 0; bottom: auto; width: auto;
+    top: 70vh;
+    height: var(--road-h);
+  }
+  .journey--pinned .journey__road .journey__asphalt { left: 0; top: 0; bottom: 0; right: auto; width: 302vw; height: auto; }
+  .journey--pinned .journey__road .journey__asphalt::before { inset: 7px 0; border-inline: 0; border-block: 2px solid var(--edge-line); }
+  .journey--pinned .journey__road .journey__centre {
+    left: 0; right: 0; top: 50%; bottom: auto;
+    width: auto; height: 3px;
+    margin: -1.5px 0 0;
+    background: repeating-linear-gradient(90deg, var(--white) 0 46px, transparent 46px 84px);
+  }
+  .journey--pinned .journey__road .journey__centre-cover { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 7px; margin: -3.5px 0 0; transform-origin: 100% 50%; }
+  .journey--pinned .journey__road .journey__works { left: 302vw; width: 70vw; right: auto; top: 0; bottom: 0; flex-direction: row; }
+  .journey--pinned .journey__road .journey__layer--dlc, .journey--pinned .journey__road .journey__layer--gsb { flex: 0 0 16vw; }
+  .journey--pinned .journey__layer i { display: block; }
+  .journey--pinned .journey__road .journey__string {
+    left: 32vw; right: 0; top: -20px; bottom: auto; width: auto; height: 20px;
+    background:
+      linear-gradient(rgb(242 238 230 / 0.6), rgb(242 238 230 / 0.6)) 0 3px / 100% 1px no-repeat,
+      linear-gradient(90deg, var(--saffron) 0 6px, transparent 6px) 0 0 / 84px 6px repeat-x,
+      linear-gradient(90deg, transparent 2px, rgb(242 238 230 / 0.7) 2px 4px, transparent 4px) 0 6px / 84px 14px repeat-x;
+  }
+  .journey--pinned .journey__road .journey__works-cover { left: 0; right: 0; top: -26px; bottom: 0; transform-origin: 100% 50%; }
+
+  .journey--pinned .journey__stops { position: absolute; inset: 0; display: block; }
+  .journey--pinned .journey__stop {
+    position: absolute;
+    left: calc(var(--x) * 1vw);
+    bottom: calc(100% - 70vh);
+    align-items: flex-end;
+    gap: clamp(var(--s-24), 2vw, var(--s-32));
+  }
+  .journey--pinned .journey__stop .milestone { --w: clamp(8rem, 3rem + 7vw, 11.5rem); }
+  .journey--pinned .milestone__stone, .journey--pinned .milestone__ground { will-change: transform, opacity; }
+  /* the cap fill, the 2040 fill and the text fades run on the compositor too */
+  .journey--pinned .ms-cap, .journey--pinned .ms-solid, .journey--pinned .ms-solid__in { will-change: transform; }
+  .journey--pinned .journey__text, .journey--pinned .milestone__cap-word { will-change: opacity; }
+  .journey--pinned .journey__text { width: clamp(16rem, 22vw, 22rem); padding: 0 0 var(--s-24); }
+  /* the end beat sits under the 2040 stone, below the road */
+  .journey--pinned .journey__text--end { position: absolute; left: 0; top: calc(100% + var(--road-h) + var(--s-24)); width: clamp(18rem, 26vw, 26rem); padding: 0; }
+  .journey--pinned .journey__barricades { left: auto; right: calc(100% + 2.5vw); bottom: 0; gap: 12px; }
+}
+
+/* ---- 3. Static horizontal (≥1024px, no pin) ----------------------------------- */
+@media (min-width: 1024px) {
+  .journey:not(.journey--pinned) .journey__course { display: grid; padding-left: 0; --stone-h: 11rem; }
+  .journey:not(.journey--pinned) .journey__stops { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--col-gap); }
+  .journey:not(.journey--pinned) .journey__stop { flex-direction: column; gap: calc(var(--road-h) + var(--s-24)); }
+  .journey:not(.journey--pinned) .journey__stop .milestone { --w: 7.5rem; }
+  .journey:not(.journey--pinned) .journey__road { left: 0; right: 0; bottom: auto; width: auto; top: var(--stone-h); height: var(--road-h); }
+  .journey:not(.journey--pinned) .journey__road .journey__asphalt { top: 0; bottom: 0; left: 0; right: auto; height: auto; width: 74%; }
+  .journey:not(.journey--pinned) .journey__road .journey__asphalt::before { inset: 7px 0; border-inline: 0; border-block: 2px solid var(--edge-line); }
+  .journey:not(.journey--pinned) .journey__road .journey__centre {
+    left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 3px; margin: -1.5px 0 0;
+    background: repeating-linear-gradient(90deg, var(--white) 0 46px, transparent 46px 84px);
+  }
+  .journey:not(.journey--pinned) .journey__road .journey__works { left: 74%; right: 0; top: 0; bottom: 0; flex-direction: row; }
+  .journey:not(.journey--pinned) .journey__road .journey__layer--dlc,
+  .journey:not(.journey--pinned) .journey__road .journey__layer--gsb { flex: 0 0 22%; }
+  .journey:not(.journey--pinned) .journey__road .journey__string {
+    left: 44%; right: 0; top: -20px; bottom: auto; width: auto; height: 20px;
+    background:
+      linear-gradient(rgb(242 238 230 / 0.6), rgb(242 238 230 / 0.6)) 0 3px / 100% 1px no-repeat,
+      linear-gradient(90deg, var(--saffron) 0 6px, transparent 6px) 0 0 / 48px 6px repeat-x,
+      linear-gradient(90deg, transparent 2px, rgb(242 238 230 / 0.7) 2px 4px, transparent 4px) 0 6px / 48px 14px repeat-x;
+  }
+  .journey:not(.journey--pinned) .journey__barricades { left: auto; right: calc(100% + 8px); bottom: auto; top: calc(var(--stone-h) - 30px); gap: 4px; }
+  .journey:not(.journey--pinned) .barricade { width: 30px; height: 30px; }
+  .journey:not(.journey--pinned) .barricade:nth-child(3) { display: none; }
+}

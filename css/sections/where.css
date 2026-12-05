@@ -1,0 +1,189 @@
+/* ==========================================================================
+   JSU — Where we work, महाराष्ट्र / Where we work: the district map.
+   Real district boundaries (inline SVG). The eight reported districts fill
+   saffron from Nashik outward as the map scrolls through; Ratnagiri carries
+   a lighter hatch (project location). HQ pin, milestone project markers and
+   labels sit in an HTML layer over the map, so text keeps its size.
+   ========================================================================== */
+
+.where { position: relative; padding-block: var(--section-y); }
+.where__top { row-gap: var(--s-32); align-items: end; margin-bottom: clamp(var(--s-64), 8vw, var(--s-128)); }
+.where__head { grid-column: 1 / -1; }
+.where__lede { grid-column: 1 / -1; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-70); }
+.where__body { row-gap: var(--s-64); align-items: center; }
+.where__map { grid-column: 1 / -1; margin: 0; }
+.where__text { grid-column: 1 / -1; }
+@media (min-width: 1024px) {
+  .where__head { grid-column: 1 / span 6; }
+  .where__lede { grid-column: 8 / span 5; }
+  .where__map { grid-column: 1 / span 7; }
+  .where__text { grid-column: 9 / span 4; }
+}
+
+/* ---- The map --------------------------------------------------------------- */
+.map { position: relative; }
+.map__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map__svg defs path { vector-effect: non-scaling-stroke; } /* applies to every <use> copy */
+.map__edge,
+.map__fills,
+.map__hatch,
+.map__borders,
+.map__hot,
+.map__leader { pointer-events: none; }
+.map__edge { fill: none; stroke: var(--ink-62); stroke-width: 1.5px; }   /* half of it shows: the state outline */
+.map__base { fill: var(--stone-dark); stroke: none; }
+.map__base .is-reported { cursor: pointer; }
+.map__fills { fill: var(--saffron); }
+.map__hatch { fill: url(#mh-hatch); }
+.map__hatch-line { stroke: var(--saffron); stroke-width: 2; }
+.map__borders { fill: none; stroke: var(--stone); stroke-width: 0.5px; }
+.map__hot { fill: none; stroke: var(--ink); stroke-width: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.map__hot.is-on { opacity: 1; }
+.map__leader { fill: none; stroke: var(--ink); stroke-width: 0.75px; vector-effect: non-scaling-stroke; }
+
+/* Overlay: labels, HQ pin, project markers */
+.map__labels, .map .map__markers { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.map__label {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.map__label--side { translate: 0 -50%; }
+.map__label--hq {
+  translate: 0 -50%;
+  padding: 4px 8px 3px;
+  background: var(--stone);
+  border: 1px solid var(--ink);
+  z-index: 1;
+}
+.map__hq { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; width: 28px; height: 28px; z-index: 1; }
+.map__hq img { width: 100%; height: 100%; }
+
+.map-ms { position: absolute; left: var(--x); top: var(--y); translate: -50% -100%; pointer-events: auto; z-index: 2; }
+.map-ms__btn {
+  display: block;
+  width: 24px;
+  height: 26px;
+  padding: 7px 7px 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+.map-ms__icon { display: block; width: 10px; height: 15px; overflow: visible; }
+.map-ms__body { fill: var(--stone-white); stroke: var(--ink); stroke-width: 0.8; }
+.map-ms__cap { fill: var(--saffron); }
+.map-ms__base { fill: none; stroke: var(--ink); stroke-width: 0.8; }
+.map-ms__btn:hover .map-ms__icon { translate: 0 -2px; }
+.map-ms__icon { transition: translate var(--dur-fast) var(--ease-out); }
+.map-ms__tip {
+  position: absolute;
+  left: -6px;
+  bottom: calc(100% + 4px);
+  padding: 6px 10px 5px;
+  background: var(--ink);
+  color: var(--stone);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 4px;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out), translate 0.3s var(--ease-out);
+}
+.map-ms:hover, .map-ms:focus-within, .map-ms.is-open { z-index: 3; }
+.map-ms:hover .map-ms__tip,
+.map-ms__btn:focus-visible + .map-ms__tip,
+.map-ms.is-open .map-ms__tip { opacity: 1; translate: 0 0; }
+
+/* Legend */
+.map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12) var(--s-24);
+  margin-top: var(--s-32);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-70);
+}
+.map__key { display: inline-flex; align-items: center; gap: var(--s-8); }
+.map__swatch { display: inline-block; flex-shrink: 0; width: 14px; height: 14px; }
+.map__swatch--fill { background: var(--saffron); }
+.map__swatch--hatch { background: repeating-linear-gradient(45deg, var(--saffron) 0 1.5px, transparent 1.5px 4.5px); box-shadow: inset 0 0 0 1px var(--stone-dark); }
+.map__swatch--ms { width: 10px; height: 15px; }
+.map__swatch--ms svg { width: 100%; height: 100%; overflow: visible; }
+.map__swatch--hq { width: 16px; height: 16px; }
+.map__swatch--hq img { width: 100%; height: 100%; }
+
+/* Phones: the reported districts are all in the west third of the state, too
+   tight for labels at this size. The list below names them; the legend
+   names the headquarters. */
+@media (max-width: 599px) {
+  .map__label, .map__label--hq, .map__leader { display: none; }
+  .map__hq { width: 18px; height: 18px; }
+  .map-ms__tip { white-space: normal; width: max-content; max-width: 15rem; }
+}
+@media (min-width: 600px) {
+  .map__key--hq { display: none; } /* named on the map itself */
+}
+
+/* ---- Text column: the eight districts, then the outlook ------------------- */
+ul.where__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.where__list li { border-bottom: 1px solid var(--hairline); }
+.where__district {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-12) 0 var(--s-8);
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.where__district::before {
+  content: '';
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--saffron);
+  transition: scale var(--dur-fast) var(--ease-out);
+}
+.where__district:hover,
+.where__district.is-hot { color: var(--saffron-ink); }
+.where__district:hover::before,
+.where__district.is-hot::before { scale: 1.45; }
+.where__district:focus-visible { outline-offset: 2px; }
+
+.where__aim {
+  margin-top: var(--s-32);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.where__public {
+  margin-top: var(--s-24);
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-70);
+}

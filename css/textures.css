@@ -1,0 +1,79 @@
+/* ==========================================================================
+   JSU — Material textures (Services index). Generated in SVG/CSS, no photos.
+   Each texture sets its own text colours so the name and description stay
+   WCAG AA on it: dark materials carry stone text, pale ones carry full ink
+   (the patterns darken parts of a pale base, so a faded ink would dip below
+   4.5:1 on the description).
+   Base colours are the --mat-* tokens in tokens.css; the pattern layers keep
+   their alpha recipes here.
+   Use: add .tex--<key> to an element; children read --tex-bg / --tex-fg.
+   ========================================================================== */
+
+:root {
+  /* tiles */
+  --tx-ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='18'%3E%3Cpath d='M0 9Q16.5 4 33 9T66 9T99 9T132 9' fill='none' stroke='%23F2EEE6' stroke-opacity='.12' stroke-width='1'/%3E%3C/svg%3E");
+  --tx-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 .62 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23m)'/%3E%3C/svg%3E");
+  --tx-mottle-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .8 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23m)'/%3E%3C/svg%3E");
+  --tx-chips-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .49 0 0 0 0 .47 2.4 0 0 0 -1.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)'/%3E%3C/svg%3E");
+  --tx-chips-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='1' seed='13' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .14 0 0 0 0 .15 3.4 0 0 0 -1.85'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)'/%3E%3C/svg%3E");
+}
+
+/* defaults: dark material, stone text */
+.tex-host { --tex-fg: var(--stone); --tex-sub: var(--stone-80); --tex-bg: var(--navy-deep); }
+/* pale materials: ink text */
+.tex--bridges, .tex--building, .tex--rmc, .tex--sand, .tex--machinery { --tex-fg: var(--ink); --tex-sub: var(--ink); }
+/* busy dark patterns (grid lines, chips): full stone for the description too */
+.tex--integrated, .tex--aggregates { --tex-sub: var(--stone); }
+
+/* Water: soft horizontal ripples on deep navy */
+.tex--water {
+  --tex-bg: var(--tx-ripple) 0 0 / 132px 18px, linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 60%), var(--mat-water);
+}
+/* Roads: asphalt grain with a dashed centre line (kept low, clear of the text) */
+.tex--roads {
+  --tex-bg: repeating-linear-gradient(90deg, rgb(242 238 230 / 0.42) 0 38px, transparent 38px 66px) 0 90% / 100% 2px no-repeat,
+            var(--grain-light) 0 0 / 240px 240px, var(--mat-road);
+}
+/* Bridges / VUP: concrete grey mottle, faint structural grid */
+.tex--bridges {
+  --tex-bg: linear-gradient(90deg, rgb(18 20 23 / 0.09) 1px, transparent 1px) 0 0 / 56px 56px,
+            linear-gradient(0deg, rgb(18 20 23 / 0.09) 1px, transparent 1px) 0 0 / 56px 56px,
+            var(--tx-mottle) 0 0 / 320px 320px, var(--mat-concrete);
+}
+/* Building: pale concrete with formwork tie-hole dots */
+.tex--building {
+  --tex-bg: radial-gradient(circle, rgb(18 20 23 / 0.3) 0 2px, rgb(18 20 23 / 0.08) 2.6px, transparent 3.4px) 28px 28px / 64px 48px,
+            var(--tx-mottle) 0 0 / 320px 320px, var(--mat-formwork);
+}
+/* Integrated execution: navy blueprint grid */
+.tex--integrated {
+  --tex-bg: linear-gradient(90deg, rgb(255 255 255 / 0.16) 1px, transparent 1px) 0 0 / 80px 80px,
+            linear-gradient(0deg, rgb(255 255 255 / 0.16) 1px, transparent 1px) 0 0 / 80px 80px,
+            linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+            linear-gradient(0deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+            var(--navy);
+}
+/* RMC: warm grey concrete mottle */
+.tex--rmc {
+  --tex-bg: var(--tx-mottle-light) 0 0 / 320px 320px, var(--tx-mottle) 160px 80px / 320px 320px, var(--mat-rmc);
+}
+/* Asphalt: near-black grain, a slight warm sheen */
+.tex--asphalt {
+  --tex-bg: radial-gradient(120% 140% at 78% 0%, rgb(240 90 36 / 0.13), transparent 55%),
+            var(--grain-light) 0 0 / 240px 240px, var(--mat-asphalt);
+}
+/* Aggregates: dense multi-tone grey speckle (stone chips) */
+.tex--aggregates {
+  --tex-bg: var(--tx-chips-light) 0 0 / 180px 180px, var(--tx-chips-dark) 60px 40px / 180px 180px, var(--mat-aggregate);
+}
+/* Washed sand: fine warm beige grain */
+.tex--sand {
+  --tex-bg: var(--grain-dark) 0 0 / 240px 240px, var(--grain-dark) 120px 60px / 240px 240px, var(--mat-sand);
+}
+/* Machinery: saffron with low-contrast hazard tread */
+.tex--machinery {
+  --tex-bg: repeating-linear-gradient(-45deg, rgb(18 20 23 / 0.08) 0 12px, transparent 12px 26px), var(--saffron);
+}
+
+/* A plain swatch of the texture (styleguide, panel bands) */
+.tex-swatch { background: var(--tex-bg); color: var(--tex-fg); }

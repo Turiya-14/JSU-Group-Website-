@@ -1,0 +1,305 @@
+/* ==========================================================================
+   JSU — Inner pages: page hero, breadcrumb, next-page link, and the blocks
+   that exist only on inner pages (division blocks, project details,
+   mini-maps, the location sketch).
+   ========================================================================== */
+
+/* ---- Page hero ----------------------------------------------------------------
+   About 70svh. The page's fort sign hangs at the top left; below it the Marathi
+   page word (Tiro, saffron), the English title and one intro line. Each page
+   has its own faint texture, strongest at the right, away from the text.     */
+.page-hero { position: relative; isolation: isolate; min-height: 70svh; padding-top: var(--nav-h); display: flex; flex-direction: column; }
+.page-hero__tex {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 75%);
+  mask-image: linear-gradient(90deg, transparent 15%, #000 75%);
+}
+.page-hero__inner { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-content: space-between; row-gap: var(--s-48); padding-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
+.page-hero__sign { grid-column: 1 / -1; justify-self: start; width: min(100%, 19rem); --rod-h: clamp(1.75rem, 5vh, 3.5rem); --fs-name: clamp(1.75rem, 1.35rem + 1.1vw, 2.5rem); }
+.page-hero__title { grid-column: 1 / -1; display: flex; flex-direction: column; align-self: end; }
+.page-hero__mr {
+  display: block;
+  font-family: var(--font-mr-heritage);
+  font-size: clamp(4.5rem, 2.4rem + 6.4vw, 9rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--saffron-deep);
+  margin-left: -0.03em;
+}
+.page-hero__en {
+  display: block;
+  margin-top: var(--s-8);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2.5rem, 1.7rem + 2.6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: var(--display-tracking);
+  color: var(--navy);
+  text-wrap: balance;
+}
+.page-hero__intro { grid-column: 1 / -1; align-self: end; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-70); text-wrap: pretty; }
+@media (min-width: 1024px) {
+  .page-hero__title { grid-column: 1 / span 7; }
+  .page-hero__intro { grid-column: 8 / span 5; padding-bottom: 0.6em; }
+}
+@media (max-width: 767px) {
+  .page-hero__sign { width: min(100%, 14rem); --fs-name: 1.375rem; --fs-dept: 0.8125rem; --pad-y: 0.75rem; --pad-x: 1.125rem; --rod-w: 2px; }
+}
+/* Textures, one per page */
+.page-hero--about .page-hero__tex {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420'%3E%3Cg fill='none' stroke='%23121417' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M-20 380C80 300 160 340 250 280S420 120 520 160 640 60 640 60'/%3E%3Cpath d='M-20 340C70 260 150 300 240 240S410 80 510 120 640 20 640 20'/%3E%3Cpath d='M-20 300C60 220 140 260 230 200S400 40 500 80 640-20 640-20'/%3E%3Cpath d='M-20 420C90 340 170 380 260 320S430 160 530 200 640 100 640 100'/%3E%3Cpath d='M300 420C340 380 400 390 440 350S540 300 600 320'/%3E%3Cpath d='M330 440C370 400 420 410 460 380S550 340 620 350'/%3E%3C/g%3E%3C/svg%3E") right top / 600px 420px repeat;
+}
+.page-hero--leadership .page-hero__tex {   /* formwork tie-holes */
+  background: radial-gradient(circle, rgb(18 20 23 / 0.16) 0 2px, rgb(18 20 23 / 0.05) 2.6px, transparent 3.4px) 32px 32px / 64px 48px;
+}
+.page-hero--services .page-hero__tex {   /* aggregate speckle */
+  background: var(--grain-dark) 0 0 / 240px 240px, var(--grain-dark) 120px 60px / 240px 240px;
+  opacity: 0.45;
+}
+.page-hero--projects .page-hero__tex {   /* drafting grid */
+  background:
+    linear-gradient(90deg, rgb(14 72 119 / 0.11) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(0deg, rgb(14 72 119 / 0.11) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, rgb(14 72 119 / 0.05) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(0deg, rgb(14 72 119 / 0.05) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+.page-hero--contact .page-hero__tex {   /* the street-plan hatch of a site map */
+  background: repeating-linear-gradient(-35deg, rgb(18 20 23 / 0.07) 0 1px, transparent 1px 14px);
+}
+
+/* ---- Breadcrumb ------------------------------------------------------------------ */
+.crumbs { padding-block: var(--s-16); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: var(--s-8); margin: 0; padding-block: 0; list-style: none; font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; line-height: 1.4; color: var(--ink-70); }
+.crumbs li + li::before { content: '/'; margin-right: var(--s-8); color: var(--ink-62); }
+.crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
+.crumbs a:hover { color: var(--saffron-ink); text-decoration-color: currentColor; }
+.crumbs--gallery { margin-top: var(--s-48); }
+.crumbs--gallery ol { padding-inline: 0; }
+
+/* A plain section heading where the page hero already carries the Marathi word */
+.sub-head {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2rem, 1.6rem + 1.3vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: var(--display-tracking);
+  color: var(--navy);
+}
+
+/* ---- Next page --------------------------------------------------------------------- */
+
+/* ---- Services: one block per division ------------------------------------------------- */
+.divisions { padding-block: var(--section-y); border-top: 1px solid var(--hairline); }
+.division { scroll-margin-top: var(--nav-h); }
+.division + .division { margin-top: clamp(var(--s-96), 10vw, var(--s-128)); }
+.division__band { height: clamp(5rem, 9vw, 8rem); background: var(--tex-bg); }
+.division__body { row-gap: var(--s-24); padding-top: var(--s-32); }
+.division__meta { grid-column: 1 / -1; font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--ink-62); font-variant-numeric: tabular-nums; }
+.division__name {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.division__text { grid-column: 1 / -1; }
+.division__desc { max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.division__related { margin-top: var(--s-24); font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; line-height: 1.5; color: var(--ink-70); }
+.division__related ul { margin: var(--s-8) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-4); }
+.division__related a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; font-size: 1rem; }
+.division__related a:hover { color: var(--saffron-ink); text-decoration-color: currentColor; }
+.division__ph { grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 9; background: var(--tex-bg); overflow: hidden; }
+.division__ph span { position: absolute; left: var(--s-16); bottom: var(--s-16); padding: 6px 10px 5px; background: var(--stone); color: var(--ink); font-family: var(--font-ui); font-size: var(--fs-caption); font-weight: 500; }
+@media (min-width: 1024px) {
+  .division__name { grid-column: 1 / span 7; }
+  .division__meta { grid-column: 9 / span 4; align-self: end; text-align: right; }
+  .division__text { grid-column: 1 / span 5; }
+  .division__ph { grid-column: 7 / span 6; }
+}
+
+/* ---- Projects: one detail block per project ---------------------------------------------- */
+.pdetails { padding-block: var(--section-y); }
+.pdetails__head { margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
+.pdetail { scroll-margin-top: var(--nav-h); padding-block: clamp(var(--s-64), 7vw, var(--s-96)); border-top: 1px solid var(--ink); }
+.pdetail__grid { row-gap: var(--s-32); }
+.pdetail__num { grid-column: 1 / -1; font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--ink-62); font-variant-numeric: tabular-nums; }
+.pdetail__name {
+  grid-column: 1 / -1;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.pdetail__drawing { grid-column: 1 / -1; padding: clamp(14px, 2vw, 28px); background-color: var(--board-white); outline: 1.5px solid var(--navy); outline-offset: -8px; }
+.pdetail__drawing .sheet__fig { margin-top: 0; flex: none; aspect-ratio: 640 / 540; min-height: 0; }   /* not a flex child here: keep its own height */
+.pdetail__side { grid-column: 1 / -1; display: grid; gap: var(--s-32); align-content: start; }
+.pdetail__side .tblock { max-width: 30rem; }
+.minimap { margin: 0; }
+.minimap__title { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: 1.125rem; line-height: 1.2; color: var(--navy); }
+.minimap__svg { display: block; width: 100%; max-width: 22rem; height: auto; margin-top: var(--s-12); background: var(--stone); }
+.minimap__svg use { vector-effect: non-scaling-stroke; }
+.minimap .map__base use.is-here { fill: var(--saffron); }
+.minimap__cap { margin-top: var(--s-8); font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--ink-70); }
+.minimap__none { margin-top: var(--s-12); padding: var(--s-16); border: 1px dashed var(--ink-62); font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--ink-70); max-width: 22rem; }
+@media (min-width: 1024px) {
+  .pdetail__name { grid-column: 1 / span 8; }
+  .pdetail__num { grid-column: 9 / span 4; align-self: end; text-align: right; }
+  .pdetail__drawing { grid-column: 1 / span 8; }
+  .pdetail__side { grid-column: 9 / span 4; }
+}
+
+/* ---- Contact: directions and the location sketch ----------------------------------------- */
+.directions { padding-bottom: var(--section-y); }
+.directions__grid { row-gap: var(--s-32); align-items: start; }
+.directions__text { grid-column: 1 / -1; }
+.directions__text p { margin-top: var(--s-16); max-width: 40ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-70); }
+.sketch { grid-column: 1 / -1; margin: 0; padding: clamp(14px, 2vw, 24px); background-color: var(--board-white); outline: 1px solid var(--navy); outline-offset: -6px; }
+.sketch svg { display: block; width: 100%; height: auto; }
+.sketch__roads path { fill: none; stroke: var(--navy); stroke-linecap: round; }
+.sketch__main { stroke-width: 9; stroke: rgb(14 72 119 / 0.16) !important; }
+.sketch__edge { stroke-width: 1.25; }
+.sketch__lane { stroke-width: 1; stroke-dasharray: 5 4; opacity: 0.6; }
+.sketch__block { fill: none; stroke: var(--navy); stroke-width: 1.25; }
+.sketch__block--office { fill: rgb(240 90 36 / 0.12); stroke: var(--saffron-deep); stroke-width: 1.75; }
+.sketch__t { font-family: var(--font-ui); font-size: 13px; font-weight: 500; fill: var(--navy); }
+.sketch__t--area { font-size: 15px; font-weight: 600; fill: var(--ink-62); }
+.sketch__t--office { font-weight: 600; fill: var(--ink); }
+.sketch figcaption { margin-top: var(--s-12); font-family: var(--font-body); font-style: italic; font-size: var(--fs-small); color: var(--ink-70); }
+@media (min-width: 1024px) {
+  .directions__text { grid-column: 1 / span 4; }
+  .sketch { grid-column: 6 / span 7; }
+}
+
+/* ---- Leadership page: awards; About page: link to them -------------------------------- */
+.awards { padding-block: var(--section-y); border-top: 1px solid var(--hairline); }
+.awards .social__awards { margin-top: 0; }
+.social__more { margin-top: clamp(var(--s-48), 6vw, var(--s-64)); }
+
+/* ---- Contact hero with the quick contact panel (Prompt 09, C1) ----------------
+   Left (1-6): sign, Marathi + English heading, intro. Right (8-12): brass
+   plate, four action rows, the enquiry button. Phones: rows, button, plate,
+   so Call and WhatsApp sit on the first screen.                          */
+.page-hero--quick { min-height: 70svh; }
+.page-hero--quick .page-hero__inner { align-content: end; row-gap: var(--s-32); padding-bottom: clamp(5.5rem, 8vh, 7rem); }
+.qc-lead { grid-column: 1 / -1; display: flex; flex-direction: column; gap: clamp(var(--s-16), 3vh, var(--s-32)); min-width: 0; }
+.qc-lead > * { align-self: flex-start; } /* the shared hero rules use align-self: end for its grid */
+.qc-lead .page-hero__sign { margin-bottom: clamp(0rem, 2vh, var(--s-16)); }
+.qc-lead .page-hero__mr { font-size: clamp(3.5rem, min(2.4rem + 5.6vw, 15svh), 7.5rem); }
+.qc-lead .page-hero__en { font-size: clamp(2.25rem, min(1.6rem + 2.4vw, 9svh), 4rem); }
+.qc-lead .page-hero__intro { max-width: 40ch; padding: 0; font-family: var(--font-body); }
+.qc-panel { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--s-24); min-width: 0; }
+.qc-plate { margin: 0; max-width: none; }
+.qc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12) var(--s-24); }
+.qc-or { font-family: var(--font-body); font-style: italic; font-size: var(--fs-small); color: var(--ink-70); }
+@media (min-width: 1024px) {
+  .qc-lead { grid-column: 1 / span 6; align-self: end; }
+  .qc-panel { grid-column: 8 / span 5; align-self: end; }
+  /* the cue sits in the free column 7, level with the panel's foot, so it shows on a 768px screen */
+  .page-hero--quick .page-hero__inner { padding-bottom: var(--s-48); }
+  .page-hero--quick .cue { bottom: var(--s-48); }
+}
+@media (max-width: 1023.98px) {
+  .qc-panel .acts { order: 1; }
+  .qc-panel .qc-cta { order: 2; }
+  .qc-panel .qc-plate { order: 3; }
+}
+@media (max-width: 599px) {
+  .page-hero--quick .page-hero__inner { row-gap: var(--s-24); }
+  .qc-lead { gap: var(--s-12); }
+  .qc-lead .page-hero__sign { width: min(100%, 12rem); --rod-h: 1.25rem; --fs-name: 1.125rem; --fs-dept: 0.75rem; --pad-y: 0.5rem; --pad-x: 0.875rem; margin-bottom: 0; }
+  .qc-lead .page-hero__mr { font-size: 3.25rem; line-height: 1.15; }
+  .qc-lead .page-hero__en { font-size: 2.125rem; margin-top: 0; }
+  .qc-lead .page-hero__intro { font-size: var(--fs-body); line-height: 1.5; }
+}
+
+/* Scroll cue to the form: absolute inside the hero, hidden once the form shows */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s-16);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 48px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-70);
+  transition: opacity 0.4s var(--ease-out), visibility 0s 0s;
+}
+.cue:hover { color: var(--ink); }
+.cue.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.4s var(--ease-out), visibility 0s 0.4s; }
+.cue__track { position: relative; width: 5px; height: 40px; }
+.cue__track::before { content: ''; position: absolute; left: 2px; top: 0; bottom: 0; width: 1px; background: rgb(18 20 23 / 0.28); }
+.cue__dot { position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--saffron); animation: cue-dot 2.4s var(--ease-in-out) infinite; }
+@keyframes cue-dot { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(35px); opacity: 1; } 86%, 100% { transform: translateY(35px); opacity: 0; } }
+
+/* ---- Next page: a highway direction sign (Prompt 09, C3) -------------------------
+   Replaces the giant "Next: Page" line. A compact navy board, thin white
+   border inset 4px, 4px corners, "पुढे" over the destination and a flat
+   road-sign arrow. Hover/focus: the arrow moves 6px, the border turns
+   saffron. Left of the band: the footer's bhagwa "Back to top".           */
+.next-page {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-24) var(--s-32);
+  padding-block: var(--s-64);
+  border-top: 1px solid var(--hairline);
+}
+.totop--band { color: var(--ink-70); }
+.totop--band:hover { color: var(--ink); }
+.totop--band .totop__pole { stroke: var(--ink-62); }
+.dirsign {
+  --sign-line: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-24);
+  width: min(100%, 20rem);
+  min-height: 6rem;
+  padding: var(--s-16) var(--s-24) var(--s-16) var(--s-24);
+  border-radius: 4px;
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: inset 0 0 0 4px var(--navy), inset 0 0 0 5.5px var(--sign-line), 0 1px 1px rgb(18 20 23 / 0.25);
+  transition: box-shadow 0.3s var(--ease-out);
+  text-decoration: none;
+}
+.dirsign__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dirsign__mr { font-family: var(--font-mr); font-size: 1rem; font-weight: 500; line-height: 1.3; color: var(--stone-80); }
+.dirsign__name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.5rem, 1.35rem + 0.4vw, 1.75rem);
+  line-height: 1.05;
+  letter-spacing: var(--display-tracking);
+  color: var(--white);
+}
+.dirsign__arrow { flex-shrink: 0; width: 40px; height: 28px; fill: var(--white); transition: transform 0.45s var(--ease-out); }
+.dirsign:hover, .dirsign:focus-visible { --sign-line: var(--saffron); }
+.dirsign:hover .dirsign__arrow, .dirsign:focus-visible .dirsign__arrow { transform: translateX(6px); }
+.dirsign:focus-visible { outline-offset: 4px; }
+@media (max-width: 599px) {
+  .next-page { flex-direction: column; align-items: stretch; padding-block: var(--s-48); }
+  .next-page .totop { align-self: flex-start; }
+  .dirsign { width: 100%; }
+}

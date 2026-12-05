@@ -1,0 +1,8 @@
+{
+  "name": "jsu-site-tools",
+  "private": true,
+  "description": "Build-time helpers for the JSU website. Not part of the published site.",
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

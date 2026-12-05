@@ -1,0 +1,111 @@
+/* ==========================================================================
+   JSU — Chairman's message, अध्यक्षांचा संदेश: a signed letter on JSU
+   letterhead, lying on the stone-dark table. The closing sentence is pulled
+   out after the letter as a large quote.
+   ========================================================================== */
+
+.message { position: relative; padding-top: var(--section-y); }
+.message__top { margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
+.message__head { grid-column: 1 / -1; }
+.message__table { background-color: var(--stone-dark); padding-block: clamp(var(--s-64), 8vw, var(--s-128)); }
+
+/* ---- The letter ------------------------------------------------------------ */
+.letter {
+  position: relative;
+  max-width: 47.5rem;   /* 760px */
+  margin-inline: auto;
+  padding: clamp(1.75rem, 1rem + 3.5vw, 4.5rem) clamp(1.375rem, 0.6rem + 4vw, 5rem) clamp(2rem, 1.2rem + 3.5vw, 4.5rem);
+  background-color: var(--board-white);
+  color: var(--ink);
+  rotate: -0.4deg;
+  box-shadow: 0 1px 0 rgb(18 20 23 / 0.06), 0 2px 3px -1px rgb(18 20 23 / 0.12), 0 26px 32px -30px rgb(8 38 63 / 0.6);
+}
+.letter::before { /* paper grain */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+.letter > * { position: relative; }
+.letter__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--s-16) var(--s-32); }
+.letter__lockup { width: auto; height: clamp(36px, 2rem + 0.8vw, 48px); }
+.letter__address {
+  max-width: 24ch;
+  text-align: right;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;   /* 12px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-70);
+}
+@media (max-width: 599px) { .letter__address { text-align: left; } }
+/* letterhead rules: a thin saffron line, then a double navy hairline */
+.letter__rules { margin: var(--s-24) 0 clamp(var(--s-32), 4vw, var(--s-48)); }
+.letter__rules span { display: block; }
+.letter__rules span:first-child { height: 2px; background: var(--saffron); }
+.letter__rules span:last-child { height: 4px; margin-top: 4px; border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); }
+.letter__open {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: var(--display-tracking);
+  color: var(--navy);
+  text-wrap: balance;
+}
+.letter__body { margin-top: var(--s-32); }
+.letter__body p { font-size: clamp(1.1875rem, 1.12rem + 0.2vw, 1.25rem); line-height: 1.65; text-wrap: pretty; }
+.letter__body p + p { margin-top: 1em; }
+.letter__sign { margin-top: var(--s-48); }
+.letter__sig-space { position: relative; width: min(100%, 15rem); height: 4rem; border-bottom: 1px dotted var(--ink-62); }
+.letter__sig-label { display: none; }
+.is-review .letter__sig-label {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  padding: 2px 6px 1px;
+  background: var(--review-amber);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.letter__name { margin-top: var(--s-12); font-family: var(--font-ui); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.letter__role, .letter__org { font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; line-height: 1.4; color: var(--ink-70); }
+
+/* ---- Pull quote (paragraph 7), on stone after the letter --------------------- */
+.message__quote { margin-block: 0; padding-block: clamp(var(--s-96), 10vw, var(--s-192)) var(--section-y); }
+.message__quote-text { margin: 0; }
+.message__quote-text p {
+  max-width: 21ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);   /* 40 → 64 */
+  line-height: 1.06;
+  letter-spacing: var(--display-tracking);
+  color: var(--navy);
+}
+.message__quote-text em { font-style: normal; color: var(--saffron-deep); }
+.message__quote-text .line-mask { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.message__quote-by { margin-top: var(--s-32); font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--ink-70); }
+@media (min-width: 1024px) {
+  .message__quote-text, .message__quote-by { margin-left: calc((100% - 11 * var(--col-gap)) / 12 * 2 + 2 * var(--col-gap)); } /* starts at column 3 */
+}
+
+/* Homepage teaser: only the pull quote, and the way to the letter */
+.message--teaser { padding-top: 0; }
+.message--teaser .message__quote { padding-top: var(--section-y); }
+.message__more { margin-top: var(--s-24); }
+@media (min-width: 1024px) {
+  .message__more { margin-left: calc((100% - 11 * var(--col-gap)) / 12 * 2 + 2 * var(--col-gap)); }
+}
+
+/* Prompt 09 bug fix (pre-existing): the letter's tilted entrance poked ~15px past the right edge
+   on phones, which widened the whole layout viewport. Clip the section sideways only. */
+.message { overflow-x: clip; }

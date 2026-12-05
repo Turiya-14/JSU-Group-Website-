@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Styleguide — JSU | The Jagtap Group</title>
+  <meta name="description" content="Design system review page for jsugroup.in.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F2EEE6">
+  <link rel="icon" href="assets/brand/jsu-mark.svg" type="image/svg+xml">
+  <script>
+    (function (d, w) {
+      var h = d.documentElement;
+      h.classList.add('js');
+      if (/[?&]review\b/.test(w.location.search)) h.classList.add('is-review');
+      w.setTimeout(function () { if (!w.__jsuReady) h.classList.add('motion-fallback'); }, 4000);
+    })(document, window);
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/textures.css">
+  <link rel="stylesheet" href="css/sections/projects.css">
+  <link rel="stylesheet" href="css/sections/where.css">
+  <link rel="stylesheet" href="css/sections/message.css">
+  <link rel="stylesheet" href="css/sections/vision.css">
+  <link rel="stylesheet" href="css/sections/values.css">
+  <link rel="stylesheet" href="css/sections/gallery.css">
+  <link rel="stylesheet" href="css/sections/contact.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/styleguide.css">
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/vendor/SplitText.min.js"></script>
+  <script defer src="js/vendor/lenis.min.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/reveal.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/styleguide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <header class="sg-top">
+    <div class="sg-top__bar container">
+      <a class="sg-top__brand" href="index.html" aria-label="JSU, The Jagtap Group: home page">
+        <img src="assets/brand/web/jsu-lockup-horizontal.svg" width="186" height="44" alt="">
+      </a>
+      <div class="sg-top__meta">
+        <span class="t-meta">Design system, Prompts 02–06</span>
+        <a class="link-arrow" href="index.html"><span class="link-arrow__text">Home page</span><svg class="link-arrow__icon" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16.4M11.6 1.1 16.5 6l-4.9 4.9"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="sg-intro container">
+      <div class="grid">
+        <h1 class="sg-intro__title">Stone, Steel &amp; Saffron</h1>
+        <p class="sg-intro__note t-lead">The working system for jsugroup.in. Every value here comes from <code>css/tokens.css</code>. Distinctive pieces follow one rule: signs of the road and the fort. Compare type pairings on <a class="sg-inline-link" href="type-test.html">type-test.html</a>; see pending facts with <a class="sg-inline-link" href="styleguide.html?review">?review</a>.</p>
+      </div>
+    </section>
+
+    <!-- 01 Colour -->
+    <section class="sg-section container" aria-labelledby="sg-colour">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">01</span>
+          <h2 class="sg-section__title" id="sg-colour">Colour</h2>
+          <p class="sg-section__note">Sampled from the logo. Stone is the page, navy carries the weight, saffron is the fire. The logo's red, yellow, green and sky stay inside the logo.</p>
+        </header>
+        <div class="sg-section__body">
+          <h3 class="sg-sub">Core</h3>
+          <div class="sg-swatches">
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--navy)"></div><p class="sg-swatch__name">--navy</p><p class="sg-swatch__hex">#0E4877</p><p class="sg-swatch__role">Headings on light, brand blocks</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--navy-deep)"></div><p class="sg-swatch__name">--navy-deep</p><p class="sg-swatch__hex">#08263F</p><p class="sg-swatch__role">Hero, journey, menu</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--saffron)"></div><p class="sg-swatch__name">--saffron</p><p class="sg-swatch__hex">#F05A24</p><p class="sg-swatch__role">Accents, CTAs, milestone caps</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--stone)"></div><p class="sg-swatch__name">--stone</p><p class="sg-swatch__hex">#F2EEE6</p><p class="sg-swatch__role">Page background</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--stone-dark)"></div><p class="sg-swatch__name">--stone-dark</p><p class="sg-swatch__hex">#E4DDD0</p><p class="sg-swatch__role">Dividers, alternate bands</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--ink)"></div><p class="sg-swatch__name">--ink</p><p class="sg-swatch__hex">#121417</p><p class="sg-swatch__role">Body text, fort plaques, asphalt</p></div>
+          </div>
+          <h3 class="sg-sub">Signage and restricted</h3>
+          <div class="sg-swatches">
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--gold)"></div><p class="sg-swatch__name">--gold</p><p class="sg-swatch__hex">#C9A35B</p><p class="sg-swatch__role">Fort-sign lettering only</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--board-white)"></div><p class="sg-swatch__name">--board-white</p><p class="sg-swatch__hex">#FBF8F2</p><p class="sg-swatch__role">Information board face</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--stone-white)"></div><p class="sg-swatch__name">--stone-white</p><p class="sg-swatch__hex">#FAF7F1</p><p class="sg-swatch__role">Milestone body</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--review-amber)"></div><p class="sg-swatch__name">--review-amber</p><p class="sg-swatch__hex">#E8A317</p><p class="sg-swatch__role">Review mode (?review) only</p></div>
+          </div>
+          <h3 class="sg-sub">Derived for accessibility</h3>
+          <div class="sg-swatches">
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--saffron-ink)"></div><p class="sg-swatch__name">--saffron-ink</p><p class="sg-swatch__hex">#AA3C0E</p><p class="sg-swatch__role">Small saffron-toned text and focus rings on light: 5.3:1 on stone</p></div>
+            <div class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--saffron-deep)"></div><p class="sg-swatch__name">--saffron-deep</p><p class="sg-swatch__hex">#E0501C</p><p class="sg-swatch__role">Large saffron type on stone (Marathi section words): 3.4:1</p></div>
+          </div>
+          <h3 class="sg-sub">Text pairings, WCAG contrast measured live</h3>
+          <div class="sg-pairs">
+            <div class="sg-pair" style="background:var(--stone);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hairline)" data-contrast>Ink on stone <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair" style="background:var(--stone);color:var(--navy);box-shadow:inset 0 0 0 1px var(--hairline)" data-contrast>Navy on stone <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair" style="background:var(--stone);color:var(--saffron-ink);box-shadow:inset 0 0 0 1px var(--hairline)" data-contrast>Saffron-ink on stone <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair sg-pair--large" style="background:var(--stone);color:var(--saffron-deep);box-shadow:inset 0 0 0 1px var(--hairline)" data-contrast><span lang="mr" class="t-heritage">ओळख</span> <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair" style="background:var(--navy-deep);color:var(--white)" data-contrast>White on navy-deep <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair" style="background:var(--navy-deep);color:var(--saffron)" data-contrast>Saffron on navy-deep <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair" style="background:var(--saffron);color:var(--ink)" data-contrast>Ink on saffron <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair" style="background:var(--ink);color:var(--gold)" data-contrast>Gold on ink <span class="sg-pair__ratio"></span></div>
+            <div class="sg-pair" style="background:var(--board-white);color:var(--navy);box-shadow:inset 0 0 0 1px var(--hairline)" data-contrast>Navy on board <span class="sg-pair__ratio"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Type -->
+    <section class="sg-section container" aria-labelledby="sg-type">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">02</span>
+          <h2 class="sg-section__title" id="sg-type">Type</h2>
+          <p class="sg-section__note">Option A, "Made in Mumbai": Anek Latin by Ek Type for display and UI, Source Serif 4 for reading, Anek Devanagari for Marathi, Tiro Devanagari Marathi for fort names and section words. Sentence case; uppercase only on signage.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>hero</code><br>Anek Latin 700, SemiCondensed<br>44 → 128px, own scale</p><p class="sg-display" style="font-size:clamp(2.75rem, 1.2rem + 5.4vw, 6rem)">Transforming <span style="color:var(--saffron-deep)">tomorrow.</span></p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>.section-head__en</code><br>34 → 60px, 700</p><p class="t-h2" style="color:var(--navy)">Who we are</p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>.t-statement</code><br>28 → 48px, 600, 1.15</p><p class="t-statement" style="color:var(--navy);max-width:24ch">JSU | The Jagtap Group is a Maharashtra-based infrastructure and construction organisation.</p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>.t-h3</code><br>24 → 28px</p><p class="t-h3">Learning on the road</p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>body</code><br>Source Serif 4, 17 → 18px, 1.6</p><p class="t-body" style="max-width:46ch">Established in 2021, the organisation has developed its presence across water supply infrastructure, road and highway construction, civil engineering, building construction, construction materials, and plant and machinery operations.</p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>.t-caption</code><br>Source Serif 4 italic, 14px</p><p class="t-caption">Representative image.</p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>.t-ui</code> / <code>.t-meta</code><br>Anek Latin 500, 16 / 15px</p><p class="t-ui">About&emsp;Six Forts&emsp;Services&emsp;Projects&emsp;Gallery&emsp;Contact</p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>[lang="mr"]</code><br>Anek Devanagari 500</p><p class="t-marathi" lang="mr" style="color:var(--navy)">जय शिवराय उद्योग समूह</p></div>
+          <div class="sg-type-row"><p class="sg-type-row__meta"><code>.t-heritage</code><br>Tiro Devanagari Marathi<br>fort names, section words</p><p class="sg-forts-mr t-heritage" lang="mr"><span>शिवनेरी</span><span>राजगड</span><span>प्रतापगड</span><span>पन्हाळा</span><span>सिंधुदुर्ग</span><span>रायगड</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Section head -->
+    <section class="sg-section container" aria-labelledby="sg-heads">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">03</span>
+          <h2 class="sg-section__title" id="sg-heads">Section head</h2>
+          <p class="sg-section__note">Marathi first, no eyebrow labels. The Marathi word wipes in left to right; the English heading rises by lines.</p>
+        </header>
+        <div class="sg-section__body sg-heads">
+          <div class="sg-panel surface-stone-dark">
+            <div class="section-head">
+              <span class="section-head__mr" lang="mr" data-mr-reveal>ओळख</span>
+              <span class="section-head__en" data-lines-reveal>Who we are</span>
+            </div>
+          </div>
+          <div class="sg-panel surface-navy-deep grain grain--light">
+            <div class="section-head">
+              <span class="section-head__mr" lang="mr" data-mr-reveal>प्रवास</span>
+              <span class="section-head__en" data-lines-reveal>Our journey</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Buttons -->
+    <section class="sg-section container" aria-labelledby="sg-buttons">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">04</span>
+          <h2 class="sg-section__title" id="sg-buttons">Buttons</h2>
+          <p class="sg-section__note">One hover language: the fill wipes left to right and the label flips colour exactly at the edge. Static states sit side by side; the live ones respond to hover and keyboard focus.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-panel surface-navy-deep grain grain--light sg-on-dark">
+            <h3 class="sg-sub">Primary on navy-deep</h3>
+            <div class="sg-states">
+              <div><span class="sg-state__label">Live</span><a class="btn btn--primary" href="#sg-buttons"><span class="btn__label">Explore Our Work</span></a></div>
+              <div><span class="sg-state__label">Hover</span><span class="btn btn--primary is-hover"><span class="btn__label">Explore Our Work</span></span></div>
+              <div><span class="sg-state__label">Focus</span><span class="btn btn--primary is-focus"><span class="btn__label">Explore Our Work</span></span></div>
+              <div><span class="sg-state__label">Pressed</span><span class="btn btn--primary is-hover is-active"><span class="btn__label">Explore Our Work</span></span></div>
+              <div><span class="sg-state__label">Disabled</span><span class="btn btn--primary" aria-disabled="true"><span class="btn__label">Explore Our Work</span></span></div>
+            </div>
+            <h3 class="sg-sub">Secondary (outline) on navy-deep</h3>
+            <div class="sg-states">
+              <div><span class="sg-state__label">Live</span><a class="btn btn--outline" href="#sg-buttons"><span class="btn__label">Enquire</span></a></div>
+              <div><span class="sg-state__label">Hover</span><span class="btn btn--outline is-hover"><span class="btn__label">Enquire</span></span></div>
+              <div><span class="sg-state__label">Focus</span><span class="btn btn--outline is-focus"><span class="btn__label">Enquire</span></span></div>
+              <div><span class="sg-state__label">Disabled</span><span class="btn btn--outline" aria-disabled="true"><span class="btn__label">Enquire</span></span></div>
+            </div>
+            <h3 class="sg-sub">Text link on navy-deep</h3>
+            <div class="sg-states">
+              <div><span class="sg-state__label">Live</span><a class="link-arrow" href="#sg-buttons"><span class="link-arrow__text">The Six Forts</span><svg class="link-arrow__icon" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16.4M11.6 1.1 16.5 6l-4.9 4.9"/></svg></a></div>
+              <div><span class="sg-state__label">Hover</span><span class="link-arrow is-hover"><span class="link-arrow__text">The Six Forts</span><svg class="link-arrow__icon" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16.4M11.6 1.1 16.5 6l-4.9 4.9"/></svg></span></div>
+              <div><span class="sg-state__label">Focus</span><span class="link-arrow is-focus"><span class="link-arrow__text">The Six Forts</span><svg class="link-arrow__icon" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16.4M11.6 1.1 16.5 6l-4.9 4.9"/></svg></span></div>
+            </div>
+          </div>
+          <div class="sg-panel surface-stone-dark">
+            <h3 class="sg-sub">Primary and outline on stone</h3>
+            <div class="sg-states">
+              <div><span class="sg-state__label">Live</span><a class="btn btn--primary" href="#sg-buttons"><span class="btn__label">Explore Our Work</span></a></div>
+              <div><span class="sg-state__label">Hover</span><span class="btn btn--primary is-hover"><span class="btn__label">Explore Our Work</span></span></div>
+              <div><span class="sg-state__label">Live</span><a class="btn btn--outline" href="#sg-buttons"><span class="btn__label">Enquire</span></a></div>
+              <div><span class="sg-state__label">Hover</span><span class="btn btn--outline is-hover"><span class="btn__label">Enquire</span></span></div>
+            </div>
+            <h3 class="sg-sub">Nav link on stone</h3>
+            <div class="sg-states">
+              <div><span class="sg-state__label">Live</span><a class="nav-link" href="#sg-buttons">Six Forts</a></div>
+              <div><span class="sg-state__label">Hover</span><span class="nav-link is-hover">Six Forts</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Fort sign -->
+    <section class="sg-section container" aria-labelledby="sg-forts">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">05</span>
+          <h2 class="sg-section__title" id="sg-forts">Fort sign</h2>
+          <p class="sg-section__note">JSU's office signage: a matte black plaque on two steel rods, gold lettering. Signage, so uppercase is allowed here. Six forts, in order.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-wall surface-navy-deep grain grain--light sg-on-dark">
+            <div class="sg-wall__head"><h3 class="sg-sub">Large, on navy-deep, Marathi above in saffron</h3><button class="sg-replay" type="button" data-replay="signs-lg">Replay</button></div>
+            <div class="sg-signs sg-signs--lg">
+              <div>
+                <div class="fort-sign fort-sign--lg fort-sign--swing" data-replay-target="signs-lg">
+                  <span class="fort-sign__mr fort-sign__mr--above" lang="mr">शिवनेरी</span>
+                  <span class="fort-sign__rods" aria-hidden="true"></span>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Shivneri</span><span class="fort-sign__dept">Government Client Meeting Cabin</span></div>
+                </div>
+                <p class="sg-sign-line">Where it all begins.</p>
+              </div>
+              <div>
+                <div class="fort-sign fort-sign--lg fort-sign--swing" data-replay-target="signs-lg">
+                  <span class="fort-sign__mr fort-sign__mr--above" lang="mr">राजगड</span>
+                  <span class="fort-sign__rods" aria-hidden="true"></span>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Rajgad</span><span class="fort-sign__dept">Managing Director Office</span></div>
+                </div>
+                <p class="sg-sign-line">Where the foundation is laid.</p>
+              </div>
+              <div>
+                <div class="fort-sign fort-sign--lg fort-sign--swing" data-replay-target="signs-lg">
+                  <span class="fort-sign__mr fort-sign__mr--above" lang="mr">प्रतापगड</span>
+                  <span class="fort-sign__rods" aria-hidden="true"></span>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Pratapgad</span><span class="fort-sign__dept">Corporate Strategy – Review Cabin</span></div>
+                </div>
+                <p class="sg-sign-line">Where strategy wins.</p>
+              </div>
+              <div>
+                <div class="fort-sign fort-sign--lg fort-sign--swing" data-replay-target="signs-lg">
+                  <span class="fort-sign__mr fort-sign__mr--above" lang="mr">पन्हाळा</span>
+                  <span class="fort-sign__rods" aria-hidden="true"></span>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Panhala</span><span class="fort-sign__dept">Legal Contract Discussion Cabin</span></div>
+                </div>
+                <p class="sg-sign-line">Where determination never gives up.</p>
+              </div>
+              <div>
+                <div class="fort-sign fort-sign--lg fort-sign--swing" data-replay-target="signs-lg">
+                  <span class="fort-sign__mr fort-sign__mr--above" lang="mr">सिंधुदुर्ग</span>
+                  <span class="fort-sign__rods" aria-hidden="true"></span>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Sindhudurg</span><span class="fort-sign__dept">Board Room – Conference Meeting</span></div>
+                </div>
+                <p class="sg-sign-line">Where vision takes shape.</p>
+              </div>
+              <div>
+                <div class="fort-sign fort-sign--lg fort-sign--swing" data-replay-target="signs-lg">
+                  <span class="fort-sign__mr fort-sign__mr--above" lang="mr">रायगड</span>
+                  <span class="fort-sign__rods" aria-hidden="true"></span>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Raigad</span><span class="fort-sign__dept">Chairman Office</span></div>
+                </div>
+                <p class="sg-sign-line">Where decisions are made.</p>
+              </div>
+            </div>
+          </div>
+          <div class="sg-wall surface-stone-dark">
+            <div class="sg-wall__head"><h3 class="sg-sub">Medium, on a light wall, Marathi below in saffron-ink</h3><button class="sg-replay" type="button" data-replay="signs-md">Replay</button></div>
+            <div class="sg-signs sg-signs--md">
+              <div class="fort-sign fort-sign--md fort-sign--on-light fort-sign--swing" data-replay-target="signs-md">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Shivneri</span><span class="fort-sign__dept">Government Client Meeting Cabin</span></div>
+                <span class="fort-sign__mr" lang="mr">शिवनेरी</span>
+              </div>
+              <div class="fort-sign fort-sign--md fort-sign--on-light fort-sign--swing" data-replay-target="signs-md">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Rajgad</span><span class="fort-sign__dept">Managing Director Office</span></div>
+                <span class="fort-sign__mr" lang="mr">राजगड</span>
+              </div>
+              <div class="fort-sign fort-sign--md fort-sign--on-light fort-sign--swing" data-replay-target="signs-md">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Pratapgad</span><span class="fort-sign__dept">Corporate Strategy – Review Cabin</span></div>
+                <span class="fort-sign__mr" lang="mr">प्रतापगड</span>
+              </div>
+              <div class="fort-sign fort-sign--md fort-sign--on-light fort-sign--swing" data-replay-target="signs-md">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Panhala</span><span class="fort-sign__dept">Legal Contract Discussion Cabin</span></div>
+                <span class="fort-sign__mr" lang="mr">पन्हाळा</span>
+              </div>
+              <div class="fort-sign fort-sign--md fort-sign--on-light fort-sign--swing" data-replay-target="signs-md">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Sindhudurg</span><span class="fort-sign__dept">Board Room – Conference Meeting</span></div>
+                <span class="fort-sign__mr" lang="mr">सिंधुदुर्ग</span>
+              </div>
+              <div class="fort-sign fort-sign--md fort-sign--on-light fort-sign--swing" data-replay-target="signs-md">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Raigad</span><span class="fort-sign__dept">Chairman Office</span></div>
+                <span class="fort-sign__mr" lang="mr">रायगड</span>
+              </div>
+            </div>
+          </div>
+          <div class="sg-wall surface-stone-dark">
+            <div class="sg-wall__head"><h3 class="sg-sub">Small, for labels</h3></div>
+            <div class="sg-signs sg-signs--sm">
+              <div class="fort-sign fort-sign--sm fort-sign--on-light">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Shivneri</span><span class="fort-sign__dept">Government Client Meeting Cabin</span></div>
+                <span class="fort-sign__mr" lang="mr">शिवनेरी</span>
+              </div>
+              <div class="fort-sign fort-sign--sm fort-sign--on-light">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Rajgad</span><span class="fort-sign__dept">Managing Director Office</span></div>
+                <span class="fort-sign__mr" lang="mr">राजगड</span>
+              </div>
+              <div class="fort-sign fort-sign--sm fort-sign--on-light">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Pratapgad</span><span class="fort-sign__dept">Corporate Strategy – Review Cabin</span></div>
+                <span class="fort-sign__mr" lang="mr">प्रतापगड</span>
+              </div>
+              <div class="fort-sign fort-sign--sm fort-sign--on-light">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Panhala</span><span class="fort-sign__dept">Legal Contract Discussion Cabin</span></div>
+                <span class="fort-sign__mr" lang="mr">पन्हाळा</span>
+              </div>
+              <div class="fort-sign fort-sign--sm fort-sign--on-light">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Sindhudurg</span><span class="fort-sign__dept">Board Room – Conference Meeting</span></div>
+                <span class="fort-sign__mr" lang="mr">सिंधुदुर्ग</span>
+              </div>
+              <div class="fort-sign fort-sign--sm fort-sign--on-light">
+                <span class="fort-sign__rods" aria-hidden="true"></span>
+                <div class="fort-sign__plaque"><span class="fort-sign__name">Raigad</span><span class="fort-sign__dept">Chairman Office</span></div>
+                <span class="fort-sign__mr" lang="mr">रायगड</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Milestone -->
+    <section class="sg-section container" aria-labelledby="sg-milestone">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">06</span>
+          <h2 class="sg-section__title" id="sg-milestone">Milestone stone</h2>
+          <p class="sg-section__note">An Indian highway milestone: stone body, rounded saffron cap. Marathi in the cap, the year on the body. The future stone is drawn as saffron line art: the road still to be built.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-wall surface-navy-deep grain grain--light sg-on-dark">
+            <div class="sg-stones">
+              <div class="sg-stone">
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">सुरुवात</span>
+                    <span class="milestone__year">2015</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+                <p class="sg-stone__cap"><code>.milestone</code></p>
+              </div>
+              <div class="sg-stone">
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">अनुभव</span>
+                    <span class="milestone__year">2015–21</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="sg-stone">
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">स्थापना</span>
+                    <span class="milestone__year">2021</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="sg-stone">
+                <div class="milestone" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-body" aria-hidden="true"></span><span class="ms-capwrap" aria-hidden="true"><span class="ms-cap"></span></span>
+                    <span class="milestone__cap-word" lang="mr">आज</span>
+                    <span class="milestone__year">Today</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="sg-stone">
+                <div class="milestone milestone--future" data-milestone>
+                  <div class="milestone__stone">
+                    <span class="ms-hollow" aria-hidden="true"></span><span class="ms-solid" aria-hidden="true"><span class="ms-solid__in"><span class="ms-body"></span><span class="ms-capwrap"><span class="ms-cap"></span></span></span></span>
+                    <span class="milestone__cap-word" lang="mr">ध्येय</span>
+                    <span class="milestone__year">2040</span>
+                  </div>
+                  <span class="milestone__ground" aria-hidden="true"></span>
+                </div>
+                <p class="sg-stone__cap"><code>.milestone--future</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Information board -->
+    <section class="sg-section container" aria-labelledby="sg-board">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">07</span>
+          <h2 class="sg-section__title" id="sg-board">Information board</h2>
+          <p class="sg-section__note">The project board at every Indian site: white face, navy frame with an inner rule, a header band, ruled rows, two square steel posts. Pending facts carry <code>data-verify="pending"</code>; open <a class="sg-inline-link" href="styleguide.html?review#sg-board">?review</a> to see them.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-board board-stand">
+          <div class="board" data-board>
+            <div class="board__head"><span class="board__head-mr" lang="mr">माहिती फलक</span><span class="board__head-en">Information board</span></div>
+            <dl class="board__list">
+              <div class="board__row" data-verify="pending" data-verify-note="legal entity, LLP or Pvt. Ltd."><dt>Name of organisation</dt><dd><span class="board__val">Jay Shivray Udyog Samuh</span></dd></div>
+              <div class="board__row"><dt>Brand</dt><dd><span class="board__val">JSU — The Jagtap Group</span></dd></div>
+              <div class="board__row"><dt>Established</dt><dd><span class="board__val"><span class="odo" data-odo>2021</span></span></dd></div>
+              <div class="board__row"><dt>Headquarters</dt><dd><span class="board__val">Nashik, Maharashtra</span></dd></div>
+              <div class="board__row"><dt>Business activities</dt><dd><span class="board__val"><span class="odo" data-odo>10</span></span></dd></div>
+              <div class="board__row" data-verify="pending" data-verify-note="districts"><dt>Districts with project experience</dt><dd><span class="board__val"><span class="odo" data-odo>8</span><span class="board__sub">Nashik, Satara, Raigad, Thane, Jalgaon, Dhule, Nandurbar, Ahilyanagar</span></span></dd></div>
+              <div class="board__row" data-verify="pending" data-verify-note="project count"><dt>Major ongoing projects</dt><dd><span class="board__val"><span class="odo" data-odo>5</span></span></dd></div>
+              <div class="board__row" data-verify="pending" data-verify-note="₹508 Cr figure"><dt>Allocated work value of ongoing projects</dt><dd><span class="board__val">₹<span class="odo" data-odo>508</span> Cr*</span></dd></div>
+            </dl>
+            <p class="board__foot t-caption">*Combined reported JSU allocated work value of five ongoing projects. Not annual turnover, billed revenue or certified completed work.</p>
+          </div>
+          <div class="board__posts" aria-hidden="true"><span class="board__post"></span><span class="board__post"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Logo files -->
+    <section class="sg-section container" aria-labelledby="sg-logo">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">08</span>
+          <h2 class="sg-section__title" id="sg-logo">Logo files</h2>
+          <p class="sg-section__note">The official production files, shown as delivered. Never recoloured, re-traced, filtered or rasterised. The nav cross-fades between the two horizontal lockups.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-logos">
+            <figure><div class="sg-logo surface-stone"><img src="assets/brand/web/jsu-lockup-horizontal.svg" width="237" height="56" alt="JSU horizontal lockup, navy wordmark"></div><figcaption><code>jsu-lockup-horizontal.svg</code>, nav on stone</figcaption></figure>
+            <figure><div class="sg-logo surface-navy-deep"><img src="assets/brand/jsu-lockup-horizontal-light.svg" width="237" height="56" alt="JSU horizontal lockup, white wordmark"></div><figcaption><code>jsu-lockup-horizontal-light.svg</code>, nav over the hero, menu, footer</figcaption></figure>
+            <figure><div class="sg-logo surface-stone"><img src="assets/brand/jsu-mark.svg" width="96" height="96" alt="JSU mark"></div><figcaption><code>jsu-mark.svg</code> on stone</figcaption></figure>
+            <figure><div class="sg-logo surface-navy-deep"><img src="assets/brand/jsu-mark.svg" width="96" height="96" alt="JSU mark on navy"></div><figcaption><code>jsu-mark.svg</code> on navy-deep</figcaption></figure>
+            <figure><div class="sg-logo surface-stone"><img src="assets/brand/jsu-wordmark.svg" width="248" height="51" alt="JSU wordmark, navy"></div><figcaption><code>jsu-wordmark.svg</code></figcaption></figure>
+            <figure><div class="sg-logo surface-navy-deep"><img src="assets/brand/jsu-wordmark-light.svg" width="248" height="51" alt="JSU wordmark, white"></div><figcaption><code>jsu-wordmark-light.svg</code></figcaption></figure>
+            <figure><div class="sg-logo surface-stone"><img src="assets/brand/jsu-logo-full.svg" width="144" height="144" alt="JSU stacked logo"></div><figcaption><code>jsu-logo-full.svg</code>, stacked</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Grain -->
+    <section class="sg-section container" aria-labelledby="sg-grain">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">09</span>
+          <h2 class="sg-section__title" id="sg-grain">Grain</h2>
+          <p class="sg-section__note">SVG fractal noise baked into a tile, about 5% on average. Left half flat for comparison.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-grain">
+            <div class="sg-grain__tile">
+              <div class="sg-grain__half sg-grain__half--flat" style="background-color:var(--stone)"><span class="t-meta">Stone, flat</span></div>
+              <div class="sg-grain__half grain" style="background-color:var(--stone)"><span class="t-meta">Stone, grain</span></div>
+            </div>
+            <div class="sg-grain__tile">
+              <div class="sg-grain__half sg-grain__half--flat surface-navy-deep"><span class="t-meta">Navy-deep, flat</span></div>
+              <div class="sg-grain__half surface-navy-deep grain grain--light"><span class="t-meta">Navy-deep, grain</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Easing -->
+    <section class="sg-section container" aria-labelledby="sg-motion">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">10</span>
+          <h2 class="sg-section__title" id="sg-motion">Easing</h2>
+          <p class="sg-section__note">Weighty and deliberate, never bouncy. Reveals run 0.9–1.4s. Hover a track to send the block across.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-ease" tabindex="0" style="--ease: var(--ease-out)">
+            <div class="sg-ease__info">
+              <svg class="sg-ease__curve" viewBox="0 0 56 56" aria-hidden="true"><path class="axis" d="M0 0v56h56"/><path class="curve" d="M0 56C8.96 0 16.8 0 56 0"/></svg>
+              <p class="t-small"><strong>--ease-out</strong><br><code>cubic-bezier(.16, 1, .3, 1)</code><br>Reveals, arrivals</p>
+            </div>
+            <div class="sg-ease__track"><span class="sg-ease__box"></span></div>
+          </div>
+          <div class="sg-ease" tabindex="0" style="--ease: var(--ease-in-out)">
+            <div class="sg-ease__info">
+              <svg class="sg-ease__curve" viewBox="0 0 56 56" aria-hidden="true"><path class="axis" d="M0 0v56h56"/><path class="curve" d="M0 56C36.4 56 19.6 0 56 0"/></svg>
+              <p class="t-small"><strong>--ease-in-out</strong><br><code>cubic-bezier(.65, 0, .35, 1)</code><br>Gates, shutters, the logo's flight</p>
+            </div>
+            <div class="sg-ease__track"><span class="sg-ease__box"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Space & grid -->
+    <section class="sg-section container" aria-labelledby="sg-space">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">11</span>
+          <h2 class="sg-section__title" id="sg-space">Space and grid</h2>
+          <p class="sg-section__note">Eleven steps from 4 to 192. Twelve columns, 1440px maximum content, gutters 24 → 64px.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-space">
+            <div class="sg-space__row"><span class="t-small tnum">4</span><span class="sg-space__bar" style="width:var(--s-4)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">8</span><span class="sg-space__bar" style="width:var(--s-8)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">12</span><span class="sg-space__bar" style="width:var(--s-12)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">16</span><span class="sg-space__bar" style="width:var(--s-16)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">24</span><span class="sg-space__bar" style="width:var(--s-24)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">32</span><span class="sg-space__bar" style="width:var(--s-32)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">48</span><span class="sg-space__bar" style="width:var(--s-48)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">64</span><span class="sg-space__bar" style="width:var(--s-64)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">96</span><span class="sg-space__bar" style="width:var(--s-96)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">128</span><span class="sg-space__bar" style="width:var(--s-128)"></span></div>
+            <div class="sg-space__row"><span class="t-small tnum">192</span><span class="sg-space__bar" style="width:var(--s-192)"></span></div>
+          </div>
+          <div class="sg-gridlines grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- @SG prompt-04 -->
+    <!-- 12 Ridge route -->
+    <section class="sg-section container" aria-labelledby="sg-ridge">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">12</span>
+          <h2 class="sg-section__title" id="sg-ridge">Ridge route</h2>
+          <p class="sg-section__note">Six Forts, desktop: one hand-drawn stroke with six summits, a fort outline on each. A bhagwa flag walks it with scroll and the route behind it turns saffron. Phones get a vertical route line with the same flag.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-panel surface-navy-deep grain grain--light sg-ridge">
+            <svg viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The Sahyadri ridge with six fort outlines; the flag stands on the third summit, the route behind it lit saffron." focusable="false">
+              <defs><clipPath id="sg-walked"><rect x="0" y="0" width="690" height="380"/></clipPath></defs>
+              <path class="sg-ridge__line" d="M0 334 C40 326 70 300 96 262 C112 236 124 196 138 168 C144 156 150 150 158 150 C168 150 174 158 182 170 C206 206 232 250 262 268 C290 284 318 270 344 236 C368 204 386 150 404 120 C410 112 418 110 426 110 C436 110 444 116 452 126 C478 166 510 232 548 258 C580 280 612 262 636 226 C652 200 662 162 672 140 C676 134 684 134 690 134 C698 136 704 150 712 164 C740 210 776 250 812 262 C842 272 868 246 890 214 C904 194 914 176 924 170 C934 166 948 166 958 168 C972 172 986 182 996 190 C1030 222 1064 276 1106 296 C1130 306 1150 298 1162 296 C1174 294 1190 294 1204 300 C1226 308 1256 300 1282 262 C1314 216 1352 138 1392 96 C1408 80 1424 70 1442 70 C1458 70 1468 76 1480 88 C1516 128 1556 220 1600 268"/>
+              <path class="sg-ridge__line sg-ridge__line--lit" d="M0 334 C40 326 70 300 96 262 C112 236 124 196 138 168 C144 156 150 150 158 150 C168 150 174 158 182 170 C206 206 232 250 262 268 C290 284 318 270 344 236 C368 204 386 150 404 120 C410 112 418 110 426 110 C436 110 444 116 452 126 C478 166 510 232 548 258 C580 280 612 262 636 226 C652 200 662 162 672 140 C676 134 684 134 690 134 C698 136 704 150 712 164 C740 210 776 250 812 262 C842 272 868 246 890 214 C904 194 914 176 924 170 C934 166 948 166 958 168 C972 172 986 182 996 190 C1030 222 1064 276 1106 296 C1130 306 1150 298 1162 296 C1174 294 1190 294 1204 300 C1226 308 1256 300 1282 262 C1314 216 1352 138 1392 96 C1408 80 1424 70 1442 70 C1458 70 1468 76 1480 88 C1516 128 1556 220 1600 268" clip-path="url(#sg-walked)"/>
+              <g class="sg-ridge__fort is-reached" transform="translate(158 150)"><path d="M-36 0H36 M-34 0V-18Q-34-24-28-24H-22Q-16-24-16-18V0 M16 0V-18Q16-24 22-24H28Q34-24 34-18V0 M-16-12H16 M-6 0V-6A6 6 0 0 1 6-6V0 M-31-24V-27M-25-24V-27M-19-24V-27M19-24V-27M25-24V-27M31-24V-27"/></g>
+              <g class="sg-ridge__fort is-reached" transform="translate(426 110)"><path d="M-46 0L-38-10H-16L-12-18H8L12-26H28L32-18L40-10L46 0 M12-26A8 8 0 0 1 28-26 M-34-10V-13M-28-10V-13M-22-10V-13M-6-18V-21M0-18V-21"/></g>
+              <g class="sg-ridge__fort is-reached" transform="translate(690 134)"><path d="M-34 0H34 M-8 0V-30Q-8-36-2-36H4Q10-36 10-30V0 M-30-8H-8M10-10H30V0 M-30 0V-14Q-30-18-26-18H-22Q-18-18-18-14V-8 M-6-36V-39M1-36V-39M8-36V-39 M-2-22H4"/></g>
+              <g class="sg-ridge__fort" transform="translate(942 167)"><path d="M-50 0V-14H50V0 M-50-14V-22H-40V-14 M40-14V-22H50V-14 M-18 0V-6A5 5 0 0 1-8-6V0 M-5 0V-7A5 5 0 0 1 5-7V0 M8 0V-6A5 5 0 0 1 18-6V0 M-34-14V-17M-26-14V-17M26-14V-17M34-14V-17"/></g>
+              <g class="sg-ridge__fort" transform="translate(1182 294)"><path d="M-50 0V-12H50V0 M-40-12A6 6 0 0 1-28-12 M-6-12A6 6 0 0 1 6-12 M28-12A6 6 0 0 1 40-12 M-72 9q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0 M-60 17q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/></g>
+              <g class="sg-ridge__fort" transform="translate(1450 70)"><path d="M-42 0V-16H-12V-32H12V-16H42V0 M-5 0V-8A5 5 0 0 1 5-8V0 M-12-32V-36M-6-32V-36M0-32V-36M6-32V-36M12-32V-36 M24-16V-24A6 6 0 0 1 36-24V-16 M-34-16V-19M-26-16V-19"/></g>
+              <g class="sg-ridge__flag" transform="translate(690 134)"><line x1="0" y1="0" x2="0" y2="-34"/><path d="M0.75 -34 L22 -27.5 L0.75 -21 Z"/></g>
+            </svg>
+          </div>
+          <p class="sg-sub">Ridge line: stone at 35%, 1.5px. Walked route: saffron, 2px. Fort outlines turn saffron once the flag has passed them. Flag: a stone pole with a saffron bhagwa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 Material textures -->
+    <section class="sg-section container" aria-labelledby="sg-textures">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">13</span>
+          <h2 class="sg-section__title" id="sg-textures">Material textures</h2>
+          <p class="sg-section__note">Services: each division has its own material, generated in SVG/CSS (no photos). Each texture sets its own text colours so text stays WCAG AA on it.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-tex">
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--water tex-swatch"><span>Water supply</span></div><figcaption><code>.tex--water</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--roads tex-swatch"><span>Roads</span></div><figcaption><code>.tex--roads</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--bridges tex-swatch"><span>Bridges, VUP</span></div><figcaption><code>.tex--bridges</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--building tex-swatch"><span>Building</span></div><figcaption><code>.tex--building</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--integrated tex-swatch"><span>Integrated execution</span></div><figcaption><code>.tex--integrated</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--rmc tex-swatch"><span>Ready-mix concrete</span></div><figcaption><code>.tex--rmc</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--asphalt tex-swatch"><span>Asphalt, hot mix</span></div><figcaption><code>.tex--asphalt</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--aggregates tex-swatch"><span>Aggregates</span></div><figcaption><code>.tex--aggregates</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--sand tex-swatch"><span>Washed sand</span></div><figcaption><code>.tex--sand</code></figcaption></figure>
+            <figure class="sg-tex__item"><div class="sg-tex__chip tex-host tex--machinery tex-swatch"><span>Machinery</span></div><figcaption><code>.tex--machinery</code></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 Drawing sheet -->
+    <section class="sg-section container" aria-labelledby="sg-sheet">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">14</span>
+          <h2 class="sg-section__title" id="sg-sheet">Drawing sheet</h2>
+          <p class="sg-section__note">Major projects: an engineering drawing sheet with a schematic, a title block and an "Ongoing" stamp. On the site the five sheets stack on a stone-dark drafting table.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-table">
+            <ol class="sheets" role="list">
+            <li class="sheet" data-sheet="1">
+                <article class="sheet__paper" aria-labelledby="sg-sheet-name">
+                  <span class="sheet__zones sheet__zones--x" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></span>
+                  <span class="sheet__zones sheet__zones--y" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></span>
+                  <div class="sheet__frame">
+                    <div class="sheet__draw">
+                      <h3 class="sheet__name" id="sg-sheet-name">Nashik Simhastha Cement Concrete Road Project</h3>
+                      <div class="sheet__fig"><svg class="dw" viewBox="0 0 640 540" role="img" aria-label="Illustrative drawing of a cement concrete road: a cement concrete road cross-section showing the PQC slab, DLC, GSB and subgrade layers, with a dowel bar detail at a joint." focusable="false" data-dw><g class="dw-lines"><path d="M40 46H500M40 126H500M40 86H500"/><path d="M110 46V126M180 46V126M250 46V126M320 46V126M390 46V126M460 46V126"/><path d="M40 40V80L46 84L34 88L40 92V132M500 40V80L506 84L494 88L500 92V132"/><path d="M102 56H118M102 66H118M102 76H118M102 96H118M102 106H118M102 116H118M172 56H188M172 66H188M172 76H188M172 96H188M172 106H188M172 116H188M242 56H258M242 66H258M242 76H258M242 96H258M242 106H258M242 116H258M312 56H328M312 66H328M312 76H328M312 96H328M312 106H328M312 116H328M382 56H398M382 66H398M382 76H398M382 96H398M382 106H398M382 116H398M452 56H468M452 66H468M452 76H468M452 96H468M452 106H468M452 116H468"/><path d="M75 79V93M145 79V93M215 79V93M285 79V93M355 79V93M425 79V93"/><g transform="translate(0 140)"><path d="M80 150H420V180H80Z"/><path d="M247 150V156H253V150M250 156V180"/><path d="M226 163H274V167H226Z"/><path d="M70 202V180H430V202Z"/><path d="M52 228L62 202H438L448 228Z"/><path d="M44 228H456"/><path d="M80 150L34 160L24 262M420 150L466 160L476 262"/><path d="M16 262H484"/><path d="M22 264.5l-6 6.5M34 264.5l-6 6.5M46 264.5l-6 6.5M58 264.5l-6 6.5M70 264.5l-6 6.5M82 264.5l-6 6.5M94 264.5l-6 6.5M106 264.5l-6 6.5M118 264.5l-6 6.5M130 264.5l-6 6.5M142 264.5l-6 6.5M154 264.5l-6 6.5M166 264.5l-6 6.5M178 264.5l-6 6.5M190 264.5l-6 6.5M202 264.5l-6 6.5M214 264.5l-6 6.5M226 264.5l-6 6.5M238 264.5l-6 6.5M250 264.5l-6 6.5M262 264.5l-6 6.5M274 264.5l-6 6.5M286 264.5l-6 6.5M298 264.5l-6 6.5M310 264.5l-6 6.5M322 264.5l-6 6.5M334 264.5l-6 6.5M346 264.5l-6 6.5M358 264.5l-6 6.5M370 264.5l-6 6.5M382 264.5l-6 6.5M394 264.5l-6 6.5M406 264.5l-6 6.5M418 264.5l-6 6.5M430 264.5l-6 6.5M442 264.5l-6 6.5M454 264.5l-6 6.5M466 264.5l-6 6.5M478 264.5l-6 6.5"/><path d="M310.9 168.7L315 169.8L312 172.8ZM110.1 167.6L113.9 163.9L115.2 169ZM383.7 156.5L386.7 161L381.2 161.3ZM302.1 157.9L301.2 153.2L305.7 154.7ZM380.3 157.7L383.8 161.9L378.4 162.7ZM169.5 158.4L165.6 154.5L170.9 153.2ZM177.7 157.3L173.7 159.9L173.5 155.1ZM164.7 159.6L164.1 154L169.2 156.3ZM217.6 176.4L219 172.2L221.9 175.6ZM158.9 170.3L157.4 175.4L153.8 171.5ZM255.7 173.4L250.9 171.6L254.9 168.3ZM295.4 164L296.8 168.2L292.5 167.4ZM284.3 157.9L284.6 152.2L289.4 155.4ZM201.7 174.7L198 172.3L201.9 170.4ZM363.5 160.9L358.1 163.4L358.7 157.5ZM199.5 168L203.4 170.1L199.6 172.4ZM107.3 156.1L112.3 154.2L111.4 159.5ZM168.4 171.4L170.7 174.5L166.8 174.9ZM401.5 158.5L400.8 163.3L397 160.3ZM363.5 163.4L367.7 167.3L362.1 169ZM260.8 156.7L264.9 155.3L264.1 159.6ZM138.2 162.4L133.1 160.6L137.2 157.1ZM109.4 159.1L114.6 161.1L110.2 164.5ZM223.6 156.3L220.5 159.4L219.3 155.1ZM195.2 170.9L189.9 170.3L193.1 166ZM345.8 175.5L340.8 174.6L344.1 170.8ZM202.4 164.1L204.5 160.8L206.3 164.3ZM390.8 162.2L385.5 163.3L387.3 158.2ZM355.7 154.5L355.9 159.4L351.6 157.1ZM152.7 168.7L153.5 164.7L156.5 167.4Z"/><path d="M307.3 190.2L305.3 187.1L309 186.9ZM161.6 197.4L164.1 194.8L165.2 198.3ZM333.6 183.7L336.9 185.3L333.9 187.3ZM80.8 188.3L80.9 185.1L83.6 186.8ZM301.2 194.9L300.4 198.4L297.8 195.9ZM346.5 189.8L344 188.4L346.6 187ZM87.3 188.4L90.1 185.5L91.2 189.3ZM89.3 196.3L88.3 192.9L91.7 193.7ZM389 196.5L385.6 194L389.4 192.4ZM169.8 196.4L169.1 193.3L172.1 194.2ZM340.9 184.6L344.4 183.4L343.7 187.1ZM170.5 185.9L171 189.6L167.6 188.2ZM270.6 193.2L272.6 190.1L274.3 193.5ZM273 188.6L273.7 185.8L275.8 187.8Z"/><path d="M87.2 217.2a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M235.2 212.7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M195.4 210.1a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M257.7 218.2a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M154.3 220.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0M199.2 219a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M114.4 225.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M254.7 212.7a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M141 225a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M75.4 217.3a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0M346.3 215.4a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0M133.4 222.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0M245.8 211.3a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M243.5 225.1a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M130.8 209.7a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M282.2 205.4a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0M403 205a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M181.2 218.1a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M163 212.4a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M167.6 221.6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M377.9 224.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M302.1 206.7a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M296.9 213.4a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M271 225.2a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M120 212.1a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M406.8 222.2a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M385.4 218.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0M281.8 222.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M228 206.8a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M274.9 220.6a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0M284.1 212.4a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0M267.2 212.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M208.2 212.7a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0M319 210.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M392.5 207.9a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M207.8 222.1a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0M138.6 206.9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M113.5 216.8a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M327 212.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M186.9 211.6a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M226.3 217.4a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0M82 222.4a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M150.3 209.6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M353.7 220.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M122.5 220.1a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M104 221.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0"/><path d="M433.5 250h.01M255.1 244.5h.01M205.6 246.1h.01M432.5 232.8h.01M112.6 248h.01M400.7 236.4h.01M318.9 255.8h.01M71.8 253.3h.01M356.7 254.6h.01M227 238.7h.01M111.7 244.3h.01M168.9 244.9h.01M347.2 236.9h.01M378.5 236h.01M385.5 254.2h.01M226.4 237.8h.01M126.3 231.5h.01M375.2 256.4h.01M78.5 257.5h.01M191.5 242.2h.01M190.5 244.2h.01M215.4 231.9h.01M59.4 232.3h.01M167.8 242.9h.01M136.7 242.7h.01M262.7 257.6h.01M202.5 256h.01M385.7 255.4h.01M249.4 246.2h.01M288.5 258.6h.01M136.8 258.6h.01M117.4 238.9h.01M134.4 236.7h.01M296.2 232.1h.01M279 245.6h.01M339.5 238h.01M286.6 242.7h.01M202.4 251.3h.01M332.4 245.5h.01M355.2 251h.01M57.6 246.6h.01M161.1 246.2h.01M412.2 257.8h.01M150.8 250.1h.01M357.5 243.9h.01M220 250.9h.01M210.3 245.9h.01M314.9 243.7h.01M204.4 242.4h.01M287 241.2h.01M355.1 246.9h.01M80.9 254.9h.01M110.1 246.7h.01M364.8 258.5h.01M173.2 232.3h.01M249 244.6h.01M285.9 238.2h.01M178.2 253.1h.01M374.4 244h.01M307.4 253.8h.01M350.9 243.8h.01M347.1 248.1h.01M442.7 250.6h.01M422.9 258h.01M212.8 256.2h.01M309.5 232.6h.01M434.8 241.8h.01M228.8 257.4h.01M278.3 234.4h.01M90.9 232.8h.01"/><path d="M90 330H252V366H90M430 330H258V366H430"/><path d="M252 334H258"/><path d="M90 326L95 338L85 352L90 370M430 326L435 338L425 352L430 370"/><path d="M84 366H436"/><path d="M200 345H310V351H200Z"/><path d="M302 342.5H316V353.5H302"/><path d="M230.3 353.9L226.8 354.1L228.4 351.1ZM157.2 347.4L161.3 346.3L160.2 350.4ZM112.2 346.9L109 344.5L112.7 343ZM201.5 352.7L204 349.7L205.4 353.4ZM102.6 346.9L103.8 342.5L107 345.8ZM118.3 343.2L120.5 345.7L117.2 346.3ZM112.2 346.5L115.2 344.8L115.2 348.2ZM167.8 356.1L167.6 352.4L170.9 354.1ZM198.3 345.9L202.5 344.1L201.9 348.6ZM109.3 355L112.7 354.6L111.3 357.7ZM170.4 342.7L169.7 338.3L173.9 339.9ZM134.6 345.7L132.9 348.5L131.4 345.6ZM276.4 355.4L278.2 358.8L274.4 358.6ZM412.8 348.8L409 347.6L412 345ZM336.8 352.8L333.7 350.2L337.5 348.8ZM272.8 351.6L270 353.6L269.7 350.2ZM321.8 339.6L321.9 335.5L325.4 337.7ZM419.5 341.5L418.4 344.4L416.4 342ZM273.6 346.8L272 350.8L269.4 347.4ZM401.4 338.8L402.8 341.9L399.4 341.6ZM323 349.8L327.1 352.2L322.9 354.5ZM325.3 345.9L328.8 344L328.6 348ZM304.1 342L304 338.3L307.2 340.1ZM276.9 348.4L281 349.9L277.7 352.6Z"/><path d="M213.8 375.7h.01M201.8 375.6h.01M151.8 371.2h.01M355.7 377.7h.01M380.1 375.2h.01M137.7 370.4h.01M334.4 374.7h.01M92.7 377.1h.01M264.4 372.8h.01M362.8 373.7h.01M137.3 368.2h.01M142.9 373.5h.01M98.6 375.9h.01M92.2 373.9h.01M101.6 375.5h.01M262.9 369.8h.01M418.6 373h.01M182.6 369.4h.01M208.4 368.9h.01M139.2 368.6h.01M296.6 377.4h.01M417.1 370.7h.01M137.2 372h.01M327.6 377.5h.01M105.1 374.4h.01M346.3 375.2h.01"/></g></g><g class="dw-notes"><text class="dw-t dw-title" x="40" y="22">Joint layout plan</text><path class="dw-ul" d="M40 27H136"/><text class="dw-t dw-minor" x="516" y="61">Transverse joint</text><path class="dw-ld" d="M512 57L460 51"/><path class="dw-pt" d="M460 51h.01"/><text class="dw-t dw-minor" x="516" y="91">Longitudinal joint</text><path class="dw-ld" d="M512 87L482 86"/><path class="dw-pt" d="M482 86h.01"/><text class="dw-t dw-minor" x="516" y="121">Dowel bar</text><path class="dw-ld" d="M512 117L468 116"/><path class="dw-pt" d="M468 116h.01"/><g transform="translate(0 140)"><text class="dw-t dw-title" x="24" y="100">Typical cross-section</text><path class="dw-ul" d="M24 105H140"/><path class="dw-cl" d="M250 104V276"/><text class="dw-t" x="250" y="98" text-anchor="middle">CL</text><path class="dw-ext" d="M80 146V120M420 146V120"/><path class="dw-dim" d="M80 126H420M76 130l8 -8M416 130l8 -8M246 130l8 -8"/><text class="dw-t" x="165" y="121" text-anchor="middle">Lane</text><text class="dw-t" x="335" y="121" text-anchor="middle">Lane</text><text class="dw-t" x="492" y="169">PQC slab</text><path class="dw-ld" d="M486 165L404 165"/><path class="dw-pt" d="M404 165h.01"/><text class="dw-t" x="492" y="195">DLC</text><path class="dw-ld" d="M486 191L416 191"/><path class="dw-pt" d="M416 191h.01"/><text class="dw-t" x="492" y="219">GSB</text><path class="dw-ld" d="M486 215L428 215"/><path class="dw-pt" d="M428 215h.01"/><text class="dw-t" x="492" y="249">Subgrade</text><path class="dw-ld" d="M486 245L446 245"/><path class="dw-pt" d="M446 245h.01"/><text class="dw-t dw-minor" x="492" y="145">Shoulder</text><path class="dw-ld" d="M486 141L446 155.7"/><path class="dw-pt" d="M446 155.7h.01"/><text class="dw-t" x="138" y="316">Dowel bar</text><path class="dw-ld" d="M178 320L214 347"/><path class="dw-pt" d="M214 347h.01"/><text class="dw-t" x="300" y="316">Sealant</text><path class="dw-ld" d="M298 313L256 332"/><path class="dw-pt" d="M256 332h.01"/><text class="dw-t dw-title" x="260" y="393" text-anchor="middle">Dowel bar detail</text></g></g></svg></div>
+                    </div>
+                    <div class="sheet__side">
+                      <span class="stamp" aria-hidden="true" data-stamp>Ongoing</span>
+                      <dl class="tblock">
+                    <div class="tblock__row tblock__row--name"><dt>Project</dt><dd>Nashik Simhastha Cement Concrete Road Project</dd></div>
+                    <div class="tblock__row"><dt>Location</dt><dd>Nashik</dd></div>
+                    <div class="tblock__row"><dt>Sector</dt><dd><span>Simhastha Kumbh Mela cement concrete road works</span></dd></div>
+                    <div class="tblock__row tblock__row--half tblock__row--value" data-verify="pending" data-verify-note="allocated work value"><dt>JSU allocated work value</dt><dd>₹128 Cr</dd></div>
+                    <div class="tblock__row tblock__row--half tblock__row--r" data-verify="pending" data-verify-note="arrangement"><dt>Arrangement</dt><dd>Subcontract / back-to-back</dd></div>
+                    <div class="tblock__row tblock__row--half"><dt>Status</dt><dd>Ongoing</dd></div>
+                    <div class="tblock__row tblock__row--half tblock__row--r tblock__row--sheet"><dt>Sheet</dt><dd>02 of 05</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                  <span class="sheet__shade" aria-hidden="true"></span>
+                </article>
+              </li>
+            </ol>
+          </div>
+          <p class="sg-sub">Paper <code>--board-white</code> with grain; navy double frame; A–F and 1–4 reference marks in the trim margin. Schematics are navy line drawings (geometry draws in, then notes fade in); labels are words only, never invented numbers. Title block: label at the top left of each ruled cell. The "Ongoing" stamp is <code>--saffron-deep</code> at 0.9 with a noise mask, rotated −6°, multiplied over the title block's rule.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 District map -->
+    <section class="sg-section container" aria-labelledby="sg-map">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">15</span>
+          <h2 class="sg-section__title" id="sg-map">District map</h2>
+          <p class="sg-section__note">Where we work: real district boundaries as inline SVG, eight districts filled saffron, the HQ pin and milestone project markers. Detail around Nashik.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-map">
+            <div class="map">
+              <!-- Map data: INDIAN-SHAPEFILES by Akula Datta (github.com/datta07/INDIAN-SHAPEFILES), MIT License; notice in LICENSES/INDIAN-SHAPEFILES.txt -->
+              <svg class="map__svg" viewBox="8 150 330 300" role="img" aria-label="Detail of the district map around Nashik: filled districts, borders, the hover outline on Nashik, the HQ pin and a project marker." focusable="false">
+                <defs>
+                  <path id="sg-mh-jalgaon" d="M312.7 86.3l-.1 0-5.6 1.3-2.5 2.7 1.2 4.2-3.3 .7 2.6 1.7-.4 4.8-4.1 6.7-5.7 2.2-2.5 3.7-3.6 .6-4.1-4.4-3.3-.6 2.3 4-8.2 5.7-3.1 9.1-2.8 .8-.7 2 6 .4 2.5 2.7 2.4 7.7-2.3 .8 .2 4.4 5.7 3.4 .4 5.5 2.4 4-3 3 3.8 6.2-.6 2.4-4.5 1.5 .9 3.8-2.8 4.4-14.3 3 0 .1-2.2 11.9-4 .2 2.6 4.5-1.4 3.6 2.6-.8 1.1 4.1 4.1 3.7-1.5 2.2 3.2 2.2 1.7 5.8-1.6 6.2 4 2.1 6-.1 3.9-4.3 2.2 .1 .9-4.1 7.1 3.5 .7-3.4 8-1.9-2.5-7.8 2.3-2.5 4.3-.7-.1-4.9 4.6 .2 .8-3 2.6 .6 3.7-10.4 4 1.3 3-1.1 .4-2.1 4.6-.6 .9 2.7 2.8-.3 .9 7.1 3.9 1.1-.7-2.2 2.8-1 1 3 .2-4.7 4.2 3.3 1.5-3.2 2.7-.7-.8-4.2 1.8-2.2 7.4 .8 1.7-.4-.8-2.3 6.5-.3 .8-5.6 4.5 1.2-.6 5.5 6.6 .4 .6 4.7 3.4-1-.1 2.6 4.4 .8 2.5-1.2-2-.7 1.1-5.4 3.6-.7 2.4 6.3 4.4-.4 3.6-6.1 3.8 .5 2.3-3.8 .1-.2-1.5-6.5 2.6-3.9-3.7-3.8 3.3-2.9 4.1-.2 .2-3.7 7.3-8.4 .5-1.3-4.3-2.1 .3-2.4 9.2-9.5 .7-4.1 12.2 7 1.7 2.9 7.9 .8 4.1-3.3 1.8-5.9-1.4-6.6-.2 .1-12.3 .7-2.4-2.6-11.1 1.3 .5-3-4.1-2.1-3-5.8 2.6-1.2 4.7 1.2 0-4.9-3.7-2.8 2.2-3.5-3.7-4-3.9-10.6-5.7 2.8-10.1-5.1-6.3 .9-2.9-1.6-6.3 2.3-12.5-1.5-7 1.8-5.6-.1-1.9-2.1-7.5 2.9-2.9-2.3-16.4 1-3-2.8-6.9 2.1-.5-3.7-4.9 1.5z"/>
+                  <path id="sg-mh-nashik" d="M161.6 158.5l-.1 .1 .1 12.4-2.9 2.1-5.1-.6-2.3 4.7-2.3-1.2-2.8 1.2 3.2 4.2-.1 4.8-7.4 2.5-3.8 4.6-5.9-1.8-5.1 1.8-6.3-9.1-5.8-1.5-3.6-3.8-3.8 2.9-1.7-8.1-3 .3-1.9 6.2-5 2.8 1.8 2.8 1.6-.4 1.3 4.2 5 1.2 .3 5.1 2.2 .7-2.9 2.3-6 13.5-4.7 2.5 .3 2.6 2.6-1.7 1 3.2 1.8 10.2-1.9 1.8 1.1 7.5-3.8 1.7-.6-2.4-2.3 2-1-2.2-1.6 1.7-5.2-1.2-2 1.4-.4 6.1-3.6 3.4 2.6 3.4 5.1 .6 .3 5.4 4.9 1 1 2.6 4.9 .2 2.2 4.1 3.1 .4 .5 3-1.9 .4-2.2 5 1.9 5.3-2.8 2 .8 2.9 2.6 1.1 .8 7.6 6.1 .9 .5 3.2-2.3 1 0 .1 .1 .1 5.2 3.4 4 9.8 2.6 1-1 1.1 4.7 2.1 .1 .1 2.2-1.4 5.6 1 4.8-4 6.4-.8 .1-1.8 2-.2-1.4-2.2 3-2.2-1.7-1.3 2.1 .5 3.2-7.1 2.3-1 5.1 .3-.4 3.7 3.7 5.5 11.3-.1 11.8 4 5.6-11.2 9.6-1.7 3.3-4.3 5.1 1.7 1.2-3.9 5.5-.8-1.3-8.8-10.5-4.4-.3-3.4-2.9-.2 0-3.6 3.9 .8 .6-3.8 2.1 2.6 1.9-2.4 3.4 .1 1.8 2.4 2.3-1.9 7.3 .9 1.8-2.7 2.7 0-.2 3.9 5.3-1.6 5.4 2.8 11.9 1 .2 0 0-.3 2.3-7.6 3.3-1.1-.9-7.8 3.1 0-.7-4.3-3.1-.1 1.9-9.8 4.8 .9 .3-2.4 3.3-.8 1.1-2.7-1.9-.2 4.2-2.1 4.2 2.5 .2 6.4 4.8-.1 1.3 3.2 2.5 .1 .1-7.9-2.4-.3-.3-3.4 3.2-.6 .3-2.4-6 .1-4-2.1 1.6-6.2-1.7-5.8-3.2-2.2 1.5-2.2-4.1-3.7-1.1-4.1-2.6 .8 1.4-3.6-2.6-4.5 4-.2 2.2-11.9 0-.1-.1-.1-1.2-3.3-18.2-4.3 1.9-10.2-10.4-5.2-.7-2-4.1-.6-3.1 3.5-4-3.2-4.8 4.2-6.1-4.4 1.9-.2-.7-2.8-2 2.5-3.8-2.3-2 2.8-4.9-2.6-4.9-.6-1.9 1.6-9.1-1.7-1.3 1.5-2.2-1.8-3.8 2.9-4.1-.9-2.7 1.7-1.6-2.1-2.1 2.3-5-2.4z"/>
+                  <path id="sg-mh-ahilyanagar" d="M122.8 316.8l-.1 .1 .8 5.4 4.2 .6 .8 3.2 1.9-.9 .8 2.3 2.6 .7 .6 1.3-4.7 3 2.2 3.4 4.5 .4-.4 1.7 6.1 3.9 .1 0 .3-.2 3.4-.7 5.2 4.8 4.1-2.4 4.7 4.5 8.6-2.7 3.2 5.8 0 2.1-1.7 0 2.5 2.3-.2 3.6 1.6-1.4 .7 2.2 4.6 2.1-.6-1.4 8.2 1.6 .6 3 1.3-2.7 6.1 2.6 4.9-3 6.7 2.4-6 3.3-3.8 7.4-2.9-.6-4.3 12.2 4.6 2.8 1 4.8 8.9 8.5 1.4 6.1 2.2 2.1 2.8-.9 5.8 2.3-1.7 2.9 1.8 7.7 3.3-.8 2.1 3.5 4 .3-.3 4 4.2 2.5-4.6 3.3 4.5 3.6 4.8 .1-1 4 4.4 3.9-3.8 5.3 1.4 1.9 10.6 5.4 3.3-1.7-2.2-1.5 .5-1.9 5.6-1.9 2.5 2.7-1.4 7.1 1.5 3 7.8 .3 1.8 2.4-1.9 3.6 4.5 2.2 0 .2 .1 0 2.2 .7 1.8-2.9 5.1-.6 .8-2.7 10.8-3.2 1.3-4.2 7.6 1.7 6.4-13 8.1-.6 1.4-2.8 5.5 5.7 6.4-1.5 .1 0 1.9-.4 1.5-4.7 8.7 3.7 5.6-9.4 9.4-4.2 .3-5.2 4.6-.5 .2-1.6 0-.1-3.5-1.3 .3-3.5-3.7-2.1 0 2.4-2.1 1.2-6.9-3.4-1.1-5.2-5.1-5-2 7.8-2.4-2.5-2.5 .5-1.4-2.5-6.3 9.6-2.6 1.2-9.8-2.1-1.9 12-18-17.8 .5-2.6-2.8 .8-1.5-4-6.1 .1-.4-3.3-3 1-1.3-8.6-2.9 1.9-4-4.1 .4-3.8-2.4-1.1 2-2.5 1.3 2.6 4.4-1.9 5.2 3.4 .8-1.8 3.6-.1-.4-7.5-4.2-.7 .7-7.1 2.6-4.9 3.8 2.8 4.4 .9 1.7-1.4-.1 1.5 2.3-.9-.8 1 2.5 .5 2.3-.9-.9-1.9 4.2-.8-.9 5.8-2.2 0 1.4 1.6-2.4 1.6 11.4 2.3 1.8 3.2 3.4-1.3-2.9-3.8 1.4-1.9-1.2-3.3 3.5-2.4 1 5.7 4.4-.3 1.1 2-1.7 3.6 1.4 3.4 3.2 2.2 5.5-1.2-.2-4.8-6.6-.7 1-5.1-1.4-.8 3.3-2.2 6.7 2.5-4.1-9.4 2.6 .5-.2 2.8 6.8-1.8-4.7 7.5 9.1-1.4 .6 1.2 4.3-2.9-.4-2.6-6.2 1-.9-2.4 3.7-.8-.6-2.7-5.5-3.8 2.3-3.1 2.9 0 1.5-3.8 7.1-3.3 2.5-4 .1-2.5-2.7-.3 1.7-5.7-5.5-.8 .3-4.5-1.6-.8 0 .1-3.7 1.3-.3-1.9-8.9 3.8-3.3-1 2-3.4-1.1-2.1-2.3 1.4-.5-3.2 4.2-2.1-.2-2.6-2.1 .3-.5 2.3-.7-3.2-2 1.4-1.1-2-3.5-.5 .1-5-2 4.1-6.4-5.1-2.1-4.4-4 1-7.8-2.9-3.3 .9-2.5-2.6-4.7 .2-4.5-3-3.6 1.3-1.9-1.4-3.4 1.2-.4-2.1-4.3 1.1-4.7-5.2 .7-2-3.4-1.5-.1-2.4-6.3-4.4-1.2 1.9-.6-3.2-2.7 3.1-7-4.7-4.6 2.6 .7-9.2 6.4 1.3-1.3-9.4 3.7-1.9-.7-2.8-.1 0-.2 0-11.9-1-5.4-2.8-5.3 1.6 .2-3.9-2.7 0-1.8 2.7-7.3-.9-2.3 1.9-1.8-2.4-3.4-.1-1.9 2.4-2.1-2.6-.6 3.8-3.9-.8 0 3.6 2.9 .2 .3 3.4 10.5 4.4 1.3 8.8-5.5 .8-1.2 3.9-5.1-1.7-3.3 4.3-9.6 1.7-5.6 11.2-11.8-4-11.3 .1-3.7-5.5 .4-3.7-5.1-.3-2.3 1-3.2 7.1-2.1-.5 1.7 1.3-3 2.2 1.4 2.2-2 .2-.1 1.8-6.4 .8-4.8 4-5.6-1z"/>
+                  <path id="sg-mh-pune" d="M142.5 341.7l-.3 .2 .1 .1 1.8 6.9-2.6-1.4 .1 1.4-3.7 1-.2-1.5-8.2 4.1 2.5 6.3-3.9 1.6-3.7 4.5-2.1-.9-.4 2.2-7.9 1.1-1.6 3.6 2 1.9-.5 2.9-1.9-1.4-.1 0 0 .1-1.6 4.2 1.9 1.3-.2 3.9-1.3 1 3-.2-.2 3.9 1.8 .5-5.2 5.9-3.5-1.8-.2 1.7-2.1 .1-.4 4.6-3.3 1.7 1.2 2.1-1.9 4.9-2.8 2.2-1.5-1.3-1.2 7.6-3.4 4.6 .6 4.4-2.8 2.6 5.1-1.1 1.7 7-6.5 5.7-1.3 6.5 4.3-.1-2 3.4 6.5 3.3-2.7 1.5 .6 1.5-2.3-.4 .6 1.9 5.1-3.8-1.1 12.5 2.5-.4 .4 3.8 2.3 1.9-2.9 6.2 6.9 1.1 .2 4.2 2.7-1.8 1.7 1.2-1.1 2 3.8 1.6-2 7.1 2.1-.3 .4-2.3 1.9 1.4 .2-2.2 2.8 4.5 1.9-1.5 8 3.5-3.7 2-.7 3-3 .6 .5-2.8-1.6 4 1.9 1.4-.9 2.1 2.1 .6-.9 2.1 5.5 3.7 0 .1 5.4-2.1 6.5 1.1 1 1.8 3.1 .3 2.4-2.2 5.4 .9 2.6-7-2.2-4.2 4.8-1-3.4-4.8 2.4-2 1.2 2.9 4.9-2.7 5 3.5 2.3-.8 2.8 3.3 3-1 2.9 2.4 4.9-1.5 21.6 8.3 6.4-3.8 3.3 3.4 6.6 .8 2.8 2.3 11.8-3 2.7 3 5.7-1.4 1.3 1.7 2.9-3.3 5.5 5.1 .1 .1 .2 0 6.4 .5 4.3 3.5 2-2.3 1.4 2.7 3.8 .2-2.1 5.8 11 .7 .6 2 9 2 .7 1.7 3.5-1.2-.4-2.8 2.7 1.2 1.8-1.1-.8-1.8 3.7 .3 2.1-2.4-1.5-1.8 2.2 0-2.6-3.8-1.3 3.1-3.7-.5-2.1 3.7-4.1-1.9 8.9-12.8 4.4-1 4-4.6-8.7-1.2 1.8-12.2-10.1 3.8-1.6-2.6 3.9-6.7-6.1 3-5-3.3-13.2 2.4-5.2-5.6 1.1-1.5 5.1 .1-1.8-4 0-.2 0-.2-4.5-2.2 1.9-3.6-1.8-2.4-7.8-.3-1.5-3 1.4-7.1-2.5-2.7-5.6 1.9-.5 1.9 2.2 1.5-3.3 1.7-10.6-5.4-1.4-1.9 3.8-5.3-4.4-3.9 1-4-4.8-.1-4.5-3.6 4.6-3.3-4.2-2.5 .3-4-4-.3-2.1-3.5-3.3 .8-1.8-7.7 1.7-2.9-5.8-2.3-2.8 .9-2.2-2.1-1.4-6.1-8.9-8.5-1-4.8-4.6-2.8 4.3-12.2 2.9 .6 3.8-7.4 6-3.3-6.7-2.4-4.9 3-6.1-2.6-1.3 2.7-.6-3-8.2-1.6 .6 1.4-4.6-2.1-.7-2.2-1.6 1.4 .2-3.6-2.5-2.3 1.7 0 0-2.1-3.2-5.8-8.6 2.7-4.7-4.5-4.1 2.4-5.2-4.8z"/>
+                  <path id="sg-mh-beed" d="M344.6 337.1l1.6 .8-.3 4.5 5.5 .8-1.7 5.7 2.7 .3-.1 2.5-2.5 4-7.1 3.3-1.5 3.8-2.9 0-2.3 3.1 5.5 3.8 .6 2.7-3.7 .8 .9 2.4 6.2-1 .4 2.6-4.3 2.9-.6-1.2-9.1 1.4 4.7-7.5-6.8 1.8 .2-2.8-2.6-.5 4.1 9.4-6.7-2.5-3.3 2.2 1.4 .8-1 5.1 6.6 .7 .2 4.8-5.5 1.2-3.2-2.2-1.4-3.4 1.7-3.6-1.1-2-4.4 .3-1-5.7-3.5 2.4 1.2 3.3-1.4 1.9 2.9 3.8-3.4 1.3-1.8-3.2-11.4-2.3 2.4-1.6-1.4-1.6 2.2 0 .9-5.8-4.2 .8 .9 1.9-2.3 .9-2.5-.5 .8-1-2.3 .9 .1-1.5-1.7 1.4-4.4-.9-3.8-2.8-2.6 4.9-.7 7.1 4.2 .7 .4 7.5-3.6 .1-.8 1.8-5.2-3.4-4.4 1.9-1.3-2.6-2 2.5 2.4 1.1-.4 3.8 4 4.1 2.9-1.9 1.3 8.6 3-1 .4 3.3 6.1-.1 1.5 4 2.8-.8-.5 2.6 18 17.8 1.9-12 9.8 2.1 2.6-1.2 6.3-9.6 1.4 2.5 2.5-.5 2.4 2.5 2-7.8 5.1 5 1.1 5.2 6.9 3.4 2.1-1.2 0-2.4 3.7 2.1-.3 3.5 3.5 1.3 .1 .1 8.9 6.6 1.2-5.9 7 2.1 2.2-.9 5 3.3 1.6-2.3 6.7 1.8-.2 1.4 10 1 1.1 4.5 5.5-1.3-1.5 3 1.3 1.1 1.8-.3 .5-2.8 5.3 4.5 9.2-2 2.5 1 .6 3 1.1-3.6 10.2 1.1 2.3 2.2 .2 0 .1 0 1.8-2.2 11.8 4.3 .9-7.4 1.7-1.2 5.6-1.2 1.5-2.3 .9 3.3 3.4-.6 4.3-4.5 4.4 4.5 1.5-7.2 5.2-.3-.7 3.7 5.7 1.5 .3-1.8-2.3-.8 2.4-4.7 6.2-.9-1.4-6.2 0-.1-.1-.1-5.2-1-.8-7-3.1-.8-2.9-6-4.6-.8 .4-8.7-5.9-.8-.4 4-1.5-.1-2.1-4-3-.5 .2-5.9-2.8-1-2.1-4.4 1.7-.8-2.4-2.8 .3-3.2-2.9 .7-4.1-5-3.2 4.2-3.3-1 1.4-3.9 3.3-2.2 0-10.5-6.5-3.5-9.9 2.9-1.7-3.9-.1-.1-.1-.1-12.7-4.2-2.4 3.7-4.8-.5-2.5-7.1-5 4.3-6.3 1.1-2.7-4.7 2.6-6-1.6-1.4-8.2 2.8-6.1-3.7-4 1.3-.8 4.1-4 .2-13.3-3.6 0-.2-.1 .2-6.5-.3-7.5-7.2z"/>
+                  <path id="sg-mh-mumbai" d="M28.7 407.7l.5 .8 4.1-6.7 5.3-3.8-1-4.7-.2-.1-2.4-1.1-.2-7.5-4.9-.1-.8 3.3-1.9-.5-.1 5.4-2.7 4.3 3.7 .8 .3 2.9-2.6 1.8z"/>
+                  <path id="sg-mh-solapur" d="M267.9 474.5l-.1 0 0 .2 1.8 4-5.1-.1-1.1 1.5 5.2 5.6 13.2-2.4 5 3.3 6.1-3-3.9 6.7 1.6 2.6 10.1-3.8-1.8 12.2 8.7 1.2-4 4.6-4.4 1-8.9 12.8 4.1 1.9 2.1-3.7 3.7 .5 1.3-3.1 2.6 3.8-2.2 0 1.5 1.8-2.1 2.4-3.7-.3 .8 1.8-1.8 1.1-2.7-1.2 .4 2.8-3.5 1.2-.7-1.7-9-2-.6-2-11-.7 2.1-5.8-3.8-.2-1.4-2.7-2 2.3-4.3-3.5-6.4-.5-.2 0-.1 .1-5.7 3-1.2 10.5-2.1 2.4 .1 3.6-3.5 3.6 4.3 1.7 2.7-4.1 2.9 4.2-.8 2.3 2.3 .4-.5 2.5 5.7-1.5-1.2 1.2 2.4 2.3-1.3-1.3-.7 2 2.9 1.2 1.9-2.2 6.9 6.1 3.9-.1-.7 4.2 2.4 1.4 2.5 6.7 .1 .2 .3 0 1.8 1.3-.9 4.9 5.3-1.5 .1 3.4 2.9 2.5-5.8 4.5 3.8 4.9 7.5-3.2 1.3 3.6-.9 6.1-4.4 1.6 1.2 4.8-4.5 3-1.3 6.4-6.1 2.4-2.7 6.7-4.4 2 2.4-.6-.7 1.7 1.9 1.2 1.9-.9-1 1.8 6.4 1.2 1.5-2.1-1.2-1.5 4.2 .8 4.4-4.1 7.5 .5 .3-3.2 1.6-.5 10.3 1.9 2.9-4.4 2.7 2.1 2.5-.4-1 5.3-3 1.9 1 2.1 5.5-.2 .2 4.7 3.1 .2 .9-3.1-2.4-2.8 .4-2.9 5.2-.4 .5-2.6 3.7 .4 .5 5.8 4.3 .6 1.8-10.1 11.5 3.2 3.2-4.7 7.2-3.5 .7-5-3.5-.8-.8-4 4.7-1.1-.8-3.6 3.1-7.2 5.1 2.7 1.8 5.9 5.1-1.4 7.1 6.4 2.5-.4 .9-6.1 3.5 1.3 1.2 3.2 2.8-4.1 .8 7.7 4.8 4.3 9.9-3.9 5.5-.2 2.3 3 4.7-4.9 5.2 3.2 1.7 5.6-.7-6.6 8.5-3.3 1.1 2.4 2.5-.1 .5 3.3 4.9 .3-.4-2 3.7-.8 1.1 5.1 3.5-.1 3.4-4.6-.3-2.5-5.5-.8 1-7.4-4.6 .3-.3-4.6 5.3-2.5-3.5-.3 .1-2.5 2.4-1-.5-2.2-2.6-.6-1.2-6.8 10.6-.9 1.1-5-5.8-2-.1-3.3-2.7-1.4-4.1 .1-3.2-4.1-3.1 0-5.7 5.1-4 .6-5.2-2 .3-2.3 2.1 .4 1.2-2-3.3-.5-2.2-4.3-3.2 .4-1.7-1.7-10.1 3.6 1.9-9.9-4.6-2-1.7 3.2-3-4.3-3.7 2.5-6.4-4.6-2.3-9.9 1.9-7.7 6.5 .6 1.8 3.8 6.8 .2 4.7-8.8-4.1-1.5 1.3-1.7-1.1-2.6-3.6 .3-1.3-2.6-.8-2.4 2.3-4.4-2.7-4.1 1.4-4.8-6.1-16-12-2.7-3.9-7.6-4.7 .8-2.1 4.8 2.7 4.1-1.3 3.3-8.4 .9-3.9 7.4 1.8 .7-.1 2.8-4.9-1.3-2.2 2.1-5.2 13.3-2.7-3.2-1.9 .6-.2-2.8-2.6 .3-.2 1.6-4-2.1 1.1-3.7-2.2-4.4 1.2-2.7-4.1-.3 1-8.2-1.8 .2-6.4-7.8-5.8-2 2-3.9-.8-7.3 2-3.3 0-.1-6.4 1.5-5.5-5.7-1.4 2.8-8.1 .6-6.4 13-7.6-1.7-1.3 4.2-10.8 3.2-.8 2.7-5.1 .6-1.8 2.9z"/>
+                  <path id="sg-mh-satara" d="M127.8 513l-.1 .2-3.5 4.8 1.2 2.3-4.8 4-2.3-.8-5.3 6.1 4.1 2.1 .2 .3 .2 0 2.9 3.5-1.4 2.7 2.2 4.3-2.5 .8 1.2 1.6-2.8 6.6 2.6 2.7 2.9-1.4 2.3 2.1 2-1.5 4.3 2.8 1.6 3.6-1.2 3.8 3.6 .9-.6 6 3.6 2.2-6.2 8.7 1.2 7.9-4.4 4-3 .2 5.1 4.9-.8 7.2 2 4.1 0 .1 .1 0 6.1-2 2.3 3.5 8.2 3 5.9 9 11.4 2.9 6.2 5.2 2.4-1.9 5.3 .5 1.8-2.9 2.2 1.3 3.3-1.4 2.4-3 8.3 1 .1-1.7-1.7 0 2.5-2.1-.7-1.5 3.5 .6 1-2-2.4-3.5 2.7-3.1-2.9-1.2-1-4.6 4.4-2.5-1.5-3 1.1-2.6-4.1-.6 3.5-7.4 7.5-.1-.4 1.4 18.4 3.4 3.6-4.6 6.6 .8 1.5-4.5 3.5 6.1 5.5 1.5 1.7-.8 1.3-5.9-1.3-5.7 14.8 4 6-7-.3-6.2 5.6-8.6 .2-.1-.1-.2-2.5-6.7-2.4-1.4 .7-4.2-3.9 .1-6.9-6.1-1.9 2.2-2.9-1.2 .7-2 1.3 1.3-2.4-2.3 1.2-1.2-5.7 1.5 .5-2.5-2.3-.4 .8-2.3-2.9-4.2-2.7 4.1-4.3-1.7 3.5-3.6-.1-3.6 2.1-2.4 1.2-10.5 5.7-3 .1-.1-.1-.1-5.5-5.1-2.9 3.3-1.3-1.7-5.7 1.4-2.7-3-11.8 3-2.8-2.3-6.6-.8-3.3-3.4-6.4 3.8-21.6-8.3-4.9 1.5-2.9-2.4-3 1-2.8-3.3-2.3 .8-5-3.5-4.9 2.7-1.2-2.9-2.4 2 3.4 4.8-4.8 1 2.2 4.2-2.6 7-5.4-.9-2.4 2.2-3.1-.3-1-1.8-6.5-1.1z"/>
+                  <path id="sg-mh-thane" d="M24.7 351.8l0-.1-1.2 5.6 4.7 2.4 1.8-2.6 3-.3 4.9 2.6 3.6 7 3.8 1.9 1.6 3.1-1.7 7.1 1.3 7-2.5 6.7 .2 0 4.9 .1 5.3-2.6 .6-11.5 3.5-2 6.3 .7 1.5-2.3 4 2.3 2.2-2.3 6.7 8.3 3.4-3.2 2.1 1.9 2.6-1.1-1.4-3.3 5.6-3.1 20.4 .2 .1 0 1.9 1.4 .5-2.9-2-1.9 1.6-3.6 7.9-1.1 .4-2.2 2.1 .9 3.7-4.5 3.9-1.6-2.5-6.3 8.2-4.1 .2 1.5 3.7-1-.1-1.4 2.6 1.4-1.8-6.9-.1-.1-.1 0-6.1-3.9 .4-1.7-4.5-.4-2.2-3.4 4.7-3-.6-1.3-2.6-.7-.8-2.3-1.9 .9-.8-3.2-4.2-.6-.8-5.4 .1-.1-.1-.1-4.7-2.1 1-1.1-2.6-1-4-9.8-5.2-3.4-.1-.1-12.2 3.2-2.7 3.3-1.5-2.6-3.2 2.4-4.2-2.2-1.8 4.4 1.7 4.1-3.3-.5-1 2.4-6.4 1.3 1.9 4.9-5.4 4.9-3.8 .6-.1 2.1-9.1 2.7-6.4-3-1.3 4.3 2.8 3.2-4.6 5.7-2.3-.3-1.2 3.7-.7 5 2.1 4-6.8 1.6-5.7-4z"/>
+                  <path id="sg-mh-palghar" d="M25 350.6l-.3 1.2 7.2-1.4 5.7 4 6.8-1.6-2.1-4 .7-5 1.2-3.7 2.3 .3 4.6-5.7-2.8-3.2 1.3-4.3 6.4 3 9.1-2.7 .1-2.1 3.8-.6 5.4-4.9-1.9-4.9 6.4-1.3 1-2.4 3.3 .5-1.7-4.1 1.8-4.4 4.2 2.2 3.2-2.4 1.5 2.6 2.7-3.3 12.2-3.2 0-.1 2.3-1-.5-3.2-6.1-.9-.8-7.6-2.6-1.1-.8-2.9 2.8-2-1.9-5.3 2.2-5 1.9-.4-.5-3-3.1-.4-2.2-4.1-4.9-.2-1-2.6-4.9-1-.3-5.4-5.1-.6-2.6-3.4-.2-.3-3.6-1.4-.8 6.4-2.6 1 .4 3.5-3.1-.6-3.5-4-3 1.5-1-1.9-4.7-1.1-2.3 4.2-5.2-5.9 1.2-2.9-1.6-1-2.5 3.8-1.5-1.7 1.5-6.7-1.8-.6 .1-3.3-11-2.3-1.1 2.6-2.7-.2-.2 2.7-2.5 .5 1 5.3-2.2-1.6-2.5 1.2 1.1 2.8-6.8-.6-.3 4.4-3.2 2.7 1 12.3 1.3-1.9 .6 2.1 .9-2.1 .2 2.4 2.9-1.6 1.3 2.7-3.6 1.1 2.8-.2-1 2.2 1.6 4.5-2.1 2.3-.8-4.3-1.1 1.7-2.6-4.4 .7-2-1.8-1.2 1.2-.6-3.7 1.2-3.1 3.1 1.7 4.2 .9-1.1-.6 5.5 2.5-1.8-.2 2.7-1.9-1.2-3.5 4 3.1 1.6 1.3 3.6-.7 4.7 2.2 2.8-1.1 1.1 2.2 4.1 .6 7.6-.3-1.5 2.2 2.2-.3-2.5 1.9 .2 .3 3.5-2.9-1.2 .4 3.4 2.6-1.9 .9 1.1 1.7-3.5 0 3.5 1.9 1.4-8.6 .5-.1 2.4 .4 4.4 5.8 4 .6 2.7-3.4 3.4 2.1 7.8 1.6-2-2.1 4.7zM49.4 237.3l.9-1.7-1.9-1.1-2.2 2.3z"/>
+                  <path id="sg-mh-nandurbar" d="M150.3 138.4l.3 0 .6-4.1 6.4-1.3 4.8 1.3 0-6.4 3.1-3.7 3.1-1.1 1.9 2.4-.8-3.2 3.2-2.2 3.9 2.4 1.8-1.8-3.2-3.6 7.5-5.6 3.1 .7 1.4-2.9 2.5 2.7 8.1-4.9 8.4 0 .1 1.9 2.4 .6 2.3-.4-.1-2.6 6.7-1.8 3.1 1.5-.4 2.2 6.6-.7 1.3-5.2-3.3-2.8 .3-5.5 1.7 0 2.2-5-1.8-.3 .3-4.3 4.6-.1 4.3 3.1 3.2-1.8 4.3 1.9 6.3-.3 1.6-8.2 6.4-1.3 .6-12.3 2-4.9-23-6.3-.2-2.3-3.2 .3-.8-4.8-5-.9 1.1-5-1.9-3 3.1-15.2-4.3-5.8-5.9-2.6-.8-2.8 2.4-.7-2.5-3.2-5.4-.5 1.4 1.4-2.7 2.8-3.7 3.2-5.2 1-2.4 4.3-10.5 .9-7-3.1-31.4 13.8-7.5 .5-1.5 1.6 5 4.4-1.6 3.6 7 6.1 1.4 4.6-2.5 3.7-11.1 2.4 4 3.4 4.5 13 6.4-3.4 5.5 1.5 .7-3.5 1.1 2.4 1.9 0-1-2.6 2.9 .5 .8-1.9 15.7 .9 2.5-2.8 2.2 0 2.3 4.6 4-2.8 .9 1.9 3.2-.1 3.8-3.7 4.4 3.2-1.3 5.7-8.1 3.9-4.6-1.8-.6 2.5-5.8-.8-3 1.6-1.3-1.4-2.9 2.4-4.5-3.4-2.2 7-5-.2-5.2 3.2-2.4-1.2 .4 13.4-7.5 4.2-6.8-.6-.8 12.2-3.7-1.3-1.5 2.4-3.8-.8-.9 3.7-1.7 .3-6.1-1.9-3.9 1.7-3.3-2.2-.1-2.5-3.5 1 .2 2.5 2.4-.7 2.2 1.7 .1 3.1 8.4 2.2 1.7-2.2 3.2 2.3 1.7-1.9-1.7 4.1 6 2.3 3.3-2.6 .4 3.2-1.8 1.9z"/>
+                  <path id="sg-mh-dhule" d="M261.1 60.8l-2 4.9-.6 12.3-6.4 1.3-1.6 8.2-6.3 .3-4.3-1.9-3.2 1.8-4.3-3.1-4.6 .1-.3 4.3 1.8 .3-2.2 5-1.7 0-.3 5.5 3.3 2.8-1.3 5.2-6.6 .7 .4-2.2-3.1-1.5-6.7 1.8 .1 2.6-2.3 .4-2.4-.6-.1-1.9-8.4 0-8.1 4.9-2.5-2.7-1.4 2.9-3.1-.7-7.5 5.6 3.2 3.6-1.8 1.8-3.9-2.4-3.2 2.2 .8 3.2-1.9-2.4-3.1 1.1-3.1 3.7 0 6.4-4.8-1.3-6.4 1.3-.6 4.1 .1 .2 6.1 2 .8 2.9-1.9 .5-.5 2.8 3.5 3.2 .8 7.1 2.1 1.4 3-1.5 5 2.4 2.1-2.3 1.6 2.1 2.7-1.7 4.1 .9 3.8-2.9 2.2 1.8 1.3-1.5 9.1 1.7 1.9-1.6 4.9 .6 4.9 2.6 2-2.8 3.8 2.3 2-2.5 .7 2.8-1.9 .2 6.1 4.4 4.8-4.2 4 3.2 3.1-3.5 4.1 .6 .7 2 10.4 5.2-1.9 10.2 18.2 4.3 1.2 3.3 .1 .1 14.3-3 2.8-4.4-.9-3.8 4.5-1.5 .6-2.4-3.8-6.2 3-3-2.4-4-.4-5.5-5.7-3.4-.2-4.4 2.3-.8-2.4-7.7-2.5-2.7-6-.4 .7-2 2.8-.8 3.1-9.1 8.2-5.7-2.3-4 3.3 .6 4.1 4.4 3.6-.6 2.5-3.7 5.7-2.2 4.1-6.7 .4-4.8-2.6-1.7 3.3-.7-1.2-4.2 2.5-2.7 5.6-1.3-11.8-6.2-6.7-13.2-3.8-.2-14.1-7.7-4.6-.6-5.2 3.2z"/>
+                  <path id="sg-mh-chhatrapati-sambhajinagar" d="M280.2 230.4l-.3 2.4-3.2 .6 .3 3.4 2.4 .3-.1 7.9-2.5-.1-1.3-3.2-4.8 .1-.2-6.4-4.2-2.5-4.2 2.1 1.9 .2-1.1 2.7-3.3 .8-.3 2.4-4.8-.9-1.9 9.8 3.1 .1 .7 4.3-3.1 0 .9 7.8-3.3 1.1-2.3 7.6 0 .3 .1 0 .7 2.8-3.7 1.9 1.3 9.4-6.4-1.3-.7 9.2 4.6-2.6 7 4.7 2.7-3.1 .6 3.2 1.2-1.9 6.3 4.4 .1 2.4 3.4 1.5-.7 2 4.7 5.2 4.3-1.1 .4 2.1 3.4-1.2 1.9 1.4 3.6-1.3 4.5 3 4.7-.2 2.5 2.6 3.3-.9 7.8 2.9 4-1 2.1 4.4 6.4 5.1 2-4.1-.1 5 3.5 .5 1.1 2 2-1.4 .7 3.2 .5-2.3 2.1-.3 .2 2.6-4.2 2.1 .5 3.2 2.3-1.4 1.1 2.1-2 3.4 3.3 1 8.9-3.8 .3 1.9 3.7-1.3 0-.1 1.6-2.4 7.5 7.2 6.5 .3 .1-.2 0-.1-.2-8.3 1-1.9 2.2 .3 2.9-13.3-.8-3.1-6-.7-1.6-4.7 5.5-4-.9-12.8 2.6-1.5-1.4-3.6 3-1.6-1.6-2.5 1.1-8 3.2-1.9-4.6-4.5 .1-6.1-6.2-.1 1.4-5.5-2.1-5.9 4.5-.4 2.5-10.7 4-.8-.6-5.4 2.5-5.7-1.5-3.4 4.1-3 6.5-.7-3-4.3 .4-3.9-2.1-1 2.8-1.8 1.2-3.6 3.5 .2 3.3-2.8 4.2 1.7 .6 2.4 3.5-.7-5.1-5.1 1.4-4.8 2.8-.5-2.8-4.1 13.5 3.7 .2 .1 5.3 .1-.4-2.7 2.6-1-.7-9.9-2.9-1.2-.1-.2-.1 .2-2.3 3.8-3.8-.5-3.6 6.1-4.4 .4-2.4-6.3-3.6 .7-1.1 5.4 2 .7-2.5 1.2-4.4-.8 .1-2.6-3.4 1-.6-4.7-6.6-.4 .6-5.5-4.5-1.2-.8 5.6-6.5 .3 .8 2.3-1.7 .4-7.4-.8-1.8 2.2 .8 4.2-2.7 .7-1.5 3.2-4.2-3.3-.2 4.7-1-3-2.8 1 .7 2.2-3.9-1.1-.9-7.1-2.8 .3-.9-2.7-4.6 .6-.4 2.1-3 1.1-4-1.3-3.7 10.4-2.6-.6-.8 3-4.6-.2 .1 4.9-4.3 .7-2.3 2.5 2.5 7.8-8 1.9-.7 3.4-7.1-3.5-.9 4.1-2.2-.1z"/>
+                  <path id="sg-mh-raigad" d="M44.2 392.2l-.2 0-.7 0-5.7 1 0 .1 1 4.7-5.3 3.8-4.1 6.7 .6 1.1 3.7 6.3-1.5 12.6 1.2 6 8.1 14-2.4 1.3-.9-1.3 .7 4.2-2 5.6 1.4 7.5 2.3 2.1-1.4 4.1 4.6 2.5 4.8 7.7 2.7-1.5 1.5 2.7 3-.8-2-2.8 1-2.6 3.2 .7 1.9-3.6 3 .8-3.6 2.3 2.4 5.8-2.4-3.4-3.9-.5 2.7 4.2-1.3 1.4 3.6 4.2-1.7 3.8 3.1 6.2-3.8-1.3-2.5-4.1 1.9-3.9-6-3.9-5 .5-1-4.8-3.7-.3-.4 7.8 2.9 .1 3.3 2.9 .7 4.8-2.2 3.2 3.4 7.2-1.2 2.3 2.3 .8 1.2 3-1.9 .7 4.3 5.1 .1 0 5.4-1.2 3.6 1.2 7.1-10.1 13.4-1.4 1.6 6 3.3-.2 .7 1.8 1.4-1.9 1.6 2.5-2.1 4.3 3.9 5.9-.4 4.7 4.2 .6 2.4-3.3 2.3 7.3 5.2-1.9 2 2 3.3-4.1 2 2.3 2.1-1.3 .3-.4-.2-.3-4.1-2.1 5.3-6.1 2.3 .8 4.8-4-1.2-2.3 3.5-4.8 .1-.2 0-.1-5.5-3.7 .9-2.1-2.1-.6 .9-2.1-1.9-1.4 1.6-4-.5 2.8 3-.6 .7-3 3.7-2-8-3.5-1.9 1.5-2.8-4.5-.2 2.2-1.9-1.4-.4 2.3-2.1 .3 2-7.1-3.8-1.6 1.1-2-1.7-1.2-2.7 1.8-.2-4.2-6.9-1.1 2.9-6.2-2.3-1.9-.4-3.8-2.5 .4 1.1-12.5-5.1 3.8-.6-1.9 2.3 .4-.6-1.5 2.7-1.5-6.5-3.3 2-3.4-4.3 .1 1.3-6.5 6.5-5.7-1.7-7-5.1 1.1 2.8-2.6-.6-4.4 3.4-4.6 1.2-7.6 1.5 1.3 2.8-2.2 1.9-4.9-1.2-2.1 3.3-1.7 .4-4.6 2.1-.1 .2-1.7 3.5 1.8 5.2-5.9-1.8-.5 .2-3.9-3 .2 1.3-1 .2-3.9-1.9-1.3 1.6-4.2 0-.1-20.4-.2-5.6 3.1 1.4 3.3-2.6 1.1-2.1-1.9-3.4 3.2-6.7-8.3-2.2 2.3-4-2.3-1.5 2.3-6.3-.7-3.5 2-.6 11.5-5.3 2.6z"/>
+                  <path id="sg-mh-mumbai-suburban" d="M29.9 384.5l4.9 .1 .2 7.5 2.4 1.1 .2 .1 0-.1 5.7-1 .7 0 2.5-6.7-1.3-7 1.7-7.1-1.6-3.1-3.8-1.9-3.6-7-4.9-2.6-3 .3-1.8 2.6-4.7-2.4-1 5.2 .8 3.8 1.6-.2-1.7 3.6 .5 4.5 1.8-1.6 2.2 2.8-.3 9.7 2.5-.6z"/>
+                </defs>
+                <g class="map__edge"><use href="#sg-mh-jalgaon"/><use href="#sg-mh-nashik"/><use href="#sg-mh-ahilyanagar"/><use href="#sg-mh-pune"/><use href="#sg-mh-beed"/><use href="#sg-mh-mumbai"/><use href="#sg-mh-solapur"/><use href="#sg-mh-satara"/><use href="#sg-mh-thane"/><use href="#sg-mh-palghar"/><use href="#sg-mh-nandurbar"/><use href="#sg-mh-dhule"/><use href="#sg-mh-chhatrapati-sambhajinagar"/><use href="#sg-mh-raigad"/><use href="#sg-mh-mumbai-suburban"/></g>
+                <g class="map__base"><use href="#sg-mh-jalgaon"/><use href="#sg-mh-nashik"/><use href="#sg-mh-ahilyanagar"/><use href="#sg-mh-pune"/><use href="#sg-mh-beed"/><use href="#sg-mh-mumbai"/><use href="#sg-mh-solapur"/><use href="#sg-mh-satara"/><use href="#sg-mh-thane"/><use href="#sg-mh-palghar"/><use href="#sg-mh-nandurbar"/><use href="#sg-mh-dhule"/><use href="#sg-mh-chhatrapati-sambhajinagar"/><use href="#sg-mh-raigad"/><use href="#sg-mh-mumbai-suburban"/></g>
+                <g class="map__fills"><use href="#sg-mh-nashik"/><use href="#sg-mh-dhule"/><use href="#sg-mh-nandurbar"/><use href="#sg-mh-jalgaon"/><use href="#sg-mh-ahilyanagar"/><use href="#sg-mh-thane"/><use href="#sg-mh-raigad"/></g>
+                <g class="map__borders"><use href="#sg-mh-jalgaon"/><use href="#sg-mh-nashik"/><use href="#sg-mh-ahilyanagar"/><use href="#sg-mh-pune"/><use href="#sg-mh-beed"/><use href="#sg-mh-mumbai"/><use href="#sg-mh-solapur"/><use href="#sg-mh-satara"/><use href="#sg-mh-thane"/><use href="#sg-mh-palghar"/><use href="#sg-mh-nandurbar"/><use href="#sg-mh-dhule"/><use href="#sg-mh-chhatrapati-sambhajinagar"/><use href="#sg-mh-raigad"/><use href="#sg-mh-mumbai-suburban"/></g>
+                <use class="map__hot is-on" href="#sg-mh-nashik"/>
+                <path class="map__leader" d="M156 265H172"/>
+              </svg>
+              <div class="map__labels" aria-hidden="true">
+                <span class="map__label" style="--x:59.70%;--y:17.67%">Nashik</span>
+                <span class="map__label" style="--x:27.27%;--y:63.00%">Thane</span>
+                <span class="map__label" style="--x:73.33%;--y:64.33%">Ahilyanagar</span>
+                <span class="map__hq" style="--x:41.06%;--y:38.27%"><img src="assets/brand/jsu-mark.svg" alt="" width="28" height="28"></span>
+                <span class="map__label map__label--hq" style="--x:50.15%;--y:38.27%">Headquarters — Nashik</span>
+              </div>
+              <ul class="map__markers" role="list">
+                <li class="map-ms is-open" style="--x:31.97%;--y:41.27%"><button class="map-ms__btn" type="button"><svg class="map-ms__icon" viewBox="0 0 10 15" aria-hidden="true" focusable="false"><path class="map-ms__body" d="M1.5 14.5V5.5a3.5 3.5 0 0 1 7 0v9z"/><path class="map-ms__cap" d="M1.5 7V5.5a3.5 3.5 0 0 1 7 0V7z"/><path class="map-ms__base" d="M.5 14.5h9"/></svg><span class="visually-hidden">Ongoing project</span></button><span class="map-ms__tip" role="tooltip">Nashik Simhastha Cement Concrete Road Project</span></li>
+              </ul>
+            </div>
+            <p class="map__legend">
+              <span class="map__key"><i class="map__swatch map__swatch--fill" aria-hidden="true"></i>Reported project experience</span>
+              <span class="map__key"><i class="map__swatch map__swatch--hatch" aria-hidden="true"></i>Ratnagiri (project location)</span>
+              <span class="map__key"><i class="map__swatch map__swatch--ms" aria-hidden="true"><svg class="map-ms__icon" viewBox="0 0 10 15" aria-hidden="true" focusable="false"><path class="map-ms__body" d="M1.5 14.5V5.5a3.5 3.5 0 0 1 7 0v9z"/><path class="map-ms__cap" d="M1.5 7V5.5a3.5 3.5 0 0 1 7 0V7z"/><path class="map-ms__base" d="M.5 14.5h9"/></svg></i>Ongoing project</span>
+            </p>
+            <ul class="where__list sg-map__list" role="list">
+              <li><button class="where__district is-hot" type="button">Nashik (hover state)</button></li>
+              <li><button class="where__district" type="button">Dhule</button></li>
+            </ul>
+          </div>
+          <p class="sg-sub">State fill <code>--stone-dark</code>; district borders stone, 0.5px; reported districts saffron; Ratnagiri a saffron hatch; hover or focus outlines a district in ink, 2px. Labels are 12px UI text in an HTML layer, so they keep their size. The state outline is a stroke under the fills (only its outer half shows).</p>
+        </div>
+      </div>
+    </section>
+    <!-- /@SG prompt-04 -->
+
+    <!-- @SG prompt-06 -->
+    <!-- 16 Letterhead -->
+    <section class="sg-section container" aria-labelledby="sg-letter">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">16</span>
+          <h2 class="sg-section__title" id="sg-letter">Letterhead</h2>
+          <p class="sg-section__note">Chairman’s message: JSU letterhead on paper, lying on the stone-dark table. Lockup left, address right (12px UI), a saffron rule and a double navy hairline. The signature space stays empty; its tag shows only in <a class="sg-inline-link" href="styleguide.html?review#sg-letter">?review</a>.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-table">
+            <article class="letter sg-letter">
+              <header class="letter__head">
+              <img class="letter__lockup" src="assets/brand/web/jsu-lockup-horizontal.svg" alt="JSU, The Jagtap Group" width="203" height="48" loading="lazy" decoding="async">
+              <p class="letter__address" data-verify="pending" data-verify-note="address spelling and PIN">3rd Floor, Akravi Disha, Near Dhanwantari Hospital, Tilak Wadi, Sharanpur, Nashik</p>
+            </header>
+              <div class="letter__rules" aria-hidden="true"><span></span><span></span></div>
+              <h3 class="letter__open">Building Infrastructure. Creating Opportunities. Transforming Tomorrow.</h3>
+              <div class="letter__body"><p>At JSU | The Jagtap Group, our vision extends beyond constructing infrastructure. We aspire to build an organisation that contributes meaningfully to India’s development while creating lasting opportunities for people and communities.</p></div>
+              <footer class="letter__sign">
+              <div class="letter__sig-space" aria-hidden="true"><span class="letter__sig-label">Signature to be supplied</span></div>
+              <p class="letter__name">Dr. Tushar Jagtap</p>
+              <p class="letter__role">Founder &amp; Chairman</p>
+              <p class="letter__org">JSU | The Jagtap Group</p>
+            </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 The pour -->
+    <section class="sg-section container" aria-labelledby="sg-pour">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">17</span>
+          <h2 class="sg-section__title" id="sg-pour">The pour</h2>
+          <p class="sg-section__note">Vision 2040: giant numerals, outlined (an SVG filter keeps a 1.5px stone ring outside the glyphs), fill with saffron from the bottom up like concrete in formwork. Shown here at about 60%; on the site the level follows the scroll.</p>
+        </header>
+        <div class="sg-section__body">
+          <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <filter id="vision-outline" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="grown"/>
+          <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring"/>
+          <feFlood flood-color="#F2EEE6" flood-opacity="0.24"/>
+          <feComposite in2="ring" operator="in"/>
+        </filter>
+      </svg>
+          <div class="sg-panel surface-navy-deep grain grain--light sg-pour">
+            <div class="vision__numerals" aria-hidden="true">
+              <span class="vision__num vision__num--fill sg-pour__fill">2040</span>
+              <span class="vision__num vision__num--outline">2040</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 Value ledger -->
+    <section class="sg-section container" aria-labelledby="sg-ledger">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">18</span>
+          <h2 class="sg-section__title" id="sg-ledger">Value ledger</h2>
+          <p class="sg-section__note">Values: a ruled two-column ledger, not cards. Name in the display font, the Marathi word beside it in saffron-ink, the description in serif. Hover draws the rule in saffron, left to right.</p>
+        </header>
+        <div class="sg-section__body">
+          <ul class="ledger sg-ledger" role="list">
+            <li class="ledger__row"><p class="ledger__name">Integrity <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">प्रामाणिकपणा</span></p><p class="ledger__desc">Conduct business with transparency and accountability.</p></li>
+            <li class="ledger__row"><p class="ledger__name">Quality <span class="ledger__mr" lang="mr" data-verify="pending" data-verify-note="Marathi translation">गुणवत्ता</span></p><p class="ledger__desc">Maintain high standards of workmanship and delivery.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 Line icons -->
+    <section class="sg-section container" aria-labelledby="sg-icons">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">19</span>
+          <h2 class="sg-section__title" id="sg-icons">Line icons</h2>
+          <p class="sg-section__note">Drawn for this site: 1.25px navy strokes, round caps, no fills. They draw in once on entry. Placed beside their label, never as "icon on top" cards.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-band">
+          <ul class="relief" role="list">
+          <li class="relief__item">
+            <svg class="relief__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false" data-draw><path d="M5 10V40M5 26H59V40M5 33H59M14 26V20Q14 17 17 17H26Q29 17 29 20V26M33 26V21Q33 19 35 19H55Q59 19 59 23V26M9 40V43M55 40V43"/></svg>
+            <span class="relief__label">COVID care facilities</span>
+          </li>
+          <li class="relief__item">
+            <svg class="relief__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false" data-draw><path d="M24 44V17Q24 11 32 11Q40 11 40 17V44ZM28 11V7H36V11M26 4H38M32 4V7M24 22H40M30 30H34M32 28V32M40 30H46Q50 30 50 26V18"/></svg>
+            <span class="relief__label">Free oxygen assistance</span>
+          </li>
+          <li class="relief__item">
+            <svg class="relief__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false" data-draw><path d="M3 36V14H38L46 22H56Q61 22 61 27V36H54M44 36H20M10 36H3M38 14V22H46M8 24H32M20 19V29M15 24H25M10 36A5 5 0 1 0 20 36A5 5 0 1 0 10 36M44 36A5 5 0 1 0 54 36A5 5 0 1 0 44 36M22 10H28V14"/></svg>
+            <span class="relief__label">Ambulance services</span>
+          </li>
+        </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20 Contact sheet -->
+    <section class="sg-section container" aria-labelledby="sg-contact-sheet">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">20</span>
+          <h2 class="sg-section__title" id="sg-contact-sheet">Contact sheet</h2>
+          <p class="sg-section__note">Gallery: a film strip of frames on the ink film base, sprocket holes along both edges, small saffron frame numbers, slightly uneven frame borders. Placeholder frames are duotones of the Services materials, labelled "Placeholder — …" with a "Representative" tag.</p>
+        </header>
+        <div class="sg-section__body">
+          <ul class="sheet-row sg-sheet-row" role="list">
+              <li><span class="film__num" aria-hidden="true">01</span><a class="frame" href="gallery.html" style="--edge:2px"><span class="frame__ph frame__ph--navy tex-host tex--water" aria-hidden="true"><span class="frame__tex"></span></span><span class="frame__tag">Representative</span><span class="frame__label">Placeholder — water supply works</span></a></li>
+              <li><span class="film__num" aria-hidden="true">02</span><a class="frame" href="gallery.html" style="--edge:3px"><span class="frame__ph frame__ph--stone tex-host tex--roads" aria-hidden="true"><span class="frame__tex"></span></span><span class="frame__tag">Representative</span><span class="frame__label">Placeholder — road construction</span></a></li>
+              <li><span class="film__num" aria-hidden="true">03</span><a class="frame" href="gallery.html" style="--edge:4px"><span class="frame__ph frame__ph--navy tex-host tex--rmc" aria-hidden="true"><span class="frame__tex"></span></span><span class="frame__tag">Representative</span><span class="frame__label">Placeholder — RMC operations</span></a></li>
+              <li><span class="film__num" aria-hidden="true">04</span><a class="frame" href="gallery.html" style="--edge:2px"><span class="frame__ph frame__ph--navy frame__ph--contour" aria-hidden="true"><span class="frame__tex"></span></span><span class="frame__tag">Representative</span><span class="frame__label">Placeholder — pipeline laying</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21 Brass name plate -->
+    <section class="sg-section container" aria-labelledby="sg-plate">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">21</span>
+          <h2 class="sg-section__title" id="sg-plate">Brass name plate</h2>
+          <p class="sg-section__note">Contact: the one signage touch in the section. Brushed brass gradient, ink lettering with a light engraved edge, four screw heads.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="plate" data-verify="pending" data-verify-note="address spelling and PIN">
+              <span class="plate__screw plate__screw--tl" aria-hidden="true"></span><span class="plate__screw plate__screw--tr" aria-hidden="true"></span><span class="plate__screw plate__screw--bl" aria-hidden="true"></span><span class="plate__screw plate__screw--br" aria-hidden="true"></span>
+              <p class="plate__label">Corporate head office</p>
+              <address class="plate__address">3rd Floor, Akravi Disha,<br>Near Dhanwantari Hospital,<br>Tilak Wadi, Sharanpur,<br>Nashik, Maharashtra, India</address>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 Form fields -->
+    <section class="sg-section container" aria-labelledby="sg-fields">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">22</span>
+          <h2 class="sg-section__title" id="sg-fields">Form fields</h2>
+          <p class="sg-section__note">Labels above in the UI font; fields are underlined only. The underline turns saffron on focus; errors use saffron-ink text under the field and <code>aria-invalid</code>. No floating labels, no boxed inputs.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="enquiry__grid sg-fields">
+            <div class="field field--req"><label class="field__label" for="sg-f1">Name<span class="field__req" aria-hidden="true"> *</span></label><input class="field__input" id="sg-f1" type="text" autocomplete="off"></div>
+            <div class="field field--req"><label class="field__label" for="sg-f2">Phone<span class="field__req" aria-hidden="true"> *</span></label><input class="field__input" id="sg-f2" type="tel" aria-invalid="true" aria-describedby="sg-f2-e" value="98765"><p class="field__error" id="sg-f2-e">Please enter a full phone number (at least 10 digits).</p></div>
+            <div class="field"><label class="field__label" for="sg-f3">Enquiry type</label><span class="field__select"><select class="field__input" id="sg-f3"><option>Project opportunity</option><option>Careers</option></select></span></div>
+            <div class="field"><label class="field__label" for="sg-f4">Message</label><textarea class="field__input field__input--area" id="sg-f4" rows="3"></textarea></div>
+          </div>
+          <div class="enquiry__actions"><button class="btn btn--primary btn--on-light" type="button"><span class="btn__label">Send on WhatsApp</span></button><button class="btn btn--outline" type="button"><span class="btn__label">Send by email</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 23 Footer flag -->
+    <section class="sg-section container" aria-labelledby="sg-flag">
+      <div class="grid">
+        <header class="sg-section__head">
+          <span class="sg-section__num">23</span>
+          <h2 class="sg-section__title" id="sg-flag">Footer flag</h2>
+          <p class="sg-section__note">Back to top: a bhagwa on a thin pole. On click the flag is hoisted from the foot of the pole to the top while the page scrolls home.</p>
+        </header>
+        <div class="sg-section__body">
+          <div class="sg-panel surface-navy-deep grain grain--light sg-flag">
+            <button class="totop" type="button" data-totop>
+          <svg class="totop__icon" viewBox="0 0 24 40" aria-hidden="true" focusable="false"><line class="totop__pole" x1="5" y1="4" x2="5" y2="39"/><path class="totop__flag" d="M5.6 4 L21 9 L5.6 14 Z" data-totop-flag/></svg>
+          <span class="totop__label">Back to top</span>
+        </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /@SG prompt-06 -->
+
+    <footer class="sg-foot container">
+      <p class="t-small">JSU | The Jagtap Group. Styleguide for Prompts 02–06, not linked from the public site.</p>
+    </footer>
+  </main>
+</body>
+</html>

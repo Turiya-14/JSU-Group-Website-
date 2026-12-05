@@ -1,0 +1,66 @@
+<!-- Site header, mobile menu and page-transition gates. Edit here, then run: node tools/stamp-partials.js
+     Written for the homepage: "#top" and "#forts" become index.html / index.html#forts on other pages,
+     the link to the current page gets aria-current="page", and inner pages get a solid header. -->
+  <header class="site-header" data-nav>
+    <div class="site-header__bar container">
+      <a class="brand" href="#top" aria-label="JSU, The Jagtap Group: home page" data-brand>
+        <!-- Clean web exports (Prompt 09, C9). Desktop: the horizontal lockup at 236 × 56;
+             below 1024px: the one-line lockup at 240 × 40. Light over the hero, navy on stone. -->
+        <picture class="brand__img brand__img--light"><source media="(min-width: 1024px)" srcset="assets/brand/web/jsu-lockup-horizontal-light.svg" width="236" height="56"><img src="assets/brand/web/jsu-lockup-oneline-light.svg" width="240" height="40" alt=""></picture>
+        <picture class="brand__img brand__img--dark"><source media="(min-width: 1024px)" srcset="assets/brand/web/jsu-lockup-horizontal.svg" width="236" height="56"><img src="assets/brand/web/jsu-lockup-oneline.svg" width="240" height="40" alt=""></picture>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list" role="list">
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="#forts">Six Forts</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="leadership.html">Leadership</a></li>
+          <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--outline btn--sm site-header__cta" href="contact.html"><span class="btn__label">Enquire</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+        <span class="visually-hidden">Open menu</span>
+        <svg viewBox="0 0 26 14" aria-hidden="true" focusable="false"><line x1="0" y1="1" x2="26" y2="1"/><line x1="10" y1="13" x2="26" y2="13"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu (<900px). Each link carries a Marathi word: the forts for the first six, संपर्क for Contact. -->
+  <div class="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-menu>
+    <div class="menu__bar container">
+      <a class="brand" href="#top" aria-label="JSU, The Jagtap Group: home page" data-menu-link>
+        <img class="brand__img" src="assets/brand/web/jsu-lockup-oneline-light.svg" width="240" height="40" alt="">
+      </a>
+      <button class="menu__close" type="button" data-menu-close>
+        <span class="visually-hidden">Close menu</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><line x1="2" y1="2" x2="20" y2="20"/><line x1="20" y1="2" x2="2" y2="20"/></svg>
+      </button>
+    </div>
+    <nav class="menu__nav container" aria-label="Mobile">
+      <ol class="menu__list" role="list">
+        <li class="menu__item"><a class="menu__link" href="about.html" data-menu-link><span class="menu__num" aria-hidden="true">01</span><span class="menu__mask"><span class="menu__label">About</span></span><span class="menu__fort" lang="mr" aria-hidden="true">शिवनेरी</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="#forts" data-menu-link><span class="menu__num" aria-hidden="true">02</span><span class="menu__mask"><span class="menu__label">Six Forts</span></span><span class="menu__fort" lang="mr" aria-hidden="true">राजगड</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="services.html" data-menu-link><span class="menu__num" aria-hidden="true">03</span><span class="menu__mask"><span class="menu__label">Services</span></span><span class="menu__fort" lang="mr" aria-hidden="true">प्रतापगड</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="projects.html" data-menu-link><span class="menu__num" aria-hidden="true">04</span><span class="menu__mask"><span class="menu__label">Projects</span></span><span class="menu__fort" lang="mr" aria-hidden="true">पन्हाळा</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="leadership.html" data-menu-link><span class="menu__num" aria-hidden="true">05</span><span class="menu__mask"><span class="menu__label">Leadership</span></span><span class="menu__fort" lang="mr" aria-hidden="true">रायगड</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="gallery.html" data-menu-link><span class="menu__num" aria-hidden="true">06</span><span class="menu__mask"><span class="menu__label">Gallery</span></span><span class="menu__fort" lang="mr" aria-hidden="true">सिंधुदुर्ग</span></a></li>
+        <li class="menu__item"><a class="menu__link" href="contact.html" data-menu-link><span class="menu__num" aria-hidden="true">07</span><span class="menu__mask"><span class="menu__label">Contact</span></span><span class="menu__fort" lang="mr" aria-hidden="true">संपर्क</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu__foot container" data-menu-foot>
+      <a class="btn btn--outline" href="contact.html" data-menu-link><span class="btn__label">Enquire</span></a>
+    </div>
+  </div>
+
+  <!-- Page transition: two stone gates meet in the middle (js/transitions.js) -->
+  <div class="gates" aria-hidden="true" data-gates>
+    <span class="gates__panel gates__panel--l"></span>
+    <span class="gates__panel gates__panel--r"></span>
+    <img class="gates__mark" src="assets/brand/jsu-mark.svg" alt="" width="56" height="56">
+  </div>

@@ -1,0 +1,226 @@
+/* ==========================================================================
+   JSU — Base: reset, typography, grain, grid, utilities, review mode
+   ========================================================================== */
+
+/* ---- Reset ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: var(--nav-h);
+  scrollbar-gutter: stable; /* no layout shift when the intro's scroll lock lifts */
+}
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  background-color: var(--stone);
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+img, svg, video, picture { display: block; max-width: 100%; }
+img, video { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+h1, h2, h3, h4, p { overflow-wrap: break-word; font-weight: inherit; }
+h1, h2, h3, h4 { text-wrap: balance; }   /* no lone last words in headlines */
+p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+::selection { background: var(--saffron); color: var(--ink); }
+code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.88em; }
+
+/* Lenis (from lenis@1.3.29/dist/lenis.css, kept here so nothing loads remotely) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ---- Grain ----------------------------------------------------------------
+   SVG fractal noise baked into a tile. Alpha follows the noise, so it reads
+   as specks (paper / dressed stone), never as a flat grey wash.              */
+:root {
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .07 0 0 0 0 .08 .62 0 0 0 -.26'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .9 .52 0 0 0 -.22'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+}
+.grain--light::after { background-image: var(--grain-light); }
+.grain > * { position: relative; z-index: 1; }
+
+/* ---- Surfaces -------------------------------------------------------------- */
+.surface-stone      { background-color: var(--stone); color: var(--ink); }
+.surface-stone-dark { background-color: var(--stone-dark); color: var(--ink); }
+.surface-navy-deep  { background-color: var(--navy-deep); color: var(--stone); --focus-color: var(--saffron); }
+.surface-ink        { background-color: var(--ink); color: var(--stone); --focus-color: var(--saffron); }
+
+/* ---- Typography -------------------------------------------------------------
+   Display: sentence case, never ALL CAPS (signage is the only exception).
+   No tracked uppercase labels anywhere.                                      */
+.t-display, .t-h2, .t-h3, .t-statement {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  font-synthesis: none;
+}
+.t-h2 { font-size: var(--fs-h2); line-height: 1.02; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -0.005em; }
+.t-statement { font-size: var(--fs-statement); line-height: 1.15; font-weight: calc(var(--display-weight) - 100); }
+
+.t-ui {
+  font-family: var(--font-ui);
+  font-weight: var(--ui-weight);
+  font-stretch: var(--ui-stretch);
+  font-size: var(--fs-ui);
+  line-height: 1.3;
+}
+.t-meta { /* quiet UI text: small, sentence case, never tracked */
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+.t-lead  { font-size: var(--fs-lead); line-height: 1.5; }
+.t-body  { font-size: var(--fs-body); line-height: var(--lh-body); }
+.t-small { font-size: var(--fs-small); line-height: 1.5; }
+.t-caption { font-family: var(--font-body); font-style: italic; font-size: var(--fs-caption); line-height: 1.45; }
+
+/* Every Devanagari run carries lang="mr": Anek Devanagari by default,
+   Tiro (heritage) only for fort names and big section words.               */
+[lang='mr'] {
+  font-family: var(--font-mr);
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  font-synthesis: none;
+}
+[lang='mr'].t-heritage, .t-heritage[lang='mr'] { font-family: var(--font-mr-heritage); font-weight: 400; }
+.t-marathi { font-size: var(--fs-marathi); line-height: 1.4; }
+
+.tnum { font-variant-numeric: tabular-nums; }
+.measure { max-width: 46ch; }
+.nowrap { white-space: nowrap; }
+
+/* ---- Grid ------------------------------------------------------------------ */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+/* ---- Focus ----------------------------------------------------------------- */
+:root { --focus-color: var(--saffron-ink); }
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* ---- Utilities ------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: var(--s-12);
+  left: var(--s-12);
+  z-index: calc(var(--z-preload) + 1);
+  padding: var(--s-12) var(--s-16);
+  background: var(--ink);
+  color: var(--stone);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; --focus-color: var(--saffron); }
+
+/* While the intro plays, the page underneath must not scroll. */
+html.is-intro { overflow: hidden; }
+
+/* ---- Review mode (?review): pending-verification flags --------------------- */
+.is-review [data-verify='pending'] {
+  outline: 2px dashed var(--review-amber);
+  outline-offset: 3px;
+  position: relative;
+}
+.is-review [data-verify='pending']::after {
+  content: 'Pending verification';
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  padding: 3px 8px 2px;
+  background: var(--review-amber);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.is-review [data-verify='pending'][data-verify-note]::after {
+  content: 'Pending verification: ' attr(data-verify-note);
+}
+.is-review [data-verify='pending']:hover::after { opacity: 1; transform: none; }
+.review-badge {
+  position: fixed;
+  left: var(--s-16);
+  bottom: var(--s-16);
+  z-index: calc(var(--z-preload) - 1);
+  padding: 8px 12px;
+  background: var(--review-amber);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 6px 18px -8px rgb(18 20 23 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

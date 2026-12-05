@@ -1,0 +1,17 @@
+/* ==========================================================================
+   JSU — At a glance, माहिती फलक / JSU at a glance, the information board
+   The board's posts run to the bottom edge of the section (the ground).
+   ========================================================================== */
+
+.glance { position: relative; padding-top: var(--section-y); }
+.glance__grid { row-gap: clamp(var(--s-48), 5vw, var(--s-64)); align-items: start; }
+.glance__head { grid-column: 1 / -1; }
+.glance__stand { grid-column: 1 / -1; }
+
+@media (min-width: 1024px) {
+  .glance__head { grid-column: 1 / span 4; padding-top: var(--s-16); }
+  .glance__stand { grid-column: 5 / -1; }
+}
+@media (min-width: 1440px) {
+  .glance__stand { grid-column: 6 / -1; }
+}

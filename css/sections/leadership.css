@@ -1,0 +1,200 @@
+/* ==========================================================================
+   JSU — Leadership, नेतृत्व / Leadership
+   Each leader hangs the fort sign of their office above the portrait:
+   Raigad (Chairman Office), Rajgad (Managing Director Office).
+   Desktop: Chairman in columns 1–7, MD in 9–12, set about 20vh lower.
+   ========================================================================== */
+
+.leaders { position: relative; padding-block: var(--section-y); }
+.leaders__top { margin-bottom: clamp(var(--s-64), 8vw, var(--s-128)); }
+.leaders__head { grid-column: 1 / -1; }
+.leaders__grid { row-gap: var(--s-96); align-items: start; }
+
+.leader { grid-column: 1 / -1; display: grid; gap: var(--s-48) var(--col-gap); align-content: start; }
+.leader__figure { position: relative; min-width: 0; max-width: 21rem; }
+@media (min-width: 768px) { .leader--chair .leader__figure { max-width: none; } }
+.leader__text { min-width: 0; }
+.leader--md .leader__figure { max-width: 15.5rem; }
+@media (min-width: 768px) {
+  .leader--chair { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .leader--chair .leader__text { padding-top: calc(var(--s-48) + 4.5rem); } /* clears the sign, starts level with the portrait */
+}
+@media (min-width: 1024px) {
+  .leader--chair { grid-column: 1 / span 7; }
+  .leader--md { grid-column: 9 / span 4; margin-top: 20vh; gap: var(--s-32); }
+}
+
+/* The sign hangs from the top of the block, over the portrait's left edge */
+.leader__sign { width: min(100%, 17.5rem); margin-left: var(--s-24); --fs-name: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); }
+.leader--md .leader__sign { width: min(100%, 16rem); }
+@media (max-width: 767px) {
+  .leader__sign { --fs-name: 1.25rem; --fs-dept: 0.8125rem; --pad-y: 0.625rem; --pad-x: 1rem; --rod-h: 1.25rem; --rod-w: 2px; --rod-inset: 14%; width: min(100%, 13rem); }
+}
+
+/* Portrait slot: clearly a placeholder until JSU supplies photographs */
+.portrait-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  margin-top: calc(var(--s-12) * -1);   /* the plaque overlaps the frame's top a little, as hung */
+  overflow: hidden;
+  background-color: var(--stone-dark);
+  outline: 1px solid var(--navy);
+  outline-offset: -9px;
+}
+.leader__sign { position: relative; z-index: 1; }
+.portrait-slot__mark { width: 72%; height: auto; opacity: 0.08; }
+.portrait-slot__label {
+  position: absolute;
+  left: var(--s-24);
+  bottom: var(--s-24);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-70);
+}
+
+.leader__name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2.5rem, 1.9rem + 1.4vw, 3.5rem);   /* 40 → 56 */
+  line-height: 1.02;
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+}
+.leader--md .leader__name { font-size: clamp(2rem, 1.7rem + 0.8vw, 2.5rem); }
+.leader__role {
+  margin-top: var(--s-12);
+  font-family: var(--font-ui);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--saffron-ink);
+}
+.leader__bio { margin-top: var(--s-24); max-width: 60ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink); }
+.leader__sub {
+  margin-top: var(--s-48);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.leader__cv { margin-top: var(--s-16); grid-template-columns: minmax(0, 1fr); }
+.leader__cv .tblock__row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: var(--s-16); align-items: baseline; padding-block: 9px 10px; }
+.leader__cv dd { margin: 0; font-size: 0.9375rem; }
+@media (max-width: 479px) { .leader__cv .tblock__row { grid-template-columns: 1fr; row-gap: 2px; } }
+.leader__note {
+  margin-top: var(--s-12);
+  max-width: 60ch;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.8125rem;   /* 13px, as briefed */
+  line-height: 1.5;
+  color: var(--ink-70);
+}
+.leader__achieve { margin-top: var(--s-8); }
+.leader__link { margin-top: var(--s-24); }
+
+.leaders__close {
+  margin-top: clamp(var(--s-96), 10vw, var(--s-128));
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-weight: calc(var(--display-weight) - 100);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.875rem);  /* ~28px */
+  line-height: 1.2;
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Homepage teaser: the Chairman block condensed, the MD named, a way in */
+.leaders--teaser .leaders__top { margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
+.leaders--teaser .leader__bio { max-width: 52ch; }
+.leader__also { margin-top: var(--s-32); padding-top: var(--s-16); border-top: 1px solid var(--hairline); }
+.leader__also-name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 2rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.leader__also .leader__role { margin-top: var(--s-4); font-size: 1rem; }
+.leader__more { margin-top: var(--s-32); }
+@media (min-width: 1024px) { .leaders--teaser .leader--chair { grid-column: 1 / span 9; } }
+
+/* ---- The Mavle of JSU: the team photograph (Prompt 09, C2) ----------------------
+   A framed photograph on the office wall: thin navy-deep frame, a 16px stone
+   mount, a soft contact shadow. The frame's bottom rail carries the six fort
+   names, so the picture reads as the team across the six forts.            */
+.mavle { margin-top: clamp(var(--s-96), 11vw, 10rem); }
+.mavle__head { display: flex; flex-direction: column; align-items: flex-start; font: inherit; }
+.mavle__mr {
+  display: block;
+  font-family: var(--font-mr-heritage);
+  font-size: clamp(3rem, 1.9rem + 3.6vw, 6rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--saffron-deep);
+  text-wrap: balance;
+}
+.mavle__en {
+  display: block;
+  margin-top: var(--s-8);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: var(--display-tracking);
+  color: var(--navy);
+}
+.mavle__frame { margin: clamp(var(--s-32), 4vw, var(--s-64)) 0 0; }
+.mavle__board {
+  background: var(--navy-deep);
+  padding: 6px 6px 0;
+  box-shadow:
+    0 1px 1px rgb(18 20 23 / 0.25),
+    0 24px 30px -26px rgb(18 20 23 / 0.65),
+    0 40px 60px -50px rgb(8 38 63 / 0.5);
+}
+.mavle__mount {
+  padding: 16px;
+  background-color: var(--stone);
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+  box-shadow: inset 0 0 0 1px rgb(18 20 23 / 0.08), inset 0 2px 4px rgb(18 20 23 / 0.12);
+}
+.mavle__window { position: relative; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 0 0 1px rgb(18 20 23 / 0.18); }
+@media (min-width: 768px) { .mavle__window { aspect-ratio: 21 / 9; } }
+.mavle__photo, .mavle__window img.mavle__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mavle__photo {
+  display: grid;
+  place-items: center;
+  background-color: var(--stone-dark);
+  background-image: var(--grain-dark);
+  background-size: 240px 240px;
+}
+.mavle__mark { width: min(30%, 13rem); height: auto; opacity: 0.08; }
+.mavle__label { position: absolute; left: var(--s-24); bottom: var(--s-24); font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--ink-70); }
+.mavle__forts {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 7px var(--s-16) 8px;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;   /* 11px */
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgb(201 163 91 / 0.9);  /* gold on navy-deep: 5.7:1 */
+}
+@media (max-width: 479px) { .mavle__forts { justify-content: center; flex-wrap: wrap; column-gap: var(--s-12); } }
+.mavle__cap { margin-top: var(--s-16); font-family: var(--font-body); font-style: italic; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-70); }

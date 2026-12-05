@@ -1,0 +1,173 @@
+/* ==========================================================================
+   JSU — Services, कार्यक्षेत्र / What we do: the material sample index.
+   Not a card grid: full-width ruled rows under three plain headings.
+   Hover (fine pointers): the division's material wipes in behind its row.
+   Click/tap: one row opens at a time (description + photo slot).
+   ========================================================================== */
+
+.services { position: relative; padding-block: var(--section-y); }
+.services__top { row-gap: var(--s-32); align-items: end; margin-bottom: clamp(var(--s-64), 8vw, var(--s-128)); }
+.services__head { grid-column: 1 / -1; }
+.services__lede { grid-column: 1 / -1; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-70); }
+@media (min-width: 1024px) {
+  .services__head { grid-column: 1 / span 6; }
+  .services__lede { grid-column: 8 / span 5; }
+}
+
+.svc-group + .svc-group { margin-top: clamp(var(--s-64), 7vw, var(--s-96)); }
+.svc-group__title {
+  padding-bottom: var(--s-12);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.services .svc-list { list-style: none; margin: 0; padding: 0; }
+.svc {
+  /* row columns, shared with the open panel so its text lines up under the name */
+  --svc-num: 2.5rem;
+  --svc-plus: 2.75rem;
+  --svc-gap: var(--s-16);
+  --svc-pad: clamp(0.5rem, 1.2vw, 1.25rem);
+  position: relative;
+  border-bottom: 1px solid var(--hairline);
+}
+@media (max-width: 599px) {
+  .svc { --svc-num: 1.75rem; --svc-plus: 1.75rem; --svc-gap: var(--s-12); }
+}
+.svc__h { margin: 0; font: inherit; }
+
+/* ---- Row -------------------------------------------------------------------- */
+.svc__row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--svc-num) minmax(0, 1fr) var(--svc-plus);
+  grid-template-areas: 'num name plus' '. hint .';
+  align-items: baseline;
+  column-gap: var(--svc-gap);
+  width: 100%;
+  padding: clamp(1.1rem, 1.6vw, 1.6rem) var(--svc-pad);
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.svc__tex {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tex-bg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s var(--ease-out);
+}
+.svc__num {
+  grid-area: num;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-62); /* the brief says ink 50%, which fails AA on stone at this size */
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s var(--ease-out);
+}
+.svc__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(1.75rem, 1.3rem + 1.35vw, 2.5rem); /* 28 → 40 */
+  line-height: 1.08;
+  letter-spacing: var(--display-tracking);
+  transition: color 0.35s var(--ease-out);
+}
+.svc__hint { grid-area: hint; display: none; }
+.svc__plus { grid-area: plus; position: relative; justify-self: end; align-self: center; width: 22px; height: 22px; }
+.svc__plus i { position: absolute; left: 50%; top: 50%; width: 18px; height: 1.5px; margin: -0.75px 0 0 -9px; background: currentColor; transition: transform 0.45s var(--ease-out); }
+.svc__plus i:last-child { transform: rotate(90deg); }
+.svc.is-open .svc__plus i:last-child { transform: rotate(0deg); }
+
+/* Hover / focus / open: the material wipes in, text takes its colours */
+.svc.is-open .svc__tex,
+.svc__row:focus-visible .svc__tex { clip-path: inset(0 0 0 0); }
+.svc.is-open .svc__row,
+.svc__row:focus-visible { color: var(--tex-fg); }
+.svc.is-open .svc__num,
+.svc__row:focus-visible .svc__num { color: var(--tex-sub); }
+.svc__row:focus-visible { outline-offset: -2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* The hint's two lines are always reserved, so hovering never moves the
+     rows (every description fits two lines at 80ch from ~1000px up; narrower
+     windows allow a third). An open row drops the reserve: its panel
+     carries the description. */
+  .svc__hint {
+    display: block;
+    max-width: 80ch;
+    min-height: 3em;
+    max-height: 4.5em;
+    overflow: hidden;
+    margin-top: var(--s-8);
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--tex-sub);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out),
+                min-height 0.6s var(--ease-out), max-height 0.6s var(--ease-out), margin-top 0.6s var(--ease-out);
+  }
+  .svc__row:hover .svc__tex { clip-path: inset(0 0 0 0); }
+  .svc__row:hover { color: var(--tex-fg); }
+  .svc__row:hover .svc__num { color: var(--tex-sub); }
+  .svc__row:hover .svc__hint,
+  .svc__row:focus-visible .svc__hint { opacity: 1; transform: none; transition-delay: 0.12s; }
+  .svc.is-open .svc__hint { opacity: 0; min-height: 0; max-height: 0; margin-top: 0; }   /* the open panel shows it */
+}
+
+/* ---- Panel: grid-rows accordion (no height measuring) --------------------- */
+.svc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease-out), visibility 0s 0.6s; visibility: hidden; }
+.svc.is-open .svc__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.6s var(--ease-out), visibility 0s 0s; }
+.svc__panel-inner { overflow: hidden; min-height: 0; }
+.svc__band { display: block; height: 10px; background: var(--tex-bg); }
+.svc__detail {
+  display: grid;
+  gap: var(--s-24) var(--col-gap);
+  padding: var(--s-24) var(--svc-pad) var(--s-32) calc(var(--svc-num) + var(--svc-gap) + var(--svc-pad));
+}
+/* Under 900px (phones, tablets) the material shows as the thin band at the top
+   of the open content, as briefed; the open row itself stays on stone. */
+@media (max-width: 899px) {
+  .svc.is-open .svc__tex { clip-path: inset(0 100% 0 0); }
+  .svc.is-open .svc__row { color: var(--ink); }
+  .svc.is-open .svc__num { color: var(--ink-62); }
+  .svc__ph span { left: var(--s-12); bottom: var(--s-12); margin-right: var(--s-12); }
+}
+.svc__desc { max-width: 46ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink); }
+.svc__ph {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--tex-bg);
+  overflow: hidden;
+}
+.svc__ph span {
+  position: absolute;
+  left: var(--s-16);
+  bottom: var(--s-16);
+  padding: 6px 10px 5px;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+@media (min-width: 900px) {
+  .svc__band { display: none; }
+  .svc__detail { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+}
+
+
+/* Open row: link to the division's own block (services.html#…) */
+.svc__more { align-self: start; margin-top: var(--s-16); }
