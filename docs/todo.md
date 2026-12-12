@@ -33,7 +33,7 @@
 
 ## Launch checks
 - [x] Favicon set, manifest, `og-image.jpg`, canonical URLs, Open Graph/Twitter tags and Organization JSON-LD (Prompt 06). Re-run `node tools/make-launch-assets.js` if the mark or tagline changes.
-- [ ] Re-run Lighthouse (desktop and mobile) with real media in place. The preloader now plays on every load, which delays the headline; check LCP.
+- [ ] Re-run Lighthouse (desktop and mobile) with real media in place. The logo intro plays on the first load of a visit only (Dec 2026 fix round); check LCP on that first load.
 - [ ] Remove `styleguide.html` and `type-test.html` from the public build (or keep them unlinked; both are `noindex`).
 - [ ] Remove `JSU.preloaderTimeline` (exposed for QA in `js/preloader.js`) if not wanted in production. Harmless if left.
 

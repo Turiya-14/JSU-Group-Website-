@@ -1,3 +1,19 @@
+# Fix round (Dec 2026): nine items from Viraj
+
+Details and measurements: `docs/decisions.md` → "Fix round (Dec 2026)". Not committed, not deployed.
+
+| # | What | Status | Note |
+|---|---|---|---|
+| 1 | Outro / intro broken (empty outline on stone) | done | Root cause: a 7 s main-thread block in forts.js. Fixed; preloader markup is the finished logo, paused timeline started after setup, lag smoothing during the intro, watchdog. Full 2.6 s intro plays frame by frame. |
+| 2 | Journey: corner year badge | done | Removed from markup, CSS, JS and styleguide. |
+| 3 | Journey: clipped text (Vision 2040) | done | Text beside every stone; all texts inside the frame at 5 desktop sizes × 9 scroll points; phones/tablet/reduced motion checked. |
+| 4 | Journey: road after Today | done | Dashed unfinished road, cones, "Work in progress" sign, barricades, 2040 stone. |
+| 5 | Cabin / room names | done | Removed site-wide (pages, styleguide, CSS, build script, backups, docs); docs/prompts untouched. |
+| 6 | Leadership portraits | done | Signboards removed; identical frames and card layout for both leaders. |
+| 7 | Slow navigation to Home | done | About → Home 9.3 s → 2.2 s (headless); intro once per visit; Home prefetched. |
+| 8 | Extra spacing | done | Section spacing one step tighter site-wide; directions text centred. |
+| 9 | Directions sketch | done | Real roads and landmarks; "Not to scale" label and caption removed. |
+
 # Progress: Prompt 09 (client review changes, round 1)
 
 The prompt is `docs/prompts/JSU_Prompt_09_Client_Changes.md` (one prompt, C1 → C9 → Final). Extra from the user in chat (30 Nov 2026): remove the certifications note; manage the credits.

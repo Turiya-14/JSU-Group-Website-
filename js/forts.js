@@ -35,13 +35,23 @@
       var finale = section.querySelector('[data-finale]');
       var L = ridge.getTotalLength();
 
-      // Path length at each summit (nearest sampled point to the summit)
+      // Path length at each summit. The old full scan (every 2 units, per
+      // summit: ~7,000 getPointAtLength calls) blocked the page for seconds on
+      // load (Dec 2026 fix). The lengths are cached on the SVG in
+      // data-summit-len and checked with one call each; if the ridge path is
+      // ever redrawn and the cache no longer matches, they are found again by
+      // a binary search on x (the ridge runs left to right) plus a short local
+      // refine: ~130 calls instead of ~7,000.
       var summits = svg.getAttribute('data-summits').split(';').map(function (s) { return s.split(',').map(Number); });
-      var peakLen = summits.map(function (sp) {
-        var best = 0, bestD = Infinity;
-        for (var l = 0; l <= L; l += 2) {
-          var p = ridge.getPointAtLength(l);
-          var dd = (p.x - sp[0]) * (p.x - sp[0]) + (p.y - sp[1]) * (p.y - sp[1]);
+      var dist2 = function (l, sp) { var p = ridge.getPointAtLength(l); return (p.x - sp[0]) * (p.x - sp[0]) + (p.y - sp[1]) * (p.y - sp[1]); };
+      var cached = (svg.getAttribute('data-summit-len') || '').split(',').map(Number);
+      var cacheOk = cached.length === summits.length && cached.every(function (l, k) { return l >= 0 && l <= L && dist2(l, summits[k]) < 36; });
+      var peakLen = cacheOk ? cached : summits.map(function (sp) {
+        var lo = 0, hi = L;
+        while (hi - lo > 1) { var mid = (lo + hi) / 2; if (ridge.getPointAtLength(mid).x < sp[0]) lo = mid; else hi = mid; }
+        var best = Math.round(lo), bestD = Infinity;
+        for (var l = Math.max(0, Math.round(lo) - 10); l <= Math.min(L, Math.round(lo) + 10); l += 2) {
+          var dd = dist2(l, sp);
           if (dd < bestD) { bestD = dd; best = l; }
         }
         return best;

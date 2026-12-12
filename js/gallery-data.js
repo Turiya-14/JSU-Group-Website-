@@ -49,7 +49,7 @@
     ph('plant', 'machinery on site', 'machinery', 'navy'),
 
     ph('corporate', 'head office building', 'integrated', 'navy'),
-    ph('corporate', 'fort-sign cabins at the head office', 'contour', 'stone'),
+    ph('corporate', 'fort signs at the head office', 'contour', 'stone'),
     ph('corporate', 'reception wall', 'building', 'navy'),
     ph('corporate', 'corporate leadership', 'integrated', 'stone'),
     ph('corporate', 'project teams', 'contour', 'navy'),

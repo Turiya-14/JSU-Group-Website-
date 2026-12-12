@@ -5,12 +5,12 @@
                       (0.4 s, transform + opacity only, cap fills in 0.3 s) and
                       is forced complete before it reaches the centre, even on
                       a fast flick. The centre line paints ahead of you and,
-                      after "Today", the road is laid layer by layer (flat
-                      covers that scale: no repaint of the moving track).
-                      A mini milestone badge shows the chapter's year.
-   <1024px + motion : the same, down a vertical road; the badge rides at the
-                      top of the screen while the section is in view.
-   Reduced motion   : everything shown complete (CSS); no badge.
+                      after "Today", the unfinished road is laid out towards
+                      2040 (flat covers that scale: no repaint of the moving
+                      track); its sign and cones go up as it reaches them.
+   <1024px + motion : the same, down a vertical road.
+   Reduced motion   : everything shown complete (CSS).
+   (Dec 2026: the corner year badge was removed.)
    ========================================================================== */
 (function (w, d) {
   'use strict';
@@ -30,7 +30,6 @@
     var worksCover = section.querySelector('[data-works-cover]');
     var stops = JSU.qsa('[data-stop]', section);
     var today = section.querySelector('[data-stop-today]');
-    var badgeEl = section.querySelector('[data-ybadge]');
 
     /* Vertical layout: the asphalt ends just past "Today"; the works follow */
     function setAsphaltEnd() {
@@ -43,8 +42,7 @@
 
     if (ctx.reduceMotion) return { section: section };
 
-    section.classList.add('journey--anim', 'journey--yb');
-    var badge = makeBadge(badgeEl, stops);
+    section.classList.add('journey--anim');
 
     var mm = gsap.matchMedia();
     mm.add('(min-width: 1024px)', function () { return pinned(); });
@@ -117,7 +115,6 @@
         dims.asph = asphalt.offsetWidth;
         dims.worksL = works.offsetLeft;
         dims.worksW = works.offsetWidth;
-        dims.stops = stops.map(function (s) { return s.offsetLeft; });
       }
       measure();
 
@@ -128,9 +125,7 @@
         var fw = JSU.clamp((front - dims.worksL) / dims.worksW, 0, 1);
         centreCover.style.transform = 'scaleX(' + (1 - fa).toFixed(4) + ')';
         worksCover.style.transform = 'scaleX(' + (1 - fw).toFixed(4) + ')';
-        var ch = 0;
-        dims.stops.forEach(function (l, i) { if (l <= x + 0.6 * w.innerWidth) ch = i; });
-        badge.show(ch);
+        works.classList.toggle('is-built', fw > 0.08);
       }
 
       var move = gsap.to(track, {
@@ -164,6 +159,7 @@
         section.classList.remove('journey--pinned');
         centreCover.style.transform = '';
         worksCover.style.transform = '';
+        works.classList.remove('is-built');
         track.style.willChange = '';
       };
     }
@@ -174,10 +170,9 @@
         var vh = w.innerHeight, front = vh * 0.7;
         var a = asphalt.getBoundingClientRect(), k = works.getBoundingClientRect();
         centreCover.style.transform = 'scaleY(' + (1 - JSU.clamp((front - a.top) / a.height, 0, 1)).toFixed(4) + ')';
-        worksCover.style.transform = 'scaleY(' + (1 - JSU.clamp((front - k.top) / k.height, 0, 1)).toFixed(4) + ')';
-        var ch = 0;
-        stops.forEach(function (s, i) { if (s.getBoundingClientRect().top <= vh * 0.55) ch = i; });
-        badge.show(ch);
+        var fw = JSU.clamp((front - k.top) / k.height, 0, 1);
+        worksCover.style.transform = 'scaleY(' + (1 - fw).toFixed(4) + ')';
+        works.classList.toggle('is-built', fw > 0.08);
       }
       var st = ctx.ScrollTrigger.create({ trigger: course, start: 'top bottom', end: 'bottom top', onUpdate: paint, onRefresh: paint });
       paint();
@@ -187,52 +182,10 @@
         build: function (el) { return { trigger: el, start: 'top 72%', end: 'top 50%' }; },
       };
       stops.forEach(function (stop) { stone(stop, spots); });
-      return function () { st.kill(); centreCover.style.transform = ''; worksCover.style.transform = ''; };
+      return function () { st.kill(); centreCover.style.transform = ''; worksCover.style.transform = ''; works.classList.remove('is-built'); };
     }
 
     return { section: section };
   };
 
-  /* Year badge: the chapter's year on a mini milestone; the digits roll like an
-     odometer when the chapter changes. "Today" also shows the current year. */
-  function makeBadge(el, stops) {
-    var gsap = w.gsap;
-    var val = el.querySelector('[data-ybadge-val]');
-    var sub = el.querySelector('[data-ybadge-sub]');
-    var thisYear = String(new Date().getFullYear());
-    var chapters = stops.map(function (s) {
-      var y = (s.querySelector('.milestone__year') || {}).textContent || '';
-      y = y.trim();
-      return /^today$/i.test(y) ? { text: 'Today', sub: thisYear } : { text: y, sub: '' };
-    });
-    var current = -1, row = null;
-
-    function build(text) {
-      var r = d.createElement('span');
-      r.className = 'ybadge__row';
-      text.split('').forEach(function (ch) {
-        var c = d.createElement('span');
-        c.className = 'ybadge__ch';
-        c.textContent = ch;
-        r.appendChild(c);
-      });
-      val.appendChild(r);
-      return r;
-    }
-    function show(i) {
-      if (i === current || !chapters[i]) return;
-      var first = current < 0, down = i > current;
-      current = i;
-      var next = build(chapters[i].text);
-      if (!first && row) {
-        var old = row;
-        gsap.killTweensOf(old.children);
-        gsap.to(old.children, { yPercent: down ? -110 : 110, duration: 0.3, stagger: 0.03, ease: 'power2.in', onComplete: function () { old.remove(); } });
-        gsap.fromTo(next.children, { yPercent: down ? 110 : -110 }, { yPercent: 0, duration: 0.42, stagger: 0.035, ease: 'power3.out' });
-      }
-      row = next;
-      sub.textContent = chapters[i].sub;
-    }
-    return { show: show };
-  }
 })(window, document);

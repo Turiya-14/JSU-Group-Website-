@@ -220,7 +220,6 @@
 /* ---- Fort sign (signage: uppercase allowed) --------------------------------- */
 .fort-sign {
   --fs-name: 2.25rem;
-  --fs-dept: 0.875rem;
   --pad-y: 1.25rem;
   --pad-x: 2rem;
   --rod-h: 2.75rem;
@@ -235,8 +234,8 @@
   transform-origin: 50% 0;
   max-width: 100%;
 }
-.fort-sign--lg { --fs-name: clamp(2.75rem, 2rem + 2.4vw, 4rem); --fs-dept: 1rem; --pad-y: 1.75rem; --pad-x: 3rem; --rod-h: 4.5rem; --rod-w: 4px; }
-.fort-sign--sm { --fs-name: 1.25rem; --fs-dept: 0.8125rem; --pad-y: 0.625rem; --pad-x: 1rem; --rod-h: 1.25rem; --rod-w: 2px; --rod-inset: 14%; }
+.fort-sign--lg { --fs-name: clamp(2.75rem, 2rem + 2.4vw, 4rem); --pad-y: 1.75rem; --pad-x: 3rem; --rod-h: 4.5rem; --rod-w: 4px; }
+.fort-sign--sm { --fs-name: 1.25rem; --pad-y: 0.625rem; --pad-x: 1rem; --rod-h: 1.25rem; --rod-w: 2px; --rod-inset: 14%; }
 .fort-sign__rods { position: relative; height: var(--rod-h); margin-inline: var(--rod-inset); }
 .fort-sign__rods::before,
 .fort-sign__rods::after {
@@ -300,15 +299,6 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   padding: 0.04em 0.05em 0;
-}
-.fort-sign__dept {
-  display: block;
-  margin-top: 0.5em;
-  font-family: var(--font-ui);
-  font-size: var(--fs-dept);
-  font-weight: 500;
-  line-height: 1.35;
-  color: rgb(201 163 91 / 0.85);
 }
 .fort-sign__mr {
   display: block;
@@ -413,12 +403,18 @@
   justify-content: center;
   gap: clamp(1.25rem, 3vh, 2rem);
   pointer-events: none;
+  /* The markup is the complete logo. If the scripts have not started the
+     draw-in after 0.6 s (slow phone or network), the finished logo fades in
+     here, so the visitor never sees an empty stone or a bare outline. */
+  opacity: 0;
+  animation: pl-stage-in 0.35s ease-out 0.6s forwards;
 }
+.preloader.is-playing .preloader__stage { animation: none; opacity: 1; }
+@keyframes pl-stage-in { to { opacity: 1; } }
 .pl-mark { width: clamp(6.5rem, 3.75rem + 6vw, 9.5rem); height: auto; overflow: visible; will-change: transform; }
 .pl-wordmark { width: clamp(14rem, 9rem + 14vw, 22rem); height: auto; overflow: visible; }
-.preloader .pl-ring { opacity: 0; }
-.preloader .pl-draw { fill: none; stroke: var(--saffron); stroke-width: 1.4; }
-.preloader .pl-tag { opacity: 0; }
+/* The outline only exists for the draw-in (js/preloader.js shows it). */
+.preloader .pl-draw { fill: none; stroke: var(--saffron); stroke-width: 1.4; opacity: 0; }
 
 /* ---- Section head: Marathi first ------------------------------------------- */
 .section-head { display: flex; flex-direction: column; }

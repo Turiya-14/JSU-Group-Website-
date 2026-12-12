@@ -5,7 +5,7 @@ Real JSU media to replace placeholders. Anything marked *placeholder* must never
 ## Priority shot list (for the client meeting)
 
 0. **JSU team group photograph (top priority, Prompt 09)**: in the head office, ideally with the fort signs visible, landscape, high resolution, with permission to publish (item 21).
-1. **The office fort-sign cabins** (item 17): the site's whole concept, in reality.
+1. **The office fort signs** (item 17): the site's whole concept, in reality.
 2. **Leadership portraits** of Dr. Tushar Jagtap and Mr. Deepak Jagtap (items 13–14).
 3. **Reception wall and head office building** (items 18–19).
 4. **Hero video** (item 1).
@@ -39,7 +39,7 @@ Major projects (`#projects`) needs no media: its five drawing sheets use illustr
 | 15 | Chairman's message → sign-off | **Signature scan** (only if the client wants it shown) | Black ink on white paper, scanned at 600 dpi; delivered as a transparent PNG or SVG. | Optional. An empty signature space is in place. |
 | 16 | Beyond business → Awards | **Award certificates and photos**, with permission to display | Scans of certificates (flat, even light) and event photos; note who is pictured and confirm consent. | Needed for a later awards gallery. |
 
-| 17 | Gallery → Corporate (**top priority**) | **The fort-sign cabins** at the head office (Shivneri, Rajgad, Pratapgad, Panhala, Sindhudurg, Raigad) | Straight-on shots of each sign in place, plus one wide corridor shot. 2400px long edge. No people needed. | Needed. The office reel showed them: they are the site's whole concept, in reality. |
+| 17 | Gallery → Corporate (**top priority**) | **The fort signs** at the head office (Shivneri, Rajgad, Pratapgad, Panhala, Sindhudurg, Raigad) | Straight-on shots of each sign in place, plus one wide corridor shot. 2400px long edge. No people needed. | Needed. The office reel showed them: they are the site's whole concept, in reality. |
 | 18 | Gallery → Corporate (**top priority**) | **Reception wall** | Straight-on, even light, logo wall readable. 2400px long edge. | Needed. |
 | 19 | Gallery → Corporate (**top priority**) | **The head office building** (3rd Floor, Akravi Disha, Sharanpur, Nashik) | Exterior at golden hour, from across the road. 2400px long edge. | Needed. |
 | 21 | Leadership + homepage → "आम्ही JSU चे मावळे / We are the Mavle of JSU" (**top priority**) | **JSU team group photograph** `assets/img/team/jsu-team.jpg` | In the head office, ideally with the fort signs visible. Landscape; shown 21:9 on desktop and 4:3 on phones, so keep people inside the middle 60% of the height and leave space at both sides. At least 3200px wide (2400 minimum). Written permission to publish from everyone pictured. | Needed. Placeholder "Team photo to be supplied" in a framed mount. See `docs/howto-media.md`. |

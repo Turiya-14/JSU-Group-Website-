@@ -16,9 +16,6 @@
     return (l[0] + 0.05) / (l[1] + 0.05);
   }
 
-  // year badge specimen: "Today" shows the current year, as on the journey
-  d.querySelectorAll('[data-sg-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
-
   d.querySelectorAll('[data-contrast]').forEach(function (el) {
     var cs = getComputedStyle(el);
     var r = ratio(parseRGB(cs.color), parseRGB(cs.backgroundColor));

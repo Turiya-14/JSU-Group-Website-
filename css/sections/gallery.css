@@ -124,7 +124,7 @@ a.frame:focus-visible .frame__label, button.frame:focus-visible .frame__label { 
 }
 
 /* ---- gallery.html: page head, tabs, contact sheet ------------------------------------ */
-.gpage { padding-top: calc(var(--nav-h) + clamp(var(--s-48), 7vw, var(--s-128))); padding-bottom: var(--section-y); }
+.gpage { padding-top: calc(var(--nav-h) + clamp(var(--s-32), 5vw, var(--s-96))); padding-bottom: var(--section-y); }
 .gpage__top { row-gap: var(--s-32); align-items: end; }
 .gpage__head { grid-column: 1 / -1; }
 .gpage__lede { grid-column: 1 / -1; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-70); }

@@ -6,7 +6,7 @@
    ========================================================================== */
 
 .services { position: relative; padding-block: var(--section-y); }
-.services__top { row-gap: var(--s-32); align-items: end; margin-bottom: clamp(var(--s-64), 8vw, var(--s-128)); }
+.services__top { row-gap: var(--s-32); align-items: end; margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
 .services__head { grid-column: 1 / -1; }
 .services__lede { grid-column: 1 / -1; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-70); }
 @media (min-width: 1024px) {

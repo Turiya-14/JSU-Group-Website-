@@ -8,7 +8,7 @@ The gallery (`gallery.html`) is built from one file, **`js/gallery-data.js`**. A
 assets/gallery/
   projects/      water supply, roads, national highway, bridges/VUP, civil works
   plant/         equipment, RMC plant, hot mix, crusher/aggregates, washed sand
-  corporate/     head office, fort-sign cabins, reception, leadership, teams
+  corporate/     head office, fort signs, reception, leadership, teams
   videos/        MP4 files and their poster images
   social/        humanitarian and community work (with permission)
 ```
@@ -72,4 +72,4 @@ then remove its `<span class="frame__tag">Representative</span>` and set the lab
 
 ## Top priority: the office
 
-The head office itself is a strong, real asset (see `docs/media-needed.md`, items 17–19): the **fort-sign cabins**, the **reception wall** and the **building**. They belong in the Corporate tab first.
+The head office itself is a strong, real asset (see `docs/media-needed.md`, items 17–19): the **fort signs**, the **reception wall** and the **building**. They belong in the Corporate tab first.

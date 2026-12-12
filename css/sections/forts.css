@@ -21,7 +21,7 @@
 }
 
 /* ---- Base: vertical route ----------------------------------------------- */
-.forts__stage { position: relative; padding-block: clamp(var(--s-64), 8vw, var(--s-128)) var(--section-y); }
+.forts__stage { position: relative; padding-block: clamp(var(--s-48), 6vw, var(--s-96)) var(--section-y); }
 .forts__ridge, .fort__bigname { display: none; }
 .forts__track { position: relative; }
 .forts .forts__list { position: relative; display: grid; gap: clamp(var(--s-64), 10vw, var(--s-128)); padding-left: var(--s-48); } /* beats the ol[role=list] reset */
@@ -84,7 +84,7 @@
 }
 .fort__desc { margin-top: var(--s-16); font-size: var(--fs-body); line-height: var(--lh-body); color: rgb(242 238 230 / 0.75); }
 .forts__finale {
-  margin-top: clamp(var(--s-64), 10vw, var(--s-128));
+  margin-top: clamp(var(--s-48), 6vw, var(--s-96));
   padding-left: var(--s-48);
   max-width: 20ch;
   font-family: var(--font-display);
@@ -132,7 +132,6 @@
     translate: -50% 0;
     width: clamp(20rem, 12rem + 16vw, 28rem);
     --fs-name: clamp(2.75rem, 1.6rem + 2.2vw, 3.75rem);
-    --fs-dept: 1rem;
     --pad-y: 1.5rem;
     --pad-x: 2.5rem;
     --rod-w: 4px;

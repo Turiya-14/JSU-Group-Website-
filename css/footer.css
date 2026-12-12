@@ -5,7 +5,7 @@
    pole, the office reel's sign-off, and a quiet bottom bar.
    ========================================================================== */
 
-.site-footer { position: relative; padding-block: clamp(var(--s-96), 10vw, var(--s-128)) var(--s-32); }
+.site-footer { position: relative; padding-block: clamp(var(--s-64), 7vw, var(--s-96)) var(--s-32); }
 .site-footer a { transition: color var(--dur-fast) var(--ease-out); }
 .site-footer__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-24) clamp(var(--s-32), 5vw, var(--s-96)); padding-bottom: clamp(var(--s-48), 6vw, var(--s-96)); border-bottom: 1px solid var(--hairline-dark); }
 .site-footer__logo { position: relative; width: 295px; height: 70px; }   /* whole pixels; 413 × 98 from 1024 */

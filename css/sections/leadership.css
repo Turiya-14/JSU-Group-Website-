@@ -1,34 +1,24 @@
 /* ==========================================================================
    JSU — Leadership, नेतृत्व / Leadership
-   Each leader hangs the fort sign of their office above the portrait:
-   Raigad (Chairman Office), Rajgad (Managing Director Office).
-   Desktop: Chairman in columns 1–7, MD in 9–12, set about 20vh lower.
+   The Chairman and the Managing Director share one card layout: the same
+   portrait frame (same size, same alignment) with the text beside it on
+   tablet and desktop, above it on phones. (Dec 2026: the office signboards
+   that hung over the portraits were removed, and the MD's block is no
+   longer smaller and set lower.)
    ========================================================================== */
 
 .leaders { position: relative; padding-block: var(--section-y); }
-.leaders__top { margin-bottom: clamp(var(--s-64), 8vw, var(--s-128)); }
+.leaders__top { margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
 .leaders__head { grid-column: 1 / -1; }
-.leaders__grid { row-gap: var(--s-96); align-items: start; }
+.leaders__grid { row-gap: clamp(var(--s-64), 7vw, var(--s-96)); align-items: start; }
 
-.leader { grid-column: 1 / -1; display: grid; gap: var(--s-48) var(--col-gap); align-content: start; }
-.leader__figure { position: relative; min-width: 0; max-width: 21rem; }
-@media (min-width: 768px) { .leader--chair .leader__figure { max-width: none; } }
+.leader { grid-column: 1 / -1; display: grid; gap: var(--s-32) var(--col-gap); align-content: start; }
+.leader__figure { position: relative; min-width: 0; width: 100%; max-width: 20rem; }
 .leader__text { min-width: 0; }
-.leader--md .leader__figure { max-width: 15.5rem; }
 @media (min-width: 768px) {
-  .leader--chair { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  .leader--chair .leader__text { padding-top: calc(var(--s-48) + 4.5rem); } /* clears the sign, starts level with the portrait */
-}
-@media (min-width: 1024px) {
-  .leader--chair { grid-column: 1 / span 7; }
-  .leader--md { grid-column: 9 / span 4; margin-top: 20vh; gap: var(--s-32); }
-}
-
-/* The sign hangs from the top of the block, over the portrait's left edge */
-.leader__sign { width: min(100%, 17.5rem); margin-left: var(--s-24); --fs-name: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); }
-.leader--md .leader__sign { width: min(100%, 16rem); }
-@media (max-width: 767px) {
-  .leader__sign { --fs-name: 1.25rem; --fs-dept: 0.8125rem; --pad-y: 0.625rem; --pad-x: 1rem; --rod-h: 1.25rem; --rod-w: 2px; --rod-inset: 14%; width: min(100%, 13rem); }
+  /* one fixed portrait column for both leaders: identical frames, top-aligned */
+  .leader { grid-template-columns: clamp(14rem, 26vw, 20rem) minmax(0, 1fr); align-items: start; }
+  .leader__figure { max-width: none; }
 }
 
 /* Portrait slot: clearly a placeholder until JSU supplies photographs */
@@ -37,13 +27,11 @@
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 5;
-  margin-top: calc(var(--s-12) * -1);   /* the plaque overlaps the frame's top a little, as hung */
   overflow: hidden;
   background-color: var(--stone-dark);
   outline: 1px solid var(--navy);
   outline-offset: -9px;
 }
-.leader__sign { position: relative; z-index: 1; }
 .portrait-slot__mark { width: 72%; height: auto; opacity: 0.08; }
 .portrait-slot__label {
   position: absolute;
@@ -65,7 +53,6 @@
   letter-spacing: var(--display-tracking);
   color: var(--ink);
 }
-.leader--md .leader__name { font-size: clamp(2rem, 1.7rem + 0.8vw, 2.5rem); }
 .leader__role {
   margin-top: var(--s-12);
   font-family: var(--font-ui);
@@ -101,7 +88,7 @@
 .leader__link { margin-top: var(--s-24); }
 
 .leaders__close {
-  margin-top: clamp(var(--s-96), 10vw, var(--s-128));
+  margin-top: clamp(var(--s-64), 7vw, var(--s-96));
   max-width: 32ch;
   font-family: var(--font-display);
   font-weight: calc(var(--display-weight) - 100);
@@ -133,7 +120,7 @@
    A framed photograph on the office wall: thin navy-deep frame, a 16px stone
    mount, a soft contact shadow. The frame's bottom rail carries the six fort
    names, so the picture reads as the team across the six forts.            */
-.mavle { margin-top: clamp(var(--s-96), 11vw, 10rem); }
+.mavle { margin-top: clamp(var(--s-64), 7vw, var(--s-96)); }
 .mavle__head { display: flex; flex-direction: column; align-items: flex-start; font: inherit; }
 .mavle__mr {
   display: block;

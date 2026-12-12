@@ -45,6 +45,10 @@
     var ctx = { gsap: gsap, ScrollTrigger: ScrollTrigger, SplitText: SplitText, lenis: lenis, reduceMotion: reduce, EASE: JSU.EASE };
 
     if (JSU.initNav) JSU.nav = JSU.initNav(ctx);
+    // The logo intro decides its start state first (draw-in, or outro only if
+    // the finished logo is already showing) and waits, paused, until the page
+    // setup below is done, so that work never lands mid-animation.
+    var intro = JSU.initPreloader ? JSU.initPreloader(ctx) : null;
     var hero = JSU.initHero ? JSU.initHero(ctx) : null;
     // Arriving through the page gates: the first reveals wait until they open
     var gatesOpened = JSU.isGated && JSU.gatesOpened ? JSU.gatesOpened : null;
@@ -103,7 +107,6 @@
     }
     JSU.goToHash = function (hash) { pendingHash = hash; followHash(); };
 
-    var intro = JSU.initPreloader ? JSU.initPreloader(ctx) : null;
     var ready = JSU.fontsReady(3000);
     if (intro) {
       if (lenis) lenis.stop();
@@ -111,12 +114,15 @@
         if (lenis) lenis.start();
         if (hero) hero.play();
       });
+      intro.play(); // the page setup is done: the logo animation can run undisturbed
     } else if (hero) {
       afterGates(function () { hero.play(); });
     }
 
     // Line heights change after the font swap: recalculate pins and triggers.
-    ready.then(function () { ScrollTrigger.refresh(); });
+    // During the intro this waits for the landing (the refresh below), because
+    // a full refresh is heavy and would stall the logo animation.
+    ready.then(function () { if (!intro) ScrollTrigger.refresh(); });
     Promise.all([ready, intro ? intro.landed : null, gatesOpened]).then(function () {
       whenIntroGone(function () {
         ScrollTrigger.refresh();

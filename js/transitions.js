@@ -73,4 +73,40 @@
     gates.classList.remove('is-closing', 'is-opening');
     root.classList.remove('is-gated');
   });
+
+  /* Prefetch (http(s) only; file:// loads from disk anyway): the home page once
+     this page is idle, and any internal page as soon as a pointer, finger or
+     keyboard focus reaches its link, so the next page is already in the cache
+     when the gates close. Skipped on Save-Data and 2G connections. */
+  if (/^https?:$/.test(w.location.protocol)) {
+    var conn = w.navigator.connection;
+    var frugal = !!conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
+    var fetched = {};
+    var prefetch = function (href) {
+      var url;
+      try { url = new URL(href, w.location.href); } catch (err) { return; }
+      url.hash = '';
+      if (fetched[url.href] || url.href === w.location.href.split('#')[0]) return;
+      fetched[url.href] = true;
+      var l = d.createElement('link');
+      l.rel = 'prefetch'; l.href = url.href; l.as = 'document';
+      d.head.appendChild(l);
+    };
+    var onIntent = function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (internal(a)) prefetch(a.href);
+    };
+    if (!frugal) {
+      d.addEventListener('pointerover', onIntent, { passive: true });
+      d.addEventListener('touchstart', onIntent, { passive: true });
+      d.addEventListener('focusin', onIntent);
+      var home = new URL('index.html', w.location.href).href;
+      if (!/\/(index\.html)?$/.test(w.location.pathname)) {
+        var idle = function () { prefetch(home); };
+        w.addEventListener('load', function () {
+          if (w.requestIdleCallback) w.requestIdleCallback(idle, { timeout: 4000 }); else w.setTimeout(idle, 1500);
+        });
+      }
+    }
+  }
 })(window, document);

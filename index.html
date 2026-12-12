@@ -45,14 +45,26 @@
   }
   </script>
 
-  <!-- Before first paint: intro on every load, ?review flags, font preloads on
-       http(s) only (a crossorigin preload errors on file://), and a failsafe. -->
+  <!-- Before first paint: logo intro on the first load of a visit only, ?review
+       flags, font preloads on http(s) only (a crossorigin preload errors on
+       file://), and a failsafe. -->
   <script>
     (function (d, w) {
       var h = d.documentElement;
-      var gated = false;
-      try { gated = w.sessionStorage.getItem('jsu:gates') === '1'; w.sessionStorage.removeItem('jsu:gates'); } catch (e) {}
-      h.classList.add('js', gated ? 'is-gated' : 'is-intro');   // the logo intro plays only on a fresh load or refresh
+      var gated = false, seen = false, inSite = false;
+      try {
+        gated = w.sessionStorage.getItem('jsu:gates') === '1'; w.sessionStorage.removeItem('jsu:gates');
+        seen = w.sessionStorage.getItem('jsu:intro') === '1';
+      } catch (e) {}
+      // In-site arrivals never replay the intro: Back/Forward, or a link from
+      // another page of this site (page links normally arrive through the gates).
+      try { var nav = w.performance.getEntriesByType('navigation')[0]; inSite = !!nav && nav.type === 'back_forward'; } catch (e) {}
+      try { if (!inSite && d.referrer && new URL(d.referrer).origin === w.location.origin && w.location.origin !== 'null') inSite = true; } catch (e) {}
+      var intro = !gated && !seen && !inSite;
+      if (intro) { try { w.sessionStorage.setItem('jsu:intro', '1'); } catch (e) {} }
+      h.classList.add('js');
+      if (gated) h.classList.add('is-gated');
+      else if (intro) h.classList.add('is-intro');   // first load of the visit: the logo intro
       if (/[?&]review\b/.test(w.location.search)) h.classList.add('is-review');
       if (/^https?:$/.test(w.location.protocol)) {
         ['assets/fonts/anek-latin-latin.woff2', 'assets/fonts/source-serif-4-latin.woff2'].forEach(function (href) {
@@ -115,19 +127,22 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Preloader: the mark and wordmark are inlined from assets/brand/jsu-mark.svg
-       and jsu-wordmark.svg (paths unchanged, grouped so each part can animate). -->
+       and jsu-wordmark.svg (paths unchanged, grouped so each part can animate).
+       The markup is the COMPLETE logo (final state): if the scripts are slow, CSS
+       fades it in, so the screen is never an empty outline. js/preloader.js resets
+       the parts to their start state only when it can play the draw-in in time. -->
   <div class="preloader" aria-hidden="true" data-preloader>
     <div class="preloader__gate preloader__gate--left"></div>
     <div class="preloader__gate preloader__gate--right"></div>
     <div class="preloader__stage">
       <svg class="pl-mark" viewBox="4 4 136 136" focusable="false" data-pl-mark>
         <defs>
-          <clipPath id="pl-grow"><circle class="pl-grow" cx="72" cy="72" r="0"/></clipPath>
-          <clipPath id="pl-band-red"><rect class="pl-band" data-band="red" data-h="18" x="0" y="15" width="144" height="0"/></clipPath>
-          <clipPath id="pl-band-yellow"><rect class="pl-band" data-band="yellow" data-h="15" x="0" y="31" width="144" height="0"/></clipPath>
-          <clipPath id="pl-band-green"><rect class="pl-band" data-band="green" data-h="25" x="0" y="44" width="144" height="0"/></clipPath>
-          <clipPath id="pl-band-sky"><rect class="pl-band" data-band="sky" data-h="19" x="0" y="55" width="144" height="0"/></clipPath>
-          <clipPath id="pl-su"><rect class="pl-su" x="-10" y="0" width="320" height="144" transform="skewX(-18)"/></clipPath>
+          <clipPath id="pl-grow"><circle class="pl-grow" cx="72" cy="72" r="104"/></clipPath>
+          <clipPath id="pl-band-red"><rect class="pl-band" data-band="red" data-h="18" x="0" y="15" width="144" height="18"/></clipPath>
+          <clipPath id="pl-band-yellow"><rect class="pl-band" data-band="yellow" data-h="15" x="0" y="31" width="144" height="15"/></clipPath>
+          <clipPath id="pl-band-green"><rect class="pl-band" data-band="green" data-h="25" x="0" y="44" width="144" height="25"/></clipPath>
+          <clipPath id="pl-band-sky"><rect class="pl-band" data-band="sky" data-h="19" x="0" y="55" width="144" height="19"/></clipPath>
+          <clipPath id="pl-su"><rect class="pl-su" x="180" y="0" width="320" height="144" transform="skewX(-18)"/></clipPath>
         </defs>
         <g clip-path="url(#pl-grow)">
           <path fill="#FFFFFF" d="M 100.265625 139.632812 L 43.871094 139.714844 L 4.300781 100.175781 L 4.304688 43.785156 L 43.949219 4.285156 L 100.199219 4.285156 L 139.691406 43.839844 L 139.699219 100.167969 Z"/>
@@ -184,7 +199,7 @@
 <path d="M 2.421875 0.03125 C 3.078125 0.03125 3.59375 -0.25 3.875 -0.734375 L 3.875 0 L 4.40625 0 L 4.40625 -4.046875 L 3.859375 -4.046875 L 3.859375 -1.921875 C 3.859375 -1 3.328125 -0.453125 2.484375 -0.453125 C 1.71875 -0.453125 1.265625 -0.890625 1.265625 -1.75 L 1.265625 -4.046875 L 0.71875 -4.046875 L 0.71875 -1.703125 C 0.71875 -0.53125 1.40625 0.03125 2.421875 0.03125 Z M 2.421875 0.03125 "/>
 </g>
 </g>
-          <clipPath id="pl-name-clip"><rect class="pl-name-wipe" x="10" y="110" width="0" height="22"/></clipPath>
+          <clipPath id="pl-name-clip"><rect class="pl-name-wipe" x="10" y="110" width="126" height="22"/></clipPath>
         </defs>
         <g class="pl-name" clip-path="url(#pl-name-clip)">
 <path fill-rule="nonzero" fill="rgb(5.499268%, 28.199768%, 46.699524%)" fill-opacity="1" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(5.499268%, 28.199768%, 46.699524%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00035 0.00041875 L -0.988631 2.45745 L -1.976912 0.00041875 Z M 0.636369 -1.601144 L -2.613631 -1.601144 L -3.215194 -3.093331 L -5.433944 -3.093331 L -2.043319 4.586356 L 0.0973063 4.586356 L 3.49965 -3.093331 L 1.241838 -3.093331 Z M 0.636369 -1.601144 " transform="matrix(1, 0, 0, -1, 22.7816, 124.2387)"/>
@@ -447,12 +462,6 @@
     <section class="journey surface-navy-deep" id="journey" aria-labelledby="journey-title" data-journey>
 
       <div class="journey__pin" data-journey-pin>
-        <!-- Year badge: the current chapter's year on a mini milestone (screen readers use the stones) -->
-        <div class="ybadge" aria-hidden="true" data-ybadge>
-          <svg class="ybadge__stone" viewBox="0 0 72 96" focusable="false"><path class="ybadge__body" d="M0 36A36 36 0 0 1 72 36V96H0Z"/><path class="ybadge__cap" d="M0 36A36 36 0 0 1 72 36V41H0Z"/><path class="ybadge__edge" d="M.75 36A35.25 35.25 0 0 1 71.25 36V95.25H.75Z"/></svg>
-          <span class="ybadge__val" data-ybadge-val></span>
-          <span class="ybadge__sub" data-ybadge-sub></span>
-        </div>
 
         <div class="journey__track" data-journey-track>
           <div class="journey__intro">
@@ -463,15 +472,14 @@
           </div>
 
           <div class="journey__course">
-            <!-- The road: built asphalt for the past; after "Today" it is still under construction
-                 (base, GSB, earthwork on a string line) and is laid towards the 2040 stone. -->
+            <!-- The road: built asphalt for the past; after "Today" it is still being built:
+                 an unfinished road (dashed outline) with cones and a small sign, laid out
+                 towards the 2040 stone. -->
             <div class="journey__road" aria-hidden="true" data-road>
               <div class="journey__asphalt" data-asphalt><div class="journey__centre" data-centre></div><span class="journey__centre-cover" data-centre-cover></span></div>
               <div class="journey__works" data-works>
-                <span class="journey__layer journey__layer--dlc"><i>Base (DLC)</i></span>
-                <span class="journey__layer journey__layer--gsb"><i>GSB</i></span>
-                <span class="journey__layer journey__layer--earth"><i>Earthwork</i></span>
-                <span class="journey__string"></span>
+                <span class="journey__wip"><span class="journey__wip-board">Work in progress</span></span>
+                <span class="journey__cones"><i class="cone"></i><i class="cone"></i><i class="cone"></i></span>
                 <span class="journey__works-cover" data-works-cover></span>
               </div>
             </div>
@@ -601,7 +609,7 @@
       <div class="forts__stage" data-forts-stage>
         <!-- The Sahyadri ridge: one stroke, six summits, a fort on each. Pinned desktop only. -->
         <div class="forts__ridge" aria-hidden="true">
-          <svg viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" focusable="false" data-summits="158,150;426,110;690,134;942,167;1182,294;1450,70">
+          <svg viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" focusable="false" data-summits="158,150;426,110;690,134;942,167;1182,294;1450,70" data-summit-len="254,668,1084,1436,1728,2108">
             <path class="forts__line" d="M0 334 C40 326 70 300 96 262 C112 236 124 196 138 168 C144 156 150 150 158 150 C168 150 174 158 182 170 C206 206 232 250 262 268 C290 284 318 270 344 236 C368 204 386 150 404 120 C410 112 418 110 426 110 C436 110 444 116 452 126 C478 166 510 232 548 258 C580 280 612 262 636 226 C652 200 662 162 672 140 C676 134 684 134 690 134 C698 136 704 150 712 164 C740 210 776 250 812 262 C842 272 868 246 890 214 C904 194 914 176 924 170 C934 166 948 166 958 168 C972 172 986 182 996 190 C1030 222 1064 276 1106 296 C1130 306 1150 298 1162 296 C1174 294 1190 294 1204 300 C1226 308 1256 300 1282 262 C1314 216 1352 138 1392 96 C1408 80 1424 70 1442 70 C1458 70 1468 76 1480 88 C1516 128 1556 220 1600 268"/>
             <path class="forts__line forts__line--lit" d="M0 334 C40 326 70 300 96 262 C112 236 124 196 138 168 C144 156 150 150 158 150 C168 150 174 158 182 170 C206 206 232 250 262 268 C290 284 318 270 344 236 C368 204 386 150 404 120 C410 112 418 110 426 110 C436 110 444 116 452 126 C478 166 510 232 548 258 C580 280 612 262 636 226 C652 200 662 162 672 140 C676 134 684 134 690 134 C698 136 704 150 712 164 C740 210 776 250 812 262 C842 272 868 246 890 214 C904 194 914 176 924 170 C934 166 948 166 958 168 C972 172 986 182 996 190 C1030 222 1064 276 1106 296 C1130 306 1150 298 1162 296 C1174 294 1190 294 1204 300 C1226 308 1256 300 1282 262 C1314 216 1352 138 1392 96 C1408 80 1424 70 1442 70 C1458 70 1468 76 1480 88 C1516 128 1556 220 1600 268" data-ridge/>
             <g class="forts__fort" data-fort-art="0" transform="translate(158 150)"><path d="M-36 0H36 M-34 0V-18Q-34-24-28-24H-22Q-16-24-16-18V0 M16 0V-18Q16-24 22-24H28Q34-24 34-18V0 M-16-12H16 M-6 0V-6A6 6 0 0 1 6-6V0 M-31-24V-27M-25-24V-27M-19-24V-27M19-24V-27M25-24V-27M31-24V-27"/></g>
@@ -624,7 +632,7 @@
                 <span class="fort__bigname" lang="mr" aria-hidden="true">शिवनेरी</span>
                 <div class="fort-sign fort-sign--md fort-sign--swing fort__sign">
                   <span class="fort-sign__rods" aria-hidden="true"></span>
-                  <div class="fort-sign__plaque"><span class="fort-sign__name">Shivneri</span><span class="fort-sign__dept">Government Client Meeting Cabin</span></div>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Shivneri</span></div>
                   <span class="fort-sign__mr fort__sign-mr" lang="mr">शिवनेरी</span>
                 </div>
                 <div class="fort__text">
@@ -638,7 +646,7 @@
                 <span class="fort__bigname" lang="mr" aria-hidden="true">राजगड</span>
                 <div class="fort-sign fort-sign--md fort-sign--swing fort__sign">
                   <span class="fort-sign__rods" aria-hidden="true"></span>
-                  <div class="fort-sign__plaque"><span class="fort-sign__name">Rajgad</span><span class="fort-sign__dept">Managing Director Office</span></div>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Rajgad</span></div>
                   <span class="fort-sign__mr fort__sign-mr" lang="mr">राजगड</span>
                 </div>
                 <div class="fort__text">
@@ -652,7 +660,7 @@
                 <span class="fort__bigname" lang="mr" aria-hidden="true">प्रतापगड</span>
                 <div class="fort-sign fort-sign--md fort-sign--swing fort__sign">
                   <span class="fort-sign__rods" aria-hidden="true"></span>
-                  <div class="fort-sign__plaque"><span class="fort-sign__name">Pratapgad</span><span class="fort-sign__dept">Corporate Strategy – Review Cabin</span></div>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Pratapgad</span></div>
                   <span class="fort-sign__mr fort__sign-mr" lang="mr">प्रतापगड</span>
                 </div>
                 <div class="fort__text">
@@ -666,7 +674,7 @@
                 <span class="fort__bigname" lang="mr" aria-hidden="true">पन्हाळा</span>
                 <div class="fort-sign fort-sign--md fort-sign--swing fort__sign">
                   <span class="fort-sign__rods" aria-hidden="true"></span>
-                  <div class="fort-sign__plaque"><span class="fort-sign__name">Panhala</span><span class="fort-sign__dept">Legal Contract Discussion Cabin</span></div>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Panhala</span></div>
                   <span class="fort-sign__mr fort__sign-mr" lang="mr">पन्हाळा</span>
                 </div>
                 <div class="fort__text">
@@ -680,7 +688,7 @@
                 <span class="fort__bigname" lang="mr" aria-hidden="true">सिंधुदुर्ग</span>
                 <div class="fort-sign fort-sign--md fort-sign--swing fort__sign">
                   <span class="fort-sign__rods" aria-hidden="true"></span>
-                  <div class="fort-sign__plaque"><span class="fort-sign__name">Sindhudurg</span><span class="fort-sign__dept">Board Room – Conference Meeting</span></div>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Sindhudurg</span></div>
                   <span class="fort-sign__mr fort__sign-mr" lang="mr">सिंधुदुर्ग</span>
                 </div>
                 <div class="fort__text">
@@ -694,7 +702,7 @@
                 <span class="fort__bigname" lang="mr" aria-hidden="true">रायगड</span>
                 <div class="fort-sign fort-sign--md fort-sign--swing fort__sign">
                   <span class="fort-sign__rods" aria-hidden="true"></span>
-                  <div class="fort-sign__plaque"><span class="fort-sign__name">Raigad</span><span class="fort-sign__dept">Chairman Office</span></div>
+                  <div class="fort-sign__plaque"><span class="fort-sign__name">Raigad</span></div>
                   <span class="fort-sign__mr fort__sign-mr" lang="mr">रायगड</span>
                 </div>
                 <div class="fort__text">
@@ -1251,10 +1259,6 @@
         <div class="leaders__grid grid">
           <article class="leader leader--chair" aria-labelledby="leader-chair-name">
             <div class="leader__figure">
-              <div class="fort-sign fort-sign--swing fort-sign--on-light leader__sign">
-                <span class="fort-sign__rods" aria-hidden="true"></span>
-                <div class="fort-sign__plaque"><span class="fort-sign__name">Raigad</span><span class="fort-sign__dept">Chairman Office</span></div>
-              </div>
               <div class="portrait-slot" role="img" aria-label="Portrait of Dr. Tushar Jagtap, to be supplied">
                 <img class="portrait-slot__mark" src="assets/brand/jsu-mark.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
                 <span class="portrait-slot__label">Portrait to be supplied</span>

@@ -116,7 +116,7 @@ function hero(p) {
       <div class="page-hero__inner container">
         <div class="fort-sign fort-sign--swing fort-sign--on-light page-hero__sign" aria-hidden="true">
           <span class="fort-sign__rods"></span>
-          <div class="fort-sign__plaque"><span class="fort-sign__name">${p.fort[0]}</span><span class="fort-sign__dept">${p.fort[1]}</span></div>
+          <div class="fort-sign__plaque"><span class="fort-sign__name">${p.fort[0]}</span></div>
         </div>
         <h1 class="page-hero__title" id="page-title">
           <span class="page-hero__mr" lang="mr" data-mr-reveal>${p.mr}</span>
@@ -155,7 +155,7 @@ const projName = (id) => PROJ.find((p) => p.id === id).name.replace(/&/g, '&amp;
 /* ---- about.html ----------------------------------------------------------------------- */
 {
   const p = { key: 'about', slug: 'about', crumb: 'About', title: 'About — JSU | The Jagtap Group', mr: 'ओळख', en: 'About JSU',
-    fort: ['Shivneri', 'Government Client Meeting Cabin'],
+    fort: ['Shivneri'],
     intro: 'A Maharashtra-based infrastructure and construction organisation — water supply, roads and highways, civil works, construction materials and plant &amp; machinery.',
     desc: 'A Maharashtra-based infrastructure and construction organisation — water supply, roads and highways, civil works, construction materials and plant &amp; machinery.',
     css: ['about', 'journey', 'glance', 'values', 'where'], js: ['about', 'journey', 'glance', 'where', 'social'] };
@@ -170,7 +170,7 @@ const projName = (id) => PROJ.find((p) => p.id === id).name.replace(/&/g, '&amp;
 /* ---- leadership.html ---------------------------------------------------------------------- */
 {
   const p = { key: 'leadership', slug: 'leadership', crumb: 'Leadership', title: 'Leadership — JSU | The Jagtap Group', mr: 'नेतृत्व', en: 'Leadership',
-    fort: ['Raigad', 'Chairman Office'],
+    fort: ['Raigad'],
     intro: 'Together, the Chairman and Managing Director provide the organisation’s highest-level corporate leadership.',
     desc: 'Dr. Tushar Jagtap, Founder &amp; Chairman, and Mr. Deepak Jagtap, Managing Director, of JSU | The Jagtap Group; the Chairman’s message and Vision 2040.',
     css: ['leadership', 'message', 'vision', 'values'], js: ['message', 'vision'] };
@@ -193,7 +193,7 @@ const projName = (id) => PROJ.find((p) => p.id === id).name.replace(/&/g, '&amp;
 /* ---- services.html ---------------------------------------------------------------------- */
 {
   const p = { key: 'services', slug: 'services', crumb: 'Services', title: 'Services &amp; capabilities — JSU | The Jagtap Group', mr: 'कार्यक्षेत्र', en: 'Services &amp; capabilities',
-    fort: ['Pratapgad', 'Corporate Strategy – Review Cabin'],
+    fort: ['Pratapgad'],
     intro: 'JSU | The Jagtap Group provides infrastructure construction services supported by construction material operations, machinery resources, and project execution capabilities.',
     desc: 'JSU | The Jagtap Group provides infrastructure construction services supported by construction material operations, machinery resources, and project execution capabilities.',
     css: ['services'], js: ['services'] };
@@ -271,7 +271,7 @@ function minimap(pr) {
 }
 {
   const p = { key: 'projects', slug: 'projects', crumb: 'Projects', title: 'Major projects — JSU | The Jagtap Group', mr: 'प्रकल्प', en: 'Major projects',
-    fort: ['Sindhudurg', 'Board Room – Conference Meeting'],
+    fort: ['Sindhudurg'],
     intro: 'JSU’s major ongoing project portfolio spans water supply systems, cement concrete roads, national highway infrastructure, and vehicular underpass works.',
     desc: 'JSU’s major ongoing project portfolio spans water supply systems, cement concrete roads, national highway infrastructure, and vehicular underpass works.',
     css: ['projects', 'where'], js: ['glance', 'projects', 'where'] };
@@ -310,7 +310,7 @@ ${details}
 /* ---- contact.html ---------------------------------------------------------------------- */
 {
   const p = { key: 'contact', slug: 'contact', crumb: 'Contact', title: 'Contact — JSU | The Jagtap Group', mr: 'संपर्क', en: 'Contact',
-    fort: ['Shivneri', 'Government Client Meeting Cabin'],
+    fort: ['Shivneri'],
     intro: 'For infrastructure project opportunities, construction services, business collaborations, and commercial enquiries, please contact our corporate office.',
     desc: 'Contact JSU | The Jagtap Group, Nashik: phone +91 92737 37373, email info@jsugroup.in, and an enquiry form.',
     css: ['contact'], js: ['contact'] };
@@ -319,7 +319,7 @@ ${details}
   const maps = contact.match(/<a class="link-arrow contact__maps"[\s\S]*?<\/a>/)[0].replace('contact__maps', 'directions__maps');
   const sketch = `<figure class="sketch" data-verify="pending" data-verify-note="relative positions in the sketch">
             <svg viewBox="0 0 640 420" role="img" aria-labelledby="sketch-title" focusable="false">
-              <title id="sketch-title">Location sketch of the JSU head office at Akravi Disha, Sharanpur, Nashik, near Dhanwantari Hospital. Not to scale.</title>
+              <title id="sketch-title">Location sketch of the JSU head office at Akravi Disha, Sharanpur, Nashik, near Dhanwantari Hospital.</title>
               <g class="sketch__roads">
                 <path class="sketch__main" d="M-10 232C150 222 330 252 650 236"/>
                 <path class="sketch__edge" d="M-10 226C150 216 330 246 650 230M-10 238C150 228 330 258 650 242"/>
@@ -343,9 +343,7 @@ ${details}
               <text class="sketch__t sketch__t--office" x="396" y="296" text-anchor="middle">Akravi Disha</text>
               <text class="sketch__t" x="396" y="312" text-anchor="middle">JSU, 3rd floor</text>
               <g transform="translate(600 46)"><path d="M0 14V-14M-5 -6L0 -14L5 -6" fill="none" stroke="#0E4877" stroke-width="1.25"/><text class="sketch__t" x="0" y="-20" text-anchor="middle">N</text></g>
-              <text class="sketch__t" x="626" y="412" text-anchor="end">Not to scale</text>
             </svg>
-            <figcaption>Location sketch for orientation only. Not to scale.</figcaption>
           </figure>`;
   const directions = `    <!-- ======================= DIRECTIONS ======================= -->
     <section class="directions" aria-labelledby="directions-title">

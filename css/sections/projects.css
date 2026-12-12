@@ -9,7 +9,7 @@
    ========================================================================== */
 
 .projects { position: relative; padding-top: var(--section-y); }
-.projects__top { row-gap: var(--s-32); align-items: end; margin-bottom: clamp(var(--s-64), 8vw, var(--s-128)); }
+.projects__top { row-gap: var(--s-32); align-items: end; margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
 .projects__head { grid-column: 1 / -1; }
 .projects__lede { grid-column: 1 / -1; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-70); }
 @media (min-width: 1024px) {
@@ -165,7 +165,7 @@
 }
 
 /* ---- Summary --------------------------------------------------------------- */
-.psum { margin-top: clamp(var(--s-64), 9vw, var(--s-128)); max-width: 34rem; }
+.psum { margin-top: clamp(var(--s-48), 6vw, var(--s-96)); max-width: 34rem; }
 .psum__title {
   font-family: var(--font-display);
   font-weight: var(--display-weight);

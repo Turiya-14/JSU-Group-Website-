@@ -6,7 +6,7 @@ Written 30 Nov 2026 at the end of Prompts 05 + 06. The review of Prompts 03 + 04
 
 - **Where we work (`index.html#presence`)**, finishing Prompt 04: a real district map of Maharashtra. The eight reported districts fill saffron from Nashik outward as you scroll, with the HQ pin, milestone markers for the four project locations and Ratnagiri hatched. Hovering a name in the list outlines its district on the map.
 - **Deep links:** opening any `index.html#…` lands on that section after the intro. `#services-rmc` (and the other nine) opens that Services row.
-- **Leadership (`#leadership`):** each leader hangs their office's fort sign (Raigad, Chairman Office; Rajgad, Managing Director Office) over a labelled portrait slot. The Chairman's block has the approved bio, education and recognition in a title-block table, and the ₹508 crore achievement with its note and a link to the projects. The MD's block is smaller and set lower, and one closing line sits under both.
+- **Leadership (`#leadership`):** each leader had a fort sign (Raigad; Rajgad) over a labelled portrait slot (signs removed in the Dec 2026 fix round). The Chairman's block has the approved bio, education and recognition in a title-block table, and the ₹508 crore achievement with its note and a link to the projects. The MD's block is smaller and set lower, and one closing line sits under both.
 - **Chairman's message (`#message`):** the letter on JSU letterhead (lockup, address, saffron rule, double navy hairline), paragraphs 1–6 and the sign-off. It slides up and settles once; the paragraphs don't animate. The signature space is empty (its tag shows only in `?review`). Paragraph 7 becomes the large pull quote, with "trust of future generations" in saffron.
 - **Vision 2040 (`#vision`):** "the pour". Outlined 2040 numerals fill with saffron from the bottom up as the pinned section scrolls, with a gently drifting top edge. The four commitments appear as the fill passes 25 / 50 / 75 / 100%, then the mission. On phones the fill follows the scroll without a pin.
 - **Values (`#values`):** the vision statement, then six values as a ruled two-column ledger. The Marathi words are flagged as unapproved. On hover a row's rule draws in saffron.
@@ -52,7 +52,7 @@ All are in [`docs/decisions.md`](decisions.md) (headings 04-B, 05, 06-A, 06-B, 0
 5. Education and the honorary recognition wording (items 23–25).
 6. The Marathi value words (items 28–33).
 7. WhatsApp number, the footer sign-off and the agency credit (items 37–39).
-8. Photos: the fort-sign cabins, reception and building (`docs/media-needed.md` items 17–19).
+8. Photos: the fort signs, reception and building (`docs/media-needed.md` items 17–19).
 9. Leadership portraits (items 13–14).
 10. Hero video and Services photographs (items 1 and 3–12).
 

@@ -210,10 +210,6 @@ ul.sg-sheet-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)
 
 .sg-next { padding-top: var(--s-32); justify-content: flex-end; }
 
-.sg-ybadge { display: block; position: relative; width: 72px; height: 96px; }
-.sg-ybadge .ybadge__val { font-size: 1rem; }
-.sg-ybadge .ybadge__sub { font-size: 0.6875rem; }
-
 .sg-works { padding: var(--s-48) 0 var(--s-32); }
 .sg-works__scene { position: relative; height: 190px; }
 .sg-works__road { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; display: flex; }
@@ -221,21 +217,14 @@ ul.sg-sheet-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)
 .sg-works .journey__asphalt::before { content: ''; position: absolute; inset: 7px 0; border-block: 2px solid var(--edge-line); }
 .sg-works .journey__centre { left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, var(--white) 0 46px, transparent 46px 84px); }
 .sg-works .journey__works { position: relative; flex: 1 1 auto; flex-direction: row; }
-.sg-works .journey__layer--dlc, .sg-works .journey__layer--gsb { flex: 0 0 22%; }
-.sg-works .journey__layer i { display: block; }
-.sg-works .journey__string {
-  left: 44%; right: 0; top: -20px; height: 20px;
-  background:
-    linear-gradient(rgb(242 238 230 / 0.6), rgb(242 238 230 / 0.6)) 0 3px / 100% 1px no-repeat,
-    linear-gradient(90deg, var(--saffron) 0 6px, transparent 6px) 0 0 / 84px 6px repeat-x,
-    linear-gradient(90deg, transparent 2px, rgb(242 238 230 / 0.7) 2px 4px, transparent 4px) 0 6px / 84px 14px repeat-x;
-}
+.sg-works .journey__works::before { inset: 7px 0; border-left: 0; }
+.sg-works .journey__wip { left: 6%; bottom: calc(100% + 2px); }
+.sg-works .journey__cones { left: 34%; top: 50%; gap: var(--s-48); }
 .sg-works.journey .sg-works__bars { left: auto; right: var(--s-24); top: auto; bottom: calc(96px + 20px + var(--s-12)); gap: 12px; }   /* beats the static-journey rule */
 .sg-works.journey .barricade:nth-child(n) { display: block; width: 44px; height: 34px; }
 @media (max-width: 599.98px) {
   .sg-works .journey__asphalt { flex-basis: 16%; }
-  .sg-works .journey__layer--dlc, .sg-works .journey__layer--gsb { flex-basis: 26%; }
-  .sg-works .journey__layer i { left: 6px; font-size: 0.6875rem; }
+  .sg-works .journey__cones { left: 40%; gap: var(--s-24); }
 }
 @media (max-width: 479.98px) { .sg-top__meta { display: none; } }   /* the lockup links home; no room for both */
 

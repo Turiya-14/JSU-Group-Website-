@@ -225,7 +225,7 @@
   --s-96:  6rem;
   --s-128: 8rem;
   --s-192: 12rem;
-  --section-y: clamp(var(--s-96), 10vw, var(--s-192));
+  --section-y: clamp(var(--s-64), 7vw, var(--s-128));   /* Dec 2026: one step tighter (was 96 → 192) */
 
   /* ---- Grid -------------------------------------------------------------- */
   --content-max: 1440px;

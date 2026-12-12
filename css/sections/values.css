@@ -29,7 +29,7 @@
   color: var(--ink);
   text-wrap: balance;
 }
-.values__label--ledger { margin-top: clamp(var(--s-96), 10vw, var(--s-128)); }
+.values__label--ledger { margin-top: clamp(var(--s-64), 7vw, var(--s-96)); }
 
 .values .ledger { display: grid; margin: var(--s-16) 0 0; padding: 0; border-top: 1px solid var(--ink); }
 @media (min-width: 768px) { .values .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(var(--s-32), 5vw, var(--s-96)); } }
@@ -73,7 +73,7 @@
 .social { position: relative; padding-top: var(--section-y); }
 .social__top { margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
 .social__head { grid-column: 1 / -1; }
-.social__band { background-color: var(--stone-dark); padding-block: clamp(var(--s-64), 8vw, var(--s-128)); }
+.social__band { background-color: var(--stone-dark); padding-block: clamp(var(--s-48), 6vw, var(--s-96)); }
 .social__body { row-gap: var(--s-32); }
 .social__intro {
   grid-column: 1 / -1;

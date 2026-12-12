@@ -7,7 +7,7 @@
 .message { position: relative; padding-top: var(--section-y); }
 .message__top { margin-bottom: clamp(var(--s-48), 6vw, var(--s-96)); }
 .message__head { grid-column: 1 / -1; }
-.message__table { background-color: var(--stone-dark); padding-block: clamp(var(--s-64), 8vw, var(--s-128)); }
+.message__table { background-color: var(--stone-dark); padding-block: clamp(var(--s-48), 6vw, var(--s-96)); }
 
 /* ---- The letter ------------------------------------------------------------ */
 .letter {
@@ -79,7 +79,7 @@
 .letter__role, .letter__org { font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; line-height: 1.4; color: var(--ink-70); }
 
 /* ---- Pull quote (paragraph 7), on stone after the letter --------------------- */
-.message__quote { margin-block: 0; padding-block: clamp(var(--s-96), 10vw, var(--s-192)) var(--section-y); }
+.message__quote { margin-block: 0; padding-block: clamp(var(--s-64), 7vw, var(--s-128)) var(--section-y); }
 .message__quote-text { margin: 0; }
 .message__quote-text p {
   max-width: 21ch;
