@@ -96,9 +96,10 @@
 /* ---- Services: one block per division ------------------------------------------------- */
 .divisions { padding-block: var(--section-y); border-top: 1px solid var(--hairline); }
 .division { scroll-margin-top: var(--nav-h); }
-.division + .division { margin-top: clamp(var(--s-64), 7vw, var(--s-96)); }
-.division__band { height: clamp(5rem, 9vw, 8rem); background: var(--tex-bg); }
-.division__body { row-gap: var(--s-24); padding-top: var(--s-32); }
+/* Dec 2026: the decorative texture band above each block is gone; a hairline
+   and one step of space separate the divisions. */
+.division + .division { margin-top: clamp(var(--s-32), 4vw, var(--s-48)); padding-top: clamp(var(--s-32), 4vw, var(--s-48)); border-top: 1px solid var(--hairline); }
+.division__body { row-gap: var(--s-24); }
 .division__meta { grid-column: 1 / -1; font-family: var(--font-ui); font-size: var(--fs-small); font-weight: 500; color: var(--ink-62); font-variant-numeric: tabular-nums; }
 .division__name {
   grid-column: 1 / -1;
@@ -122,8 +123,8 @@
 @media (min-width: 1024px) {
   .division__name { grid-column: 1 / span 7; }
   .division__meta { grid-column: 9 / span 4; align-self: end; text-align: right; }
-  .division__text { grid-column: 1 / span 5; }
-  .division__ph { grid-column: 7 / span 6; }
+  .division__text { grid-column: 1 / span 6; }
+  .division__ph { grid-column: 8 / span 5; align-self: start; }   /* about as tall as the text beside it */
 }
 
 /* ---- Projects: one detail block per project ---------------------------------------------- */

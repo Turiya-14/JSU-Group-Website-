@@ -209,7 +209,6 @@ const projName = (id) => PROJ.find((p) => p.id === id).name.replace(/&/g, '&amp;
     const relHtml = rel ? `
               <div class="division__related"><p>Related projects</p><ul role="list">${rel.map((id) => `<li><a href="projects.html#${id}">${projName(id)}</a></li>`).join('')}</ul></div>` : '';
     return `        <article class="division tex-host tex--${s.key}" id="${s.key}" aria-labelledby="div-${s.key}-title">
-          <div class="division__band" aria-hidden="true"></div>
           <div class="division__body grid">
             <h3 class="division__name" id="div-${s.key}-title">${s.name}</h3>
             <p class="division__meta">${s.num} of 10, ${groupOf(s.num).replace('&', '&amp;')}</p>
