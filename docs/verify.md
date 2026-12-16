@@ -38,7 +38,7 @@ When the client confirms an item: correct the wording if needed, then remove its
 | 35 | Contact, details; footer bottom bar | "Jay Shivray Udyog Samuh LLP" | Legal entity name (same question as items 1 and 3) | Pending |
 | 36 | Contact, brass plate; footer, Contact column | "3rd Floor, Akravi Disha, Near Dhanwantari Hospital, Tilak Wadi, Sharanpur, Nashik, Maharashtra, India" | Spelling and PIN code (same as item 27) | Pending |
 | 37 | Contact, WhatsApp action row (contact hero and homepage strip, flagged); contact form, "Send on WhatsApp" | wa.me/**919273737373** (+91 92737 37373) | **Confirm +91 92737 37373 is on WhatsApp**, and that enquiries should go to it. | Pending |
-| 38 | Footer sign-off | "जय भवानी, जय शिवाजी" | The closing line of JSU's own office reel. Does the client want it on the website? | Pending |
+| 38 | Footer sign-off | "जय भवानी, जय शिवराय" | Keep it, and the wording (was "जय भवानी, जय शिवाजी") | **Changed by Viraj, 16 Dec 2026** |
 | 39 | Footer bottom bar | "Website: MakeMyCampaign" (links to makemycampaign.co.in) | Agency credit | **Confirmed by Viraj, 30 Nov 2026 (Prompt 09)** |
 | 40 | Leadership and homepage, team photo tagline | "आम्ही JSU चे मावळे" / "We are the Mavle of JSU." | Which wording: "आम्ही मावळे", "JSU चे मावळे" or "आम्ही JSU चे मावळे" | Pending |
 | 41 | Leadership and homepage, team photo caption | "The JSU team, head office, Nashik." | Who is pictured and where, once the real photograph arrives | Pending |

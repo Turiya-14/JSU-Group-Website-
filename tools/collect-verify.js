@@ -87,7 +87,6 @@ const decisions = [
   ['Six Forts heading', '"Six forts. Six departments." (JSU\'s own wording, now used) or "Six forts. Six divisions."?'],
   ['WhatsApp', 'Is +91 92737 37373 on WhatsApp, and should enquiries go to it?'],
   ['Type pairing', 'Option A ("Made in Mumbai") is live. Compare B and C on <code>type-test.html</code>.'],
-  ['Footer sign-off', 'Keep "जय भवानी, जय शिवाजी" at the foot of every page?'],
   ['Values in Marathi', 'Confirm the Marathi translations in the values ledger (About page).'],
   ['Logo masters', 'Please send the designer\'s vector masters (AI/EPS/CDR/PDF). The site uses clean copies of the sticker files until then.'],
 ];

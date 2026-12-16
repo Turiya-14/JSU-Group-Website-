@@ -214,3 +214,10 @@ What moved where:
 - The full-width texture strip above each of the ten service blocks (`.division__band`) is removed. It repeated the placeholder photo's texture and read as an empty banner.
 - Blocks are now separated by a hairline with `clamp(32px, 4vw, 48px)` above and below it. The placeholder photo takes 5 of 12 columns (text 6), so it is about as tall as the text beside it and leaves no blank area under the text.
 - Measured at 1440 px: the gap between blocks went from 256 px to 97 px, and the list of ten got 2,219 px shorter (7,039 → 4,820). At 390 px: 176 → 65 px, 6,530 → 5,419 px.
+
+### Managing Director's education (Dec 2026, from Viraj in chat)
+- Leadership page: Mr. Deepak Jagtap's block gets an "Education" sub-heading with one row, "Master of Business Administration (MBA) in Finance" (client's note: "शिक्षण MBA Finance"). Same sub-heading and table style as the Chairman's block. Marked `data-verify="pending"` like the Chairman's degrees.
+- The homepage leadership preview is unchanged: it shows names and roles only, for both leaders.
+
+### Footer sign-off (16 Dec 2026, from Viraj in chat)
+- The footer sign-off now reads "जय भवानी, जय शिवराय" (was "जय भवानी, जय शिवाजी"). Changed in `partials/footer.html` and stamped into every page. `docs/verify.md` item 38 is updated and the question is taken out of the client review pack.
